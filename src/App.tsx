@@ -3,7 +3,9 @@ import { useEffect } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { AmbientBackdrop } from './components/AmbientBackdrop'
 import { Footer } from './components/layout/Footer'
+import { MobileTabBar, TAB_BAR_H } from './components/layout/MobileTabBar'
 import { TopNav } from './components/layout/TopNav'
+import { MINI_PLAYER_H, MobileMiniPlayer } from './components/player/MobileMiniPlayer'
 import { PlayerPopover } from './components/player/PlayerPopover'
 import { usePlayerFollow } from './components/player/usePlayerFollow'
 import { TourView } from './components/tour/TourView'
@@ -53,7 +55,7 @@ export default function App() {
   usePlayerFollow()
 
   return (
-    <div className="flex min-h-full flex-col lg:h-full">
+    <div className="flex min-h-full flex-col max-md:min-h-dvh max-md:overflow-x-clip lg:h-full">
       <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
       <PlayerPopover />
       <WelcomeOverlay />
@@ -80,6 +82,14 @@ export default function App() {
             </AnimatePresence>
           </main>
           <Footer />
+          {/* 手机端：吸底迷你播放条 + 底部导航，以及为它们留出的底部空白 */}
+          <MobileMiniPlayer />
+          <MobileTabBar />
+          <div
+            aria-hidden
+            className="shrink-0 md:hidden"
+            style={{ height: `calc(${TAB_BAR_H + MINI_PLAYER_H + 18}px + env(safe-area-inset-bottom))` }}
+          />
         </>
       )}
     </div>

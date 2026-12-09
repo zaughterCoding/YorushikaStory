@@ -17,10 +17,10 @@ export function TopNav() {
   const setView = useArchiveStore((s) => s.setView)
 
   return (
-    <header className="relative z-30 border-b lg:sticky lg:top-0 border-veil/10 bg-abyss/70 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[1920px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 lg:flex-nowrap lg:px-6 xl:px-8 2xl:gap-x-6">
+    <header className="relative z-30 border-b max-md:sticky max-md:top-0 max-md:pt-[env(safe-area-inset-top)] lg:sticky lg:top-0 border-veil/10 bg-abyss/70 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-[1920px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 max-md:h-[52px] max-md:flex-nowrap max-md:gap-x-2 max-md:py-0 lg:flex-nowrap lg:px-6 xl:px-8 2xl:gap-x-6">
         <Logo />
-        <nav className="order-3 -mx-4 flex w-full overflow-x-auto px-4 [scrollbar-width:none] lg:order-none lg:mx-auto lg:w-auto lg:px-0" aria-label="主视图">
+        <nav className="order-3 -mx-4 max-md:hidden flex w-full overflow-x-auto px-4 [scrollbar-width:none] lg:order-none lg:mx-auto lg:w-auto lg:px-0" aria-label="主视图">
           {TABS.map((t) => {
             const active = t.id === view
             return (
@@ -42,7 +42,10 @@ export function TopNav() {
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <TourButton />
           <ThemeToggle />
-          <PlayerCapsule />
+          {/* 手机端改为吸底迷你播放条（MobileMiniPlayer） */}
+          <div className="max-md:hidden">
+            <PlayerCapsule />
+          </div>
         </div>
       </div>
     </header>
@@ -57,7 +60,7 @@ function TourButton() {
       onClick={openWelcome}
       title="开启故事导览"
       aria-label="开启故事导览"
-      className="flex h-[52px] items-center gap-1.5 rounded-xl border border-veil/10 bg-veil/[0.04] px-3 text-sm text-foam/85 transition hover:border-veil/20 hover:text-foam"
+      className="flex h-10 items-center gap-1.5 rounded-xl border border-veil/10 bg-veil/[0.04] px-3 text-sm text-foam/85 transition hover:border-veil/20 hover:text-foam max-md:w-10 max-md:justify-center max-md:px-0 md:h-[52px]"
     >
       <Compass className="size-4 text-accent" />
       <span className="hidden whitespace-nowrap font-serif 2xl:inline">开启导览</span>
@@ -82,10 +85,10 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       onClick={onClick}
       title={light ? '切换到「八月月光」深色主题' : '切换到「夏日白昼」亮色主题'}
       aria-label={light ? '切换到深色主题' : '切换到亮色主题'}
-      className={`flex h-[52px] items-center gap-1.5 rounded-xl border border-veil/10 bg-veil/[0.04] px-3 text-sm text-foam/85 transition hover:border-veil/20 hover:text-foam ${className}`}
+      className={`flex h-10 items-center gap-1.5 rounded-xl max-md:w-10 max-md:justify-center max-md:px-0 md:h-[52px] border border-veil/10 bg-veil/[0.04] px-3 text-sm text-foam/85 transition hover:border-veil/20 hover:text-foam ${className}`}
     >
       {light ? <Sun className="size-4 text-accent" /> : <Moon className="size-4 text-accent" />}
-      <span className="hidden whitespace-nowrap font-serif sm:inline lg:hidden 2xl:inline">{light ? '夏日白昼' : '八月月光'}</span>
+      <span className="hidden whitespace-nowrap font-serif md:inline lg:hidden 2xl:inline">{light ? '夏日白昼' : '八月月光'}</span>
     </button>
   )
 }
@@ -93,14 +96,14 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
 function Logo() {
   return (
     <div className="flex items-center gap-3">
-      <svg viewBox="0 0 40 28" className="h-7 w-10 text-foam" aria-hidden>
+      <svg viewBox="0 0 40 28" className="h-7 w-10 text-foam max-md:h-6 max-md:w-8" aria-hidden>
         <circle cx="20" cy="14" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" />
         <path d="M12 14a8 8 0 0 1 3.5-6.6M28 14a8 8 0 0 1-3.5 6.6M12 14a8 8 0 0 0 3.5 6.6M28 14a8 8 0 0 0-3.5-6.6" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" />
         <path d="M4 14l4-4M4 14l4 4M36 14l-4-4M36 14l-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
       <div className="leading-tight">
-        <h1 className="whitespace-nowrap font-display text-xl font-semibold tracking-wide text-foam xl:text-2xl">YORUSHIKA ARCHIVE</h1>
-        <p className="whitespace-nowrap font-serif text-xs text-foam/70 xl:text-sm">ヨルシカ文学・時空書信宇宙</p>
+        <h1 className="whitespace-nowrap font-display text-xl max-md:text-[17px] font-semibold tracking-wide text-foam xl:text-2xl">YORUSHIKA ARCHIVE</h1>
+        <p className="whitespace-nowrap font-serif text-xs text-foam/70 max-md:hidden xl:text-sm">ヨルシカ文学・時空書信宇宙</p>
       </div>
     </div>
   )

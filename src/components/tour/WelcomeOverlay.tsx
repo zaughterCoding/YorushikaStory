@@ -36,14 +36,14 @@ export function WelcomeOverlay() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="welcome-title"
-            className="parchment relative w-full max-w-xl px-7 pb-7 pt-8 sm:px-10 sm:pb-9 sm:pt-10"
+            className="parchment relative w-full max-w-xl px-6 pb-6 pt-7 sm:px-10 sm:pb-9 sm:pt-10"
             initial={{ opacity: 0, y: 16, rotate: -0.6 }}
             animate={{ opacity: 1, y: 0, rotate: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="text-[11px] uppercase tracking-[0.3em] text-parchment-ink/50">Prologue · 序章</p>
-            <h2 id="welcome-title" className="mt-3 font-serif text-2xl font-semibold leading-snug sm:text-[28px]">
+            <h2 id="welcome-title" className="mt-3 font-serif text-[22px] font-semibold leading-snug sm:text-[28px]">
               一只寄往夏天的木箱
             </h2>
             <div className="mt-5 space-y-3 font-serif text-[15px] leading-[1.9] text-parchment-ink/85">
@@ -56,18 +56,18 @@ export function WelcomeOverlay() {
               ヨルシカ 的两张专辑《だから僕は音楽を辞めた》与《エルマ》，就是这只木箱里的东西。
             </p>
 
-            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="mt-7 flex flex-col gap-2.5 md:flex-row md:items-center">
               <button
                 ref={primaryRef}
                 onClick={() => start(0)}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-parchment-ink px-5 py-3 text-sm font-medium text-parchment shadow-md transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment-ink"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-parchment-ink px-5 py-3 md:min-h-0 md:whitespace-nowrap text-sm font-medium text-parchment shadow-md transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-parchment-ink"
               >
                 <Compass className="size-4" />
                 开启故事导览（推荐 · 约 3 分钟）
               </button>
               <button
                 onClick={dismiss}
-                className="whitespace-nowrap rounded-xl px-4 py-3 text-sm text-parchment-ink/65 transition hover:bg-parchment-ink/[0.06] hover:text-parchment-ink"
+                className="min-h-11 rounded-xl border border-parchment-ink/10 px-4 py-3 text-sm text-parchment-ink/65 md:min-h-0 md:whitespace-nowrap md:border-0 transition hover:bg-parchment-ink/[0.06] hover:text-parchment-ink"
               >
                 跳过，直接自由探索
               </button>

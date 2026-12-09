@@ -1,8 +1,9 @@
 // 播放器浮窗：B 站 iframe 迷你播放 / 本地音频（File API，纯本地不上传）+ Web Audio 音波。
 import { AnimatePresence, motion } from 'framer-motion'
-import { ExternalLink, FileAudio, Pause, Play, Search, ShieldCheck, Trash2, Upload, X } from 'lucide-react'
+import { ExternalLink, FileAudio, Pause, Play, Search, ShieldCheck, SkipBack, SkipForward, Trash2, Upload, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { songById, songs } from '../../data'
+import { useIsMobile } from '../../hooks/useMediaQuery'
 import { useArchiveStore } from '../../store/useArchiveStore'
 import { formatTime, usePlayerStore } from '../../store/usePlayerStore'
 import type { Song } from '../../types'
@@ -18,6 +19,13 @@ export function PlayerPopover() {
   const activeSongId = useArchiveStore((s) => s.activeSongId)
   const song = activeSongId ? songById.get(activeSongId) : null
   const ref = useRef<HTMLDivElement>(null)
+  const isMobile = useIsMobile()
+  const selectSong = useArchiveStore((s) => s.selectSong)
+  // 手机抽屉里的上一首 / 下一首：按两张专辑的曲序循环
+  const step = (d: number) => {
+    const i = songs.findIndex((s) => s.id === activeSongId)
+    selectSong(songs[(i + d + songs.length) % songs.length].id)
+  }
 
   // Esc 关闭；点击浮窗与胶囊以外区域关闭
   useEffect(() => {
@@ -37,17 +45,30 @@ export function PlayerPopover() {
 
   return (
     <AnimatePresence>
+      {open && isMobile && (
+        // 手机端抽屉的遮罩：点按即关闭（由 pointerdown 外部点击逻辑处理）
+        <motion.div
+          key="player-scrim"
+          aria-hidden
+          className="fixed inset-0 z-50 bg-black/30"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        />
+      )}
       {open && (
         <motion.div
+          key="player-panel"
           ref={ref}
           role="dialog"
           aria-label="播放器"
-          initial={{ opacity: 0, y: -8, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -8, scale: 0.98 }}
-          transition={{ duration: 0.2 }}
-          className="glass-panel fixed right-3 top-[132px] z-50 w-[min(400px,calc(100vw-1.5rem))] overflow-hidden !bg-abyss/90 lg:right-8 lg:top-[84px]"
+          initial={isMobile ? { y: '100%' } : { opacity: 0, y: -8, scale: 0.98 }}
+          animate={isMobile ? { y: 0 } : { opacity: 1, y: 0, scale: 1 }}
+          exit={isMobile ? { y: '100%' } : { opacity: 0, y: -8, scale: 0.98 }}
+          transition={isMobile ? { type: 'spring', stiffness: 380, damping: 38 } : { duration: 0.2 }}
+          className="glass-panel fixed z-50 overflow-hidden !bg-abyss/90 max-md:inset-x-0 max-md:bottom-0 max-md:max-h-[85dvh] max-md:overflow-y-auto max-md:!rounded-b-none max-md:!rounded-t-3xl max-md:pb-[env(safe-area-inset-bottom)] md:right-3 md:top-[132px] md:w-[min(400px,calc(100vw-1.5rem))] lg:right-8 lg:top-[84px]"
         >
+          <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-veil/20 md:hidden" aria-hidden />
           <header className="flex items-start gap-3 border-b border-veil/10 px-4 py-3">
             <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: song ? PERSPECTIVE_COLOR[song.perspective] : '#888' }} />
             <div className="min-w-0 flex-1">
@@ -56,7 +77,15 @@ export function PlayerPopover() {
                 {song ? `${song.titleZh} · ${song.album === 'elma' ? '『エルマ』' : '『だから僕は音楽を辞めた』'} #${song.trackNumber}` : ''}
               </p>
             </div>
-            <button onClick={() => setOpen(false)} className="text-mist hover:text-foam" aria-label="关闭播放器">
+            <div className="flex items-center gap-1 md:hidden">
+              <button onClick={() => step(-1)} className="grid size-10 place-items-center rounded-lg text-foam/80 active:bg-veil/10" aria-label="上一首">
+                <SkipBack className="size-4 fill-current" />
+              </button>
+              <button onClick={() => step(1)} className="grid size-10 place-items-center rounded-lg text-foam/80 active:bg-veil/10" aria-label="下一首">
+                <SkipForward className="size-4 fill-current" />
+              </button>
+            </div>
+            <button onClick={() => setOpen(false)} className="text-mist hover:text-foam max-md:grid max-md:size-10 max-md:place-items-center" aria-label="关闭播放器">
               <X className="size-4" />
             </button>
           </header>
@@ -73,7 +102,7 @@ export function PlayerPopover() {
                 role="tab"
                 aria-selected={mode === id}
                 onClick={() => setMode(id)}
-                className={`rounded-md px-3 py-1 transition ${mode === id ? 'bg-veil/10 text-foam' : 'text-mist hover:text-foam'}`}
+                className={`rounded-md px-3 py-1 transition max-md:px-4 max-md:py-2.5 max-md:text-sm ${mode === id ? 'bg-veil/10 text-foam' : 'text-mist hover:text-foam'}`}
               >
                 {label}
               </button>

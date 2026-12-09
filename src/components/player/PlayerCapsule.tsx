@@ -5,7 +5,8 @@ import { useArchiveStore } from '../../store/useArchiveStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
 import { MiniBars } from './Visualizer'
 
-export function PlayerCapsule() {
+/** 胶囊与手机迷你播放条共用：当前显示的曲目、进度与「播放」按钮行为 */
+export function useNowPlaying() {
   const activeSongId = useArchiveStore((s) => s.activeSongId)
   const playerOpen = useArchiveStore((s) => s.playerOpen)
   const setPlayerOpen = useArchiveStore((s) => s.setPlayerOpen)
@@ -15,12 +16,20 @@ export function PlayerCapsule() {
   const song = shownId ? songById.get(shownId) : null
   const hasLocal = !!(shownId && tracks[shownId])
   const progress = hasLocal && loadedSongId === shownId && duration ? time / duration : 0
+  const isPlaying = playing && loadedSongId === shownId
 
+  // 已挂载本地音频：直接播放 / 暂停；否则打开播放器（B 站 / 本地导入）
   const onPlay = () => {
     if (!shownId || !hasLocal) return setPlayerOpen(true)
     if (loadedSongId === shownId) void toggle()
     else void playSong(shownId)
   }
+  return { song, shownId, hasLocal, progress, playing, isPlaying, playerOpen, setPlayerOpen, onPlay }
+}
+
+export function PlayerCapsule() {
+  const { song, shownId, hasLocal, progress, playing, playerOpen, setPlayerOpen, onPlay } = useNowPlaying()
+  const { loadedSongId } = usePlayerStore()
 
   return (
     <div className="flex w-60 items-center gap-2 rounded-xl border border-veil/10 bg-veil/[0.04] py-1.5 pl-1.5 pr-2 transition hover:border-veil/20 lg:ml-0 lg:w-48 xl:w-60 2xl:w-72">
