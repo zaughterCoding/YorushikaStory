@@ -40,6 +40,8 @@ export function NarrativeMap({ withTimeline = true, padding }: { withTimeline?: 
   const activeSongId = useArchiveStore((s) => s.activeSongId)
   const perspective = useArchiveStore((s) => s.perspective)
   const focusNonce = useArchiveStore((s) => s.focusNonce)
+  /** 容器由隐藏恢复可见的次数：用于补一次镜头聚焦 */
+  const [visibleRev, setVisibleRev] = useState(0)
   const focusedMotifId = useArchiveStore(selectFocusedMotifId)
   const theme = useTheme()
   const themeRef = useRef(theme)
@@ -95,7 +97,14 @@ export function NarrativeMap({ withTimeline = true, padding }: { withTimeline?: 
     pulse.innerHTML = '<i></i><i></i><b></b><span></span>'
     pulseRef.current = new Marker({ element: pulse, anchor: 'center' })
 
-    const ro = new ResizeObserver(() => map.resize())
+    // 容器从隐藏（0 尺寸，如手机端分段切换）恢复可见时，补一次镜头聚焦
+    let wasHidden = false
+    const ro = new ResizeObserver(() => {
+      map.resize()
+      const hidden = !container.clientWidth || !container.clientHeight
+      if (wasHidden && !hidden) setVisibleRev((v) => v + 1)
+      wasHidden = hidden
+    })
     ro.observe(container)
 
     return () => {
@@ -159,6 +168,9 @@ export function NarrativeMap({ withTimeline = true, padding }: { withTimeline?: 
   useEffect(() => {
     const map = mapRef.current
     if (!ready || !map) return
+    // 隐藏中的地图（尺寸为 0）无法计算留白，镜头动画会得到 NaN：跳过，待可见时再聚焦
+    const c = map.getContainer()
+    if (!c.clientWidth || !c.clientHeight) return
     const loc = activeLocationId ? locationById.get(activeLocationId) : null
     const pulse = pulseRef.current!
     if (!loc) {
@@ -182,7 +194,7 @@ export function NarrativeMap({ withTimeline = true, padding }: { withTimeline?: 
       essential: false,
       duration: prefersReducedMotion() ? 0 : undefined,
     })
-  }, [ready, activeLocationId, focusNonce, activeLetterId])
+  }, [ready, activeLocationId, focusNonce, activeLetterId, visibleRev])
 
   const overview = () =>
     mapRef.current?.fitBounds(OVERVIEW_BOUNDS, { padding: PADDING, pitch: 40, bearing: -10, duration: 1800 })

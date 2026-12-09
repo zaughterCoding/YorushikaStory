@@ -11,7 +11,9 @@ import { PerspectiveToggle } from '../components/map/PerspectiveToggle'
 import { Timeline } from '../components/map/Timeline'
 import { MotifGraph } from '../components/motifs/MotifGraph'
 import { MotifInfo } from '../components/motifs/MotifInfo'
+import { useIsMobile } from '../hooks/useMediaQuery'
 import { useArchiveStore } from '../store/useArchiveStore'
+import { MobileLetters } from './mobile/MobileLetters'
 
 const MOTIF_KEY = 'yorushika-motif-open'
 
@@ -34,7 +36,12 @@ function useMotifOpen() {
   return [open, set] as const
 }
 
+/** 手机（< md）使用分段切换的专属布局；md 起保持原三栏工作台 */
 export function LettersView() {
+  return useIsMobile() ? <MobileLetters /> : <DesktopLettersView />
+}
+
+function DesktopLettersView() {
   const [motifOpen, setMotifOpen] = useMotifOpen()
   return (
     <div
