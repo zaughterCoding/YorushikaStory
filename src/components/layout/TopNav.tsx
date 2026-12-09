@@ -1,5 +1,6 @@
-import { Moon, Sun } from 'lucide-react'
+import { Compass, Moon, Sun } from 'lucide-react'
 import { useArchiveStore } from '../../store/useArchiveStore'
+import { useTourStore } from '../../store/useTourStore'
 import { useThemeStore } from '../../theme'
 import type { ViewId } from '../../types'
 import { PlayerCapsule } from '../player/PlayerCapsule'
@@ -17,9 +18,9 @@ export function TopNav() {
 
   return (
     <header className="relative z-30 border-b lg:sticky lg:top-0 border-veil/10 bg-abyss/70 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[1920px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:flex-nowrap lg:px-8">
+      <div className="mx-auto flex max-w-[1920px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 lg:flex-nowrap lg:px-6 xl:px-8 2xl:gap-x-6">
         <Logo />
-        <nav className="order-3 -mx-4 flex w-full overflow-x-auto px-4 lg:order-none lg:mx-auto lg:w-auto lg:px-0" aria-label="主视图">
+        <nav className="order-3 -mx-4 flex w-full overflow-x-auto px-4 [scrollbar-width:none] lg:order-none lg:mx-auto lg:w-auto lg:px-0" aria-label="主视图">
           {TABS.map((t) => {
             const active = t.id === view
             return (
@@ -27,18 +28,19 @@ export function TopNav() {
                 key={t.id}
                 onClick={() => setView(t.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative shrink-0 px-4 py-2 text-center transition-colors lg:px-6 lg:py-3 ${
+                className={`relative shrink-0 px-4 py-2 text-center transition-colors lg:px-2.5 lg:py-3 xl:px-4 2xl:px-6 ${
                   active ? 'bg-veil/[0.06] text-foam' : 'text-foam/70 hover:text-foam'
                 }`}
               >
-                <span className="block font-serif text-[15px] font-semibold tracking-wider lg:text-lg">{t.ja}</span>
-                <span className="block text-[11px] text-mist lg:text-xs">({t.en})</span>
+                <span className="block font-serif text-[15px] font-semibold tracking-wider lg:text-base xl:text-lg">{t.ja}</span>
+                <span className="block whitespace-nowrap text-[11px] text-mist lg:hidden xl:block xl:text-xs">({t.en})</span>
                 {active && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-elma shadow-[0_0_12px_var(--color-elma)]" />}
               </button>
             )
           })}
         </nav>
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <TourButton />
           <ThemeToggle />
           <PlayerCapsule />
         </div>
@@ -47,8 +49,24 @@ export function TopNav() {
   )
 }
 
+/** 重新打开序章卡片（可从那里开始导览） */
+function TourButton() {
+  const openWelcome = useTourStore((s) => s.openWelcome)
+  return (
+    <button
+      onClick={openWelcome}
+      title="开启故事导览"
+      aria-label="开启故事导览"
+      className="flex h-[52px] items-center gap-1.5 rounded-xl border border-veil/10 bg-veil/[0.04] px-3 text-sm text-foam/85 transition hover:border-veil/20 hover:text-foam"
+    >
+      <Compass className="size-4 text-accent" />
+      <span className="hidden whitespace-nowrap font-serif 2xl:inline">开启导览</span>
+    </button>
+  )
+}
+
 /** ☀ 夏日白昼 / ☾ 八月月光：显示当前主题，点击切换到另一套 */
-function ThemeToggle() {
+export function ThemeToggle({ className = '' }: { className?: string }) {
   const theme = useThemeStore((s) => s.theme)
   const toggle = useThemeStore((s) => s.toggleTheme)
   const light = theme === 'light'
@@ -64,10 +82,10 @@ function ThemeToggle() {
       onClick={onClick}
       title={light ? '切换到「八月月光」深色主题' : '切换到「夏日白昼」亮色主题'}
       aria-label={light ? '切换到深色主题' : '切换到亮色主题'}
-      className="flex h-[52px] items-center gap-1.5 rounded-xl border border-veil/10 bg-veil/[0.04] px-3 text-sm text-foam/85 transition hover:border-veil/20 hover:text-foam"
+      className={`flex h-[52px] items-center gap-1.5 rounded-xl border border-veil/10 bg-veil/[0.04] px-3 text-sm text-foam/85 transition hover:border-veil/20 hover:text-foam ${className}`}
     >
       {light ? <Sun className="size-4 text-accent" /> : <Moon className="size-4 text-accent" />}
-      <span className="hidden font-serif sm:inline">{light ? '夏日白昼' : '八月月光'}</span>
+      <span className="hidden whitespace-nowrap font-serif sm:inline lg:hidden 2xl:inline">{light ? '夏日白昼' : '八月月光'}</span>
     </button>
   )
 }
@@ -81,8 +99,8 @@ function Logo() {
         <path d="M4 14l4-4M4 14l4 4M36 14l-4-4M36 14l-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
       <div className="leading-tight">
-        <h1 className="font-display text-xl font-semibold tracking-wide text-foam lg:text-2xl">YORUSHIKA ARCHIVE</h1>
-        <p className="font-serif text-xs text-foam/70 lg:text-sm">ヨルシカ文学・時空書信宇宙</p>
+        <h1 className="whitespace-nowrap font-display text-xl font-semibold tracking-wide text-foam xl:text-2xl">YORUSHIKA ARCHIVE</h1>
+        <p className="whitespace-nowrap font-serif text-xs text-foam/70 xl:text-sm">ヨルシカ文学・時空書信宇宙</p>
       </div>
     </div>
   )

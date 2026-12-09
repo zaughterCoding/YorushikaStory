@@ -23,7 +23,7 @@ export function PlayerCapsule() {
   }
 
   return (
-    <div className="flex w-60 items-center gap-2 rounded-xl border border-veil/10 bg-veil/[0.04] py-1.5 pl-1.5 pr-2 transition hover:border-veil/20 lg:ml-0 lg:w-72">
+    <div className="flex w-60 items-center gap-2 rounded-xl border border-veil/10 bg-veil/[0.04] py-1.5 pl-1.5 pr-2 transition hover:border-veil/20 lg:ml-0 lg:w-48 xl:w-60 2xl:w-72">
       <button
         onClick={() => setPlayerOpen(!playerOpen)}
         aria-expanded={playerOpen}

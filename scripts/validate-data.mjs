@@ -151,6 +151,38 @@ for (const [idx, k] of motifs.links.entries()) {
 const linked = new Set(motifs.links.flatMap((k) => [k.source, k.target]))
 for (const m of motifs.nodes) if (!linked.has(m.id)) warn(`[motifs.json] 意象 ${m.id} 是孤立节点`)
 
+// ---------- tourStops.ts（导览脚本，TS 源文件中以正则抽取引用） ----------
+{
+  const src = readFileSync(join(DATA_DIR, 'tourStops.ts'), 'utf8')
+  const blocks = src.split(/\bid:\s*'(tour-[\w-]+)'/).slice(1)
+  const F = 'tourStops.ts'
+  const field = (body, key) => body.match(new RegExp(`\\b${key}:\\s*'([^']+)'`))?.[1]
+  if (!blocks.length) err(`[${F}] 未解析到任何导览站`)
+  for (let i = 0; i < blocks.length; i += 2) {
+    const id = blocks[i]
+    const body = blocks[i + 1]
+    const letterId = field(body, 'letterId')
+    const locationId = field(body, 'locationId')
+    const songId = field(body, 'songId')
+    const intertextId = field(body, 'intertextId')
+    if (!letterId || !locationId || !songId) {
+      err(`[${F}] ${id} 缺少 letterId / locationId / songId`)
+      continue
+    }
+    ref(F, id, 'letterId', letterId, letterMap, 'letters.json')
+    ref(F, id, 'locationId', locationId, locMap, 'locations.json')
+    ref(F, id, 'songId', songId, songMap, 'songs.json')
+    if (intertextId) ref(F, id, 'intertextId', intertextId, interMap, 'intertextuality.json')
+    const letter = letterMap.get(letterId)
+    const song = songMap.get(songId)
+    const inter = intertextId && interMap.get(intertextId)
+    if (letter && !letter.relatedSongIds.includes(songId)) warn(`[${F}] ${id}：曲目 ${songId} 不在书信 ${letterId} 的 relatedSongIds 中`)
+    if (song && !song.locationIds.includes(locationId)) warn(`[${F}] ${id}：地点 ${locationId} 不是曲目 ${songId} 的取景地`)
+    if (inter && !inter.references.some((r) => r.songId === songId)) warn(`[${F}] ${id}：互文 ${intertextId} 未引用曲目 ${songId}`)
+  }
+  infos.push(`导览脚本：${blocks.length / 2} 站`)
+}
+
 // ---------- 覆盖率 ----------
 const usedMotifs = new Set([...songs.flatMap((s) => s.motifIds), ...inters.flatMap((i) => i.motifIds)])
 for (const m of motifs.nodes) if (!usedMotifs.has(m.id)) warn(`[覆盖] 意象 ${m.id} 未被任何曲目/互文引用`)

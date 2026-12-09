@@ -1,5 +1,5 @@
 // 2.5D 叙事地图：双视角路线弧线（艾米虚线 / 艾尔玛实线）、发光地标、镜头随叙事 flyTo；底图与配色随主题切换。
-import { Map as MapLibreMap, Marker, Popup, setWorkerUrl, type ExpressionSpecification } from 'maplibre-gl'
+import { Map as MapLibreMap, Marker, Popup, setWorkerUrl, type ExpressionSpecification, type PaddingOptions } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { Crosshair, Maximize2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -27,8 +27,8 @@ const traveledFilter = (author: Perspective, order: number): ExpressionSpecifica
   ['<=', ['get', 'toOrder'], order],
 ]
 
-export function NarrativeMap({ withTimeline = true }: { withTimeline?: boolean }) {
-  const PADDING = withTimeline ? PADDING_WITH_TIMELINE : PADDING_PLAIN
+export function NarrativeMap({ withTimeline = true, padding }: { withTimeline?: boolean; /** 覆盖镜头留白（如导览卡片占位） */ padding?: PaddingOptions }) {
+  const PADDING = padding ?? (withTimeline ? PADDING_WITH_TIMELINE : PADDING_PLAIN)
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const pulseRef = useRef<Marker | null>(null)

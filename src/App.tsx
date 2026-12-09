@@ -6,7 +6,10 @@ import { Footer } from './components/layout/Footer'
 import { TopNav } from './components/layout/TopNav'
 import { PlayerPopover } from './components/player/PlayerPopover'
 import { usePlayerFollow } from './components/player/usePlayerFollow'
+import { TourView } from './components/tour/TourView'
+import { WelcomeOverlay } from './components/tour/WelcomeOverlay'
 import { selectActiveMotifIds, selectEffectivePerspective, useArchiveStore } from './store/useArchiveStore'
+import { useTourStore } from './store/useTourStore'
 import type { ViewId } from './types'
 import { ArchiveView } from './views/ArchiveView'
 import { IntertextView } from './views/IntertextView'
@@ -45,32 +48,40 @@ export default function App() {
   const activeSongId = useArchiveStore((s) => s.activeSongId)
   const activeMotifIds = useArchiveStore(useShallow(selectActiveMotifIds))
   const perspective = useArchiveStore(selectEffectivePerspective)
+  const touring = useTourStore((s) => s.active)
   useHashView()
   usePlayerFollow()
 
   return (
     <div className="flex min-h-full flex-col lg:h-full">
       <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
-      <TopNav />
       <PlayerPopover />
-      <main className="mx-auto w-full max-w-[1920px] flex-1 px-4 py-4 lg:min-h-0 lg:px-8 lg:py-6">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={view}
-            className="lg:h-full"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-          >
-            {view === 'letters' && <LettersView />}
-            {view === 'intertext' && <IntertextView />}
-            {view === 'pilgrimage' && <PilgrimageView />}
-            {view === 'archive' && <ArchiveView />}
-          </motion.div>
-        </AnimatePresence>
-      </main>
-      <Footer />
+      <WelcomeOverlay />
+      {/* 导览模式：全屏地图舞台，卸载工作台（避免同时存在两个地图实例） */}
+      <AnimatePresence>{touring && <TourView />}</AnimatePresence>
+      {!touring && (
+        <>
+          <TopNav />
+          <main className="mx-auto w-full max-w-[1920px] flex-1 px-4 py-4 lg:min-h-0 lg:px-8 lg:py-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={view}
+                className="lg:h-full"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+              >
+                {view === 'letters' && <LettersView />}
+                {view === 'intertext' && <IntertextView />}
+                {view === 'pilgrimage' && <PilgrimageView />}
+                {view === 'archive' && <ArchiveView />}
+              </motion.div>
+            </AnimatePresence>
+          </main>
+          <Footer />
+        </>
+      )}
     </div>
   )
 }
