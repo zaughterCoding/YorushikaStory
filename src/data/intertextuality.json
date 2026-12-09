@@ -1,0 +1,411 @@
+[
+  {
+    "id": "inter-01",
+    "arc": "amy-elma",
+    "type": "song_echo",
+    "titleZh": "蓝二乘 × 忧一乘：从虚数孤独到一乘忧郁",
+    "references": [
+      {
+        "songId": "song-daka-02",
+        "lyricJa": "高架下、藍二乗、寝転ぶまま",
+        "lyricZh": "高架桥下、蓝二乘、就这样躺着",
+        "timestampSec": 58
+      },
+      {
+        "songId": "song-elma-02",
+        "lyricJa": "憂一乗、夏の匂いがする",
+        "lyricZh": "忧一乘、空气里满是夏天的气息",
+        "timestampSec": 62
+      }
+    ],
+    "literature": null,
+    "analysisZh": "两首曲目在双专中同居第2轨，形成极精密的镜像结构。“藍（あい）”在日语中既谐音“爱”又谐音虚数单位 i，其二次方（i² = -1）象征向负值坠落的深邃孤独；艾尔玛对应的“憂一乗”则停留在一次方，暗示她既承接了艾米的忧郁，却没有走向彻底的自我毁灭。",
+    "motifIds": ["motif-blue", "motif-music", "motif-imitation", "motif-loss"]
+  },
+  {
+    "id": "inter-02",
+    "arc": "amy-elma",
+    "type": "both",
+    "titleZh": "八月、某、月光 × 晚风止息、某、花惑：27岁摇滚执念与傍晚花影",
+    "references": [
+      {
+        "songId": "song-daka-03",
+        "lyricJa": "人生二十七で死ねたらロックンロールは僕を救った",
+        "lyricZh": "若能在二十七岁死去，摇滚乐便拯救了我",
+        "timestampSec": 45
+      },
+      {
+        "songId": "song-elma-03",
+        "lyricJa": "夕凪、某、花惑い",
+        "lyricZh": "晚风止息、某、花影迷离",
+        "timestampSec": 52
+      }
+    ],
+    "literature": {
+      "author": "摇滚文化史（27 Club）",
+      "workTitle": "《27岁俱乐部》意象",
+      "originalQuote": "It's better to burn out than to fade away.",
+      "connectionZh": "艾米引用“27岁死去”的摇滚传奇执念，表达宁可在创作巅峰燃尽也不愿平庸老去的虚无与决绝。"
+    },
+    "analysisZh": "两首曲目共享“时间/气象、某、意象”的三段式标题格式。艾米在八月冷月下以尖锐失真吉他倾泻对世俗与廉价梦想的厌倦；艾尔玛则把烈夏夜色置换为傍晚海风停歇的花丛，用恍惚而克制的笔触回应他留在夏末的焦躁残影。",
+    "motifIds": ["motif-summer", "motif-moonlight", "motif-music", "motif-loss"]
+  },
+  {
+    "id": "inter-03",
+    "arc": "amy-elma",
+    "type": "song_echo",
+    "titleZh": "写诗人与咖啡 × 雨与卡布奇诺：廉价黑咖与灰白奶泡的跨时空对坐",
+    "references": [
+      {
+        "songId": "song-daka-04",
+        "lyricJa": "安い珈琲を飲みながら",
+        "lyricZh": "一边喝着便宜的咖啡",
+        "timestampSec": 34
+      },
+      {
+        "songId": "song-elma-04",
+        "lyricJa": "灰色に白んだ言葉はカプチーノみたいな色してる",
+        "lyricZh": "泛白成灰的话语，就像卡布奇诺的颜色",
+        "timestampSec": 40
+      }
+    ],
+    "literature": null,
+    "analysisZh": "第4轨的咖啡意象是两人日常感最强的时空锚点。艾米在维斯比街角喝着便宜咖啡自嘲写诗与贫困，语言直白苦涩；艾尔玛在雨天咖啡馆点了一杯带奶泡的卡布奇诺，将无法说出口的思念比作灰白交融的泡沫，苦味里多了一层温柔的酸涩。",
+    "motifIds": ["motif-coffee", "motif-rain", "motif-art", "motif-memory"]
+  },
+  {
+    "id": "inter-04",
+    "arc": "amy-elma",
+    "type": "both",
+    "titleZh": "起舞吧 × 神明之舞：尼采式的荒诞狂欢与神性拷问",
+    "references": [
+      {
+        "songId": "song-daka-06",
+        "lyricJa": "踊ろうぜ、人生なんてそんなもんだ",
+        "lyricZh": "起舞吧，人生不过就是如此",
+        "timestampSec": 50
+      },
+      {
+        "songId": "song-elma-06",
+        "lyricJa": "神様のダンスを踊ろう",
+        "lyricZh": "跳起神明之舞吧",
+        "timestampSec": 56
+      }
+    ],
+    "literature": {
+      "author": "弗里德里希·尼采",
+      "workTitle": "《查拉图斯特拉如是说》",
+      "originalQuote": "我只相信懂得舞蹈的神。",
+      "connectionZh": "尼采以“舞蹈”象征超越虚无与沉重道德的生命力，n-buna 将其反讽化地融入双专第6轨的创作焦虑与命运起舞之中。"
+    },
+    "analysisZh": "艾米在《起舞吧》里用轻快躁动的节奏包裹自暴自弃，试图甩开世俗评判；艾尔玛在《神明之舞》中承接了“舞蹈”母题，却在模仿艾米写歌的过程中直面更深层的信仰与艺术虚妄，将个人情绪升格为对造物与宿命的拷问。",
+    "motifIds": ["motif-music", "motif-art", "motif-imitation", "motif-loss"]
+  },
+  {
+    "id": "inter-05",
+    "arc": "amy-elma",
+    "type": "both",
+    "titleZh": "六月描绘雨后的街道 × 雨晴：湿润石板街与放晴后的双眼",
+    "references": [
+      {
+        "songId": "song-daka-07",
+        "lyricJa": "六月は雨上がりの街を書く",
+        "lyricZh": "六月描绘着雨后的街道",
+        "timestampSec": 68
+      },
+      {
+        "songId": "song-elma-07",
+        "lyricJa": "雨晴るる、雲の切れ間から",
+        "lyricZh": "雨歇天晴，自云层的缝隙间",
+        "timestampSec": 54
+      }
+    ],
+    "literature": {
+      "author": "奥斯卡·王尔德",
+      "workTitle": "《谎言的衰朽》",
+      "originalQuote": "自然模仿艺术，我们之所以看见雾，是因为诗人与画家向我们展示了它的美。",
+      "connectionZh": "艾米不断尝试用音符描绘雨后街景，而艾尔玛正是通过艾米的歌与信，才在雨晴后的北欧古城里真正“看见”了风景。"
+    },
+    "analysisZh": "两首歌共同构成“雨歇—天晴”的气象接力。艾米执着于把转瞬即逝的雨后空气封存进作品，却深感语言总慢风景半拍；艾尔玛则在真正放晴的日光里，从艾米的文字滤镜中探出头来，第一次用自己的眼睛重新打量世界。",
+    "motifIds": ["motif-rain", "motif-art", "motif-journey", "motif-summer"]
+  },
+  {
+    "id": "inter-06",
+    "arc": "amy-elma",
+    "type": "song_echo",
+    "titleZh": "五月自花绿青的窗边 × 行走：剧毒颜料与迈出自己的步幅",
+    "references": [
+      {
+        "songId": "song-daka-08",
+        "lyricJa": "五月は花緑青の窓辺から",
+        "lyricZh": "五月自花绿青的窗边望去",
+        "timestampSec": 60
+      },
+      {
+        "songId": "song-elma-08",
+        "lyricJa": "ただ歩く、君の見た景色を",
+        "lyricZh": "只是行走，走过你曾看过的风景",
+        "timestampSec": 48
+      }
+    ],
+    "literature": null,
+    "analysisZh": "“花绿青”是近代绘画史上色泽极为鲜艳却含砷剧毒的颜料，暗喻艾米对艺术既痴迷又被其慢性侵蚀的封闭视角（倚在窗边内观）；对应的第8轨《行走》中，艾尔玛推开窗门走入街巷，在一步步丈量艾米足迹的过程中完成了从封闭回望到向外行走的蜕变。",
+    "motifIds": ["motif-blue", "motif-art", "motif-journey", "motif-imitation"]
+  },
+  {
+    "id": "inter-07",
+    "arc": "amy-elma",
+    "type": "song_echo",
+    "titleZh": "夜色弥漫 × 心中空了一洞：自我怀疑与无法填满的缺口",
+    "references": [
+      {
+        "songId": "song-daka-09",
+        "lyricJa": "夜に紛れて偽物を書く",
+        "lyricZh": "隐没在夜色中写下赝品",
+        "timestampSec": 52
+      },
+      {
+        "songId": "song-elma-09",
+        "lyricJa": "心に穴が空いた、埋まらないまま",
+        "lyricZh": "心中空了一洞，始终无法填满",
+        "timestampSec": 64
+      }
+    ],
+    "literature": null,
+    "analysisZh": "第9轨分别是双专情绪下沉最深的低谷。艾米在暮色中质问自己的创作是否只是空洞的赝品，痛苦源于“内在的匮乏”；艾尔玛则在法罗岛冷冽的海风里直面艾米缺席后胸口实实在在的空洞，痛苦源于“所爱之人的永久丧失”。",
+    "motifIds": ["motif-loss", "motif-moonlight", "motif-art", "motif-memory"]
+  },
+  {
+    "id": "inter-08",
+    "arc": "amy-elma",
+    "type": "song_echo",
+    "titleZh": "游行 × 声音：害怕被遗忘的足迹与拼命留存的嗓音",
+    "references": [
+      {
+        "songId": "song-daka-11",
+        "lyricJa": "いつか僕のことも忘れてしまうんだろうか",
+        "lyricZh": "总有一天，你也会连我也一起忘掉吧",
+        "timestampSec": 72
+      },
+      {
+        "songId": "song-elma-11",
+        "lyricJa": "あなたの声がまだ聞こえる",
+        "lyricZh": "你的声音此刻依然在耳畔回响",
+        "timestampSec": 66
+      }
+    ],
+    "literature": null,
+    "analysisZh": "第11轨是双专最催泪的隔空问答。艾米在孤身《游行》中卑微地害怕时间会抹去自己在艾尔玛记忆里的痕迹；艾尔玛在《声音》中给出最坚定的回应——即便轮廓会随岁月模糊，她仍要把他的嗓音与话语刻进歌里，拒绝遗忘。",
+    "motifIds": ["motif-voice", "motif-memory", "motif-journey", "motif-loss"]
+  },
+  {
+    "id": "inter-09",
+    "arc": "amy-elma",
+    "type": "song_echo",
+    "titleZh": "艾尔玛 × 艾米：对称呼名与音乐生命的交接",
+    "references": [
+      {
+        "songId": "song-daka-12",
+        "lyricJa": "エルマ、君は僕の音楽だ",
+        "lyricZh": "艾尔玛，你就是我的音乐",
+        "timestampSec": 78
+      },
+      {
+        "songId": "song-elma-12",
+        "lyricJa": "エイミー、君の言う通りだ",
+        "lyricZh": "艾米，正如你所说的那样",
+        "timestampSec": 74
+      }
+    ],
+    "literature": null,
+    "analysisZh": "两张专辑的第12轨均直接以对方的名字命名，构筑出整个故事的情感核心。艾米在放弃音乐前夕把“音乐本身”的定义托付给艾尔玛；艾尔玛则在走完他的旅程后不再只是模仿影子，而是以创作者的身份郑重唱出他的名字，完成音乐生命的接力。",
+    "motifIds": ["motif-letter", "motif-music", "motif-voice", "motif-imitation"]
+  },
+  {
+    "id": "inter-10",
+    "arc": "amy-elma",
+    "type": "song_echo",
+    "titleZh": "所以我放弃了音乐 × 鹦鹉螺：木箱休止符与夏日深海的终章闭环",
+    "references": [
+      {
+        "songId": "song-daka-14",
+        "lyricJa": "だから僕は音楽を辞めた",
+        "lyricZh": "所以我放弃了音乐",
+        "timestampSec": 82
+      },
+      {
+        "songId": "song-elma-14",
+        "lyricJa": "間違ってないよな、さよなら",
+        "lyricZh": "并没有错吧，再见了",
+        "timestampSec": 88
+      }
+    ],
+    "literature": null,
+    "analysisZh": "两张专辑的第14轨作为终曲遥相呼应。艾米以“放弃音乐”作为寄出木箱的最终宣言，却讽刺地把放弃本身谱成了最动人的遗作；艾尔玛在《鹦鹉螺》中以温柔的“再见”回应这份沉重托付，让两段原本错位的夏日人生在旋律终结处达成和解。",
+    "motifIds": ["motif-music", "motif-letter", "motif-sea", "motif-loss"]
+  },
+  {
+    "id": "inter-11",
+    "arc": "amy-elma",
+    "type": "literature",
+    "titleZh": "鹦鹉螺号与深海沉眠：凡尔纳《海底两万里》的终极隐喻",
+    "references": [
+      {
+        "songId": "song-elma-14",
+        "lyricJa": "だから今はただ眠って、夏の匂いの中で",
+        "lyricZh": "所以此刻只需安然沉睡，在夏天的气息里",
+        "timestampSec": 195
+      },
+      {
+        "songId": "song-elma-13",
+        "lyricJa": "（純音楽：海底、月明かり）",
+        "lyricZh": "（纯音乐：海底、月光）",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "儒勒·凡尔纳",
+      "workTitle": "《海底两万里》",
+      "originalQuote": "Mobilis in Mobili（在流动中流动）。大海就是一切，在海里人才能真正自由。",
+      "connectionZh": "尼摩船长驾驶鹦鹉螺号远离陆地世俗、在深海寻找永恒安宁，恰如艾米逃离庸常现实、永远停泊在深蓝海底月光中的命运。"
+    },
+    "analysisZh": "《海底、月光》与《鹦鹉螺》连缀起全专最宏大的文学收束。艾尔玛借用凡尔纳笔下永不下沉亦永不靠岸的潜艇“鹦鹉螺号”，将艾米的消逝诗意化为一场通往深海自由的远航，让冰冷的告别被包裹进透明而辽阔的夏日海风之中。",
+    "motifIds": ["motif-sea", "motif-moonlight", "motif-summer", "motif-loss"]
+  },
+  {
+    "id": "inter-12",
+    "arc": "amy-elma",
+    "type": "literature",
+    "titleZh": "生活模仿艺术：王尔德美学与艾尔玛的追寻创作",
+    "references": [
+      {
+        "songId": "song-elma-01",
+        "lyricJa": "（純音楽：車窓）",
+        "lyricZh": "（纯音乐：车窗）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-elma-08",
+        "lyricJa": "君の真似をして歩いていた",
+        "lyricZh": "我曾模仿着你的样子向前行走",
+        "timestampSec": 92
+      }
+    ],
+    "literature": {
+      "author": "奥斯卡·王尔德",
+      "workTitle": "《谎言的衰朽》",
+      "originalQuote": "生活模仿艺术远胜于艺术模仿生活。",
+      "connectionZh": "王尔德的经典命题直接构成了《艾尔玛》整张专辑与日记的哲学底座：艾尔玛通过模仿艾米的乐谱、照片与足迹，让现实人生化作了艺术的延续。"
+    },
+    "analysisZh": "在《艾尔玛》限定版日记中，“模仿”并非贬义的抄袭，而是人类理解爱与艺术的必经之路。艾尔玛起初照着艾米的木箱书信复刻行程与旋律，最终却在“生活模仿艺术”的循环里长出了属于自己的声音，完成了双专最具思辨性的主题闭环。",
+    "motifIds": ["motif-imitation", "motif-art", "motif-journey", "motif-letter"]
+  },
+  {
+    "id": "inter-13",
+    "arc": "amy-elma",
+    "type": "both",
+    "titleZh": "8/31 × 4/10 × 车窗：倒叙木箱与银河铁道式的生死列车",
+    "references": [
+      {
+        "songId": "song-daka-01",
+        "lyricJa": "（純音楽：8/31）",
+        "lyricZh": "（纯音乐：8月31日）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-daka-13",
+        "lyricJa": "（純音楽：4/10）",
+        "lyricZh": "（纯音乐：4月10日）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-elma-01",
+        "lyricJa": "（純音楽：車窓）",
+        "lyricZh": "（纯音乐：车窗）",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "宫泽贤治",
+      "workTitle": "《银河铁道之夜》",
+      "originalQuote": "穿过夜空与白桦林的列车，载着生者与逝者的思念驶向彼岸。",
+      "connectionZh": "n-buna 深受宫泽贤治影响，《车窗》中规律的铁轨声与孤身凝望窗外流逝风景的意象，正是夜鹿宇宙里连接生者与逝者的铁道隐喻。"
+    },
+    "analysisZh": "《所以我放弃了音乐》故意采用从 8/31 倒推至 4/10 的逆向时间结构，如同拆开一只按时间倒序叠放信纸的木箱；而《艾尔玛》以《车窗》顺时启程，两张专辑在时间轴上首尾相接，将听众送上一列往返于回忆与现实之间的夏日列车。",
+    "motifIds": ["motif-journey", "motif-letter", "motif-memory", "motif-summer"]
+  },
+  {
+    "id": "inter-14",
+    "arc": "amy-elma",
+    "type": "song_echo",
+    "titleZh": "7/13 × 湖畔之城：波罗的海浪与韦特恩湖的声景镜像",
+    "references": [
+      {
+        "songId": "song-daka-05",
+        "lyricJa": "（純音楽：7/13・ヴィスビー海岸録音）",
+        "lyricZh": "（纯音乐：7月13日・维斯比海岸实录）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-elma-05",
+        "lyricJa": "（純音楽：湖の街・ヴェッテルン湖）",
+        "lyricZh": "（纯音乐：湖畔之城・韦特恩湖）",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "两张专辑的第5轨均为极具画面感的水岸纯音乐。艾米在哥特兰岛海岸长椅录下开阔却带着咸湿风声的波罗的海；艾尔玛则在延雪平望向辽阔如海却更加沉静的内陆淡水湖，一海一湖的声景对照，精准折射出两人截然不同却彼此呼应的孤寂质地。",
+    "motifIds": ["motif-sea", "motif-summer", "motif-journey", "motif-memory"]
+  },
+  {
+    "id": "inter-15",
+    "arc": "amy-elma",
+    "type": "song_echo",
+    "titleZh": "5/6 × 森林教堂：诸圣教堂的避雨声与鲁特教堂的无声哀悼",
+    "references": [
+      {
+        "songId": "song-daka-10",
+        "lyricJa": "（純音楽：5/6・ルンド諸聖教会録音）",
+        "lyricZh": "（纯音乐：5月6日・隆德诸圣教堂实录）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-elma-10",
+        "lyricJa": "（純音楽：森の教会・ルーテ教会）",
+        "lyricZh": "（纯音乐：森林教堂・鲁特教堂）",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "第10轨将两座瑞典教堂隔空相连。艾米在隆德诸圣教堂门廊躲避春雨，吉他与雨滴交织出旅途前期的静谧独白；艾尔玛在哥特兰岛北部的鲁特森林教堂停留，庄严肃穆的和声化作一场没有葬礼仪式的无声默哀，为随后情绪彻底释放的终章做好铺垫。",
+    "motifIds": ["motif-rain", "motif-journey", "motif-loss", "motif-memory"]
+  },
+  {
+    "id": "inter-16",
+    "arc": "amy-elma",
+    "type": "literature",
+    "titleZh": "青色与月光的抒情谱系：萩原朔太郎《吠月》的诗学回响",
+    "references": [
+      {
+        "songId": "song-daka-02",
+        "lyricJa": "藍二乗、浅い正午",
+        "lyricZh": "蓝二乘、浅淡的正午",
+        "timestampSec": 55
+      },
+      {
+        "songId": "song-daka-03",
+        "lyricJa": "八月、某、月明かり",
+        "lyricZh": "八月、某、月光",
+        "timestampSec": 12
+      }
+    ],
+    "literature": {
+      "author": "萩原朔太郎",
+      "workTitle": "《吠月》",
+      "originalQuote": "青色的忧郁与苍白月光交织，照亮近代灵魂无处安放的孤独。",
+      "connectionZh": "n-buna 多次提及日本近代诗人萩原朔太郎对其词作意象的深远影响，双专中高频出现的“青/蓝”、“月光”与神经质的自我凝视均带有鲜明的《吠月》诗学底色。"
+    },
+    "analysisZh": "无论是艾米在《蓝二乘》《八月、某、月光》中近乎透明的神经质自白，还是艾尔玛在《海底、月光》中凝望水面的破碎银光，夜鹿都继承了日本近代现代诗中“以冷色与月光显影孤独”的美学传统，让流行摇滚具备了近乎诗集的文学质感。",
+    "motifIds": ["motif-blue", "motif-moonlight", "motif-art", "motif-loss"]
+  }
+]

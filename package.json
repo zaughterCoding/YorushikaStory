@@ -1,0 +1,37 @@
+{
+  "name": "yorushika-archive",
+  "private": true,
+  "version": "0.1.0",
+  "description": "YORUSHIKA ARCHIVE：时空书信与文学宇宙 —— 非盈利同人考据 Web 应用",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "validate": "node scripts/validate-data.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "d3-force": "^3.0.1",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.89.0",
+    "maplibre-gl": "^6.21.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/d3-force": "^3.0.10",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^6.4.6"
+  }
+}

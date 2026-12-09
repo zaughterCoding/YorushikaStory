@@ -1,0 +1,328 @@
+{
+  "nodes": [
+    {
+      "id": "motif-summer",
+      "labelJa": "夏",
+      "labelZh": "夏天",
+      "category": "season",
+      "descriptionZh": "夜鹿宇宙中最核心的时间容器，象征热烈、透明、蝉鸣与注定消逝的青春记忆。",
+      "weight": 10
+    },
+    {
+      "id": "motif-blue",
+      "labelJa": "藍・青",
+      "labelZh": "蓝与青色",
+      "category": "color",
+      "descriptionZh": "贯穿双专的视觉主色调，既代表北欧晴空与深海，也暗喻花绿青般的剧毒痴迷与虚数孤独。",
+      "weight": 9
+    },
+    {
+      "id": "motif-rain",
+      "labelJa": "雨",
+      "labelZh": "雨与晴",
+      "category": "object",
+      "descriptionZh": "情绪与风景转换的气象开关，串联起隆德避雨、维斯比雨后街景与艾尔玛放晴后的释然。",
+      "weight": 8
+    },
+    {
+      "id": "motif-sea",
+      "labelJa": "海・水",
+      "labelZh": "海与水",
+      "category": "object",
+      "descriptionZh": "从波罗的海、韦特恩湖到沉睡海底的鹦鹉螺号，象征辽阔的孤寂与最终的自由归宿。",
+      "weight": 9
+    },
+    {
+      "id": "motif-moonlight",
+      "labelJa": "月明かり",
+      "labelZh": "月光",
+      "category": "object",
+      "descriptionZh": "照亮夜晚自我剖析与海底梦境的冷光源，承载着艾米的虚无爆发与斯德哥尔摩铁男孩的凝望。",
+      "weight": 8
+    },
+    {
+      "id": "motif-coffee",
+      "labelJa": "珈琲",
+      "labelZh": "咖啡",
+      "category": "object",
+      "descriptionZh": "连接艾米廉价黑咖与艾尔玛卡布奇诺的日常信物，在平淡苦涩中沉淀写诗与思念。",
+      "weight": 6
+    },
+    {
+      "id": "motif-letter",
+      "labelJa": "手紙・日記",
+      "labelZh": "书信与日记",
+      "category": "object",
+      "descriptionZh": "跨越生死的叙事载体，由艾米的木箱书信与艾尔玛的巡礼日记共同编织成时空闭环。",
+      "weight": 10
+    },
+    {
+      "id": "motif-music",
+      "labelJa": "音楽",
+      "labelZh": "音乐",
+      "category": "concept",
+      "descriptionZh": "艾米最终选择放弃却又无法割舍的宿命，也是艾尔玛接过并继续唱下去的生命遗产。",
+      "weight": 10
+    },
+    {
+      "id": "motif-art",
+      "labelJa": "芸術",
+      "labelZh": "艺术与创作",
+      "category": "concept",
+      "descriptionZh": "关于真品与赝品、表达与妥协的永恒拷问，是驱动艾米自我毁灭与艾尔玛觉醒的精神核心。",
+      "weight": 9
+    },
+    {
+      "id": "motif-voice",
+      "labelJa": "声",
+      "labelZh": "声音",
+      "category": "concept",
+      "descriptionZh": "对抗时间遗忘的最后凭证，在《游行》《声音》与双专呼名曲中反复回响。",
+      "weight": 7
+    },
+    {
+      "id": "motif-imitation",
+      "labelJa": "模倣",
+      "labelZh": "模仿",
+      "category": "concept",
+      "descriptionZh": "源自王尔德美学的核心命题，艾尔玛通过模仿艾米的足迹与旋律，最终孕育出真实的自我。",
+      "weight": 8
+    },
+    {
+      "id": "motif-journey",
+      "labelJa": "旅",
+      "labelZh": "旅程与行走",
+      "category": "concept",
+      "descriptionZh": "跨越斯德哥尔摩、维斯比、隆德与延雪平的双重空间轨迹，既是逃离也是追寻。",
+      "weight": 9
+    },
+    {
+      "id": "motif-memory",
+      "labelJa": "記憶",
+      "labelZh": "记忆与遗忘",
+      "category": "emotion",
+      "descriptionZh": "在害怕被遗忘与拼命铭记之间拉扯的情感张力，决定着整个故事的温柔底色。",
+      "weight": 9
+    },
+    {
+      "id": "motif-loss",
+      "labelJa": "喪失",
+      "labelZh": "丧失与空洞",
+      "category": "emotion",
+      "descriptionZh": "从艾米内在的理想枯竭到艾尔玛胸口无法填满的空洞，是双专最深沉的悲剧锚点。",
+      "weight": 9
+    }
+  ],
+  "links": [
+    {
+      "source": "motif-summer",
+      "target": "motif-sea",
+      "relationZh": "夏日海风与深海归宿"
+    },
+    {
+      "source": "motif-summer",
+      "target": "motif-memory",
+      "relationZh": "注定消逝的夏末回忆"
+    },
+    {
+      "source": "motif-blue",
+      "target": "motif-sea",
+      "relationZh": "深蓝波罗的海与海底水幕"
+    },
+    {
+      "source": "motif-blue",
+      "target": "motif-loss",
+      "relationZh": "靛蓝二次方的虚数孤独"
+    },
+    {
+      "source": "motif-rain",
+      "target": "motif-coffee",
+      "relationZh": "雨天街角与卡布奇诺"
+    },
+    {
+      "source": "motif-moonlight",
+      "target": "motif-sea",
+      "relationZh": "仰望水面破碎的海底月光"
+    },
+    {
+      "source": "motif-letter",
+      "target": "motif-journey",
+      "relationZh": "循着木箱书信与照片启程"
+    },
+    {
+      "source": "motif-letter",
+      "target": "motif-music",
+      "relationZh": "把未竟的歌封进寄出的信"
+    },
+    {
+      "source": "motif-music",
+      "target": "motif-art",
+      "relationZh": "创作理想与赝品焦虑的碰撞"
+    },
+    {
+      "source": "motif-art",
+      "target": "motif-imitation",
+      "relationZh": "王尔德式“生活模仿艺术”"
+    },
+    {
+      "source": "motif-imitation",
+      "target": "motif-journey",
+      "relationZh": "模仿足迹直至走出自己的步幅"
+    },
+    {
+      "source": "motif-voice",
+      "target": "motif-memory",
+      "relationZh": "用声音对抗时间的遗忘"
+    },
+    {
+      "source": "motif-memory",
+      "target": "motif-loss",
+      "relationZh": "铭记越深、缺席的空洞越痛"
+    },
+    {
+      "source": "motif-loss",
+      "target": "motif-music",
+      "relationZh": "以放弃音乐宣告告别，以歌唱延续生命"
+    },
+    {
+      "source": "motif-letter",
+      "target": "song-daka-01",
+      "relationZh": "8月31日木箱封存倒叙起点"
+    },
+    {
+      "source": "motif-blue",
+      "target": "song-daka-02",
+      "relationZh": "蓝二乘的深邃孤独"
+    },
+    {
+      "source": "motif-moonlight",
+      "target": "song-daka-03",
+      "relationZh": "八月冷月下的虚无嘶吼"
+    },
+    {
+      "source": "motif-coffee",
+      "target": "song-daka-04",
+      "relationZh": "街角廉价咖啡与写诗日常"
+    },
+    {
+      "source": "motif-sea",
+      "target": "song-daka-05",
+      "relationZh": "维斯比海岸树荫长椅海风实录"
+    },
+    {
+      "source": "motif-art",
+      "target": "song-daka-06",
+      "relationZh": "抛开评判的荒诞起舞"
+    },
+    {
+      "source": "motif-rain",
+      "target": "song-daka-07",
+      "relationZh": "六月雨后湿润反光的石板街"
+    },
+    {
+      "source": "motif-blue",
+      "target": "song-daka-08",
+      "relationZh": "剧毒颜料花绿青浸染的五月窗边"
+    },
+    {
+      "source": "motif-art",
+      "target": "song-daka-09",
+      "relationZh": "夜色中对作品赝品性的拷问"
+    },
+    {
+      "source": "motif-rain",
+      "target": "song-daka-10",
+      "relationZh": "隆德诸圣教堂门廊避雨实录"
+    },
+    {
+      "source": "motif-memory",
+      "target": "song-daka-11",
+      "relationZh": "唯恐被遗忘的孤身游行"
+    },
+    {
+      "source": "motif-music",
+      "target": "song-daka-12",
+      "relationZh": "将“你本身就是音乐”托付给艾尔玛"
+    },
+    {
+      "source": "motif-summer",
+      "target": "song-daka-13",
+      "relationZh": "回溯退租启程前的夏末记忆"
+    },
+    {
+      "source": "motif-music",
+      "target": "song-daka-14",
+      "relationZh": "放弃音乐本身化作最终遗作"
+    },
+    {
+      "source": "motif-journey",
+      "target": "song-elma-01",
+      "relationZh": "穿过北欧原野的追寻列车"
+    },
+    {
+      "source": "motif-imitation",
+      "target": "song-elma-02",
+      "relationZh": "镜像回应《蓝二乘》的忧一乘"
+    },
+    {
+      "source": "motif-summer",
+      "target": "song-elma-03",
+      "relationZh": "晚风止息时的夏日花影"
+    },
+    {
+      "source": "motif-coffee",
+      "target": "song-elma-04",
+      "relationZh": "雨日维斯比的灰白卡布奇诺"
+    },
+    {
+      "source": "motif-sea",
+      "target": "song-elma-05",
+      "relationZh": "延雪平韦特恩湖的沉静水景"
+    },
+    {
+      "source": "motif-imitation",
+      "target": "song-elma-06",
+      "relationZh": "在模仿创作中直面神明之舞"
+    },
+    {
+      "source": "motif-rain",
+      "target": "song-elma-07",
+      "relationZh": "连绵阴雨放晴后的澄明视线"
+    },
+    {
+      "source": "motif-journey",
+      "target": "song-elma-08",
+      "relationZh": "从模仿步幅到走出自己的行走"
+    },
+    {
+      "source": "motif-loss",
+      "target": "song-elma-09",
+      "relationZh": "法罗岛狂风中溃决的心中空洞"
+    },
+    {
+      "source": "motif-loss",
+      "target": "song-elma-10",
+      "relationZh": "哥特兰鲁特教堂的肃穆默哀"
+    },
+    {
+      "source": "motif-voice",
+      "target": "song-elma-11",
+      "relationZh": "誓要将艾米的嗓音留存歌中"
+    },
+    {
+      "source": "motif-voice",
+      "target": "song-elma-12",
+      "relationZh": "以自己之声坚定呼唤艾米之名"
+    },
+    {
+      "source": "motif-moonlight",
+      "target": "song-elma-13",
+      "relationZh": "沉入深蓝海底仰望月光"
+    },
+    {
+      "source": "motif-sea",
+      "target": "song-elma-14",
+      "relationZh": "化作鹦鹉螺号永眠夏日深海"
+    }
+  ]
+}
