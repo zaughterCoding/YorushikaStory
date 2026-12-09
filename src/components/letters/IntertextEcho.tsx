@@ -111,9 +111,9 @@ function ReferenceCard({ reference }: { reference: SongReference }) {
         {song.perspective === 'amy' ? "Amy's song" : "Elma's song"}
         {ts !== null && <span className="ml-auto rounded bg-veil/5 px-1.5 font-mono text-[10px]">{fmt(ts)}</span>}
       </p>
-      <p className="mt-1 font-serif text-base font-semibold text-foam">{song.titleJa}</p>
+      <p lang="ja" className="mt-1 font-serif text-base font-semibold text-foam">{song.titleJa}</p>
       <p className="mt-2 font-serif text-[13px] leading-relaxed">
-        <mark className="rounded-sm px-1 py-0.5 text-foam" style={{ background: instrumental ? 'transparent' : `${alpha(c, 0.15)}` }}>
+        <mark lang="ja" className="rounded-sm px-1 py-0.5 font-serif text-foam" style={{ background: instrumental ? 'transparent' : `${alpha(c, 0.15)}` }}>
           {reference.lyricJa}
         </mark>
       </p>
@@ -151,7 +151,7 @@ function SourceBlock({ item }: { item: Intertextuality }) {
         </p>
       )}
       <p className={`text-xs leading-[1.8] text-foam/70 ${lit ? 'mt-3 border-t border-veil/10 pt-3' : 'mt-2'}`}>{item.analysisZh}</p>
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      <div lang="ja" className="mt-3 flex flex-wrap gap-1.5">
         {item.motifIds.map((id) => {
           const m = motifById.get(id)!
           const on = focused ? focused === id : activeMotifIds.includes(id)

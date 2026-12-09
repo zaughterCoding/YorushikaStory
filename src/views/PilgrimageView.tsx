@@ -148,7 +148,7 @@ function SpotDetail({ loc }: { loc: Location }) {
           <span className="text-amy">取景提示</span>：{loc.photoHintZh}
         </span>
       </p>
-      <div className="flex flex-wrap gap-1.5">
+      <div lang="ja" className="flex flex-wrap gap-1.5">
         {loc.relatedSongIds.map((id) => {
           const s = songById.get(id)!
           const c = PERSPECTIVE_COLOR[s.perspective]

@@ -72,7 +72,7 @@ export function PlayerPopover() {
           <header className="flex items-start gap-3 border-b border-veil/10 px-4 py-3">
             <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: song ? PERSPECTIVE_COLOR[song.perspective] : '#888' }} />
             <div className="min-w-0 flex-1">
-              <p className="truncate font-serif text-base font-semibold text-foam">{song?.titleJa ?? '未选择曲目'}</p>
+              <p lang="ja" className="truncate font-serif text-base font-semibold text-foam">{song?.titleJa ?? '未选择曲目'}</p>
               <p className="truncate text-xs text-mist">
                 {song ? `${song.titleZh} · ${song.album === 'elma' ? '『エルマ』' : '『だから僕は音楽を辞めた』'} #${song.trackNumber}` : ''}
               </p>
@@ -263,7 +263,7 @@ function LocalPane({ song }: { song: Song }) {
               + 添加
             </button>
           </div>
-          <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto">
+          <div lang="ja" className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto">
             {mountedIds.map((id) => {
               const s = songById.get(id)!
               const c = PERSPECTIVE_COLOR[s.perspective]

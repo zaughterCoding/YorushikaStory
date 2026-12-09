@@ -52,12 +52,12 @@ function Parchment({ letter }: { letter: Letter }) {
       <h3 className="mt-1 pr-20 font-display text-2xl font-semibold leading-tight">
         {isAmy ? `Letter ${seq}` : `Diary ${seq}`}: {loc?.region ?? 'Sekimachi'}
       </h3>
-      <p className="pr-16 font-serif text-sm font-semibold text-parchment-ink/80">
+      <p lang="ja" className="pr-16 font-serif text-sm font-semibold text-parchment-ink/80">
         （{isAmy ? `手紙${kanji(seq)}` : `日記${kanji(seq)}`}、{letter.titleJa.replace(/^.*?（|）$/g, '')}）
       </p>
 
       <p className="mt-4 font-hand text-lg leading-relaxed text-parchment-ink/85">{isAmy ? 'Dear Elma,' : 'Dear Amy,'}</p>
-      <blockquote className="mt-1 font-serif text-[17px] leading-relaxed">「{letter.excerptJa}」</blockquote>
+      <blockquote lang="ja" className="mt-1 font-serif text-[17px] leading-relaxed">「{letter.excerptJa}」</blockquote>
       <p className="mt-3 text-[13px] leading-[1.85] text-parchment-ink/80">{letter.summaryZh}</p>
 
       <footer className="mt-4 flex items-end justify-between gap-4 border-t border-parchment-ink/15 pt-3">
@@ -118,7 +118,7 @@ function LetterLinks({ letter }: { letter: Letter }) {
           )
         })}
       </div>
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div lang="ja" className="flex flex-wrap items-center gap-1.5">
         <Music2 className="size-3.5 text-mist" />
         {letter.relatedSongIds.map((id) => {
           const s = songById.get(id)!

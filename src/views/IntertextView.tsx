@@ -169,7 +169,7 @@ function MobileCard({ item, open, onToggle }: { item: Intertextuality; open: boo
             {item.references.map((r) => {
               const s = songById.get(r.songId)!
               return (
-                <span key={r.songId} className="inline-flex items-center gap-1 font-serif text-xs" style={{ color: PERSPECTIVE_COLOR[s.perspective] }}>
+                <span key={r.songId} lang="ja" className="inline-flex items-center gap-1 font-serif text-xs" style={{ color: PERSPECTIVE_COLOR[s.perspective] }}>
                   <span className="size-1.5 rounded-full" style={{ background: PERSPECTIVE_COLOR[s.perspective] }} />
                   {s.titleJa}
                 </span>
@@ -210,7 +210,7 @@ function IndexCard({ item, on, onClick }: { item: Intertextuality; on: boolean; 
         {item.references.map((r) => {
           const s = songById.get(r.songId)!
           return (
-            <span key={r.songId} className="inline-flex items-center gap-1 font-serif text-[11px]" style={{ color: PERSPECTIVE_COLOR[s.perspective] }}>
+            <span key={r.songId} lang="ja" className="inline-flex items-center gap-1 font-serif text-[11px]" style={{ color: PERSPECTIVE_COLOR[s.perspective] }}>
               <span className="size-1.5 rounded-full" style={{ background: PERSPECTIVE_COLOR[s.perspective] }} />
               {s.titleJa}
             </span>

@@ -276,6 +276,7 @@ export function MotifGraph() {
                       strokeWidth={3}
                       paintOrder="stroke"
                       className="pointer-events-none font-serif"
+                      lang="ja"
                     >
                       {n.label}
                     </text>
@@ -318,7 +319,7 @@ export function MotifGraph() {
                     strokeWidth={selected ? 2 : 1.2}
                     filter={selected ? 'url(#motif-glow)' : undefined}
                   />
-                  <text textAnchor="middle" dy="0.36em" fontSize={fs} style={{ fill: lit ? 'var(--color-accent)' : 'var(--color-foam)' }} className="pointer-events-none font-serif">
+                  <text lang="ja" textAnchor="middle" dy="0.36em" fontSize={fs} style={{ fill: lit ? 'var(--color-accent)' : 'var(--color-foam)' }} className="pointer-events-none font-serif">
                     {n.label}
                   </text>
                 </g>

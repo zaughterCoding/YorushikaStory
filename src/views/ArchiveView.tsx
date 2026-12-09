@@ -102,7 +102,7 @@ function DesktopArchiveView() {
       <div className="hidden grid-cols-[1fr_44px_1fr] gap-3 px-4 pt-3 md:grid">
         {(['dakaboku', 'elma'] as const).map((k, i) => (
           <div key={k} className={`rounded-lg px-3 py-2 ${i === 1 ? 'col-start-3' : ''}`} style={{ background: `${alpha(PERSPECTIVE_COLOR[ALBUMS[k].who], 0.08)}` }}>
-            <p className="font-serif text-base font-semibold" style={{ color: PERSPECTIVE_COLOR[ALBUMS[k].who] }}>
+            <p lang="ja" className="font-serif text-base font-semibold" style={{ color: PERSPECTIVE_COLOR[ALBUMS[k].who] }}>
               『{ALBUMS[k].ja}』
             </p>
             <p className="text-[11px] text-mist">
@@ -152,7 +152,7 @@ function SongCard({ song, dim }: { song: Song; dim: boolean }) {
           <span className="font-mono text-[11px] md:hidden" style={{ color: c }}>
             {String(song.trackNumber).padStart(2, '0')}
           </span>
-          <h3 className="font-serif text-base font-semibold text-foam">{song.titleJa}</h3>
+          <h3 lang="ja" className="font-serif text-base font-semibold text-foam">{song.titleJa}</h3>
           <span className="text-xs text-mist">{song.titleZh}</span>
           {song.isInstrumental && <span className="ml-auto rounded bg-veil/5 px-1.5 py-px text-[10px] text-mist">Inst.</span>}
         </div>
@@ -163,7 +163,7 @@ function SongCard({ song, dim }: { song: Song; dim: boolean }) {
         <div className="mt-3 space-y-2.5 border-t border-veil/10 pt-3 text-xs">
           <div className="flex flex-wrap gap-1.5">
             {song.motifIds.map((id) => (
-              <span key={id} className="rounded border border-veil/15 px-1.5 py-px font-serif text-[11px] text-foam/80">
+              <span lang="ja" key={id} className="rounded border border-veil/15 px-1.5 py-px font-serif text-[11px] text-foam/80">
                 # {motifById.get(id)!.labelJa}
               </span>
             ))}
@@ -248,7 +248,7 @@ function MobileArchiveView() {
         items.length ? (
           <section key={k} className="mt-5">
             <h3 className="mb-2 flex items-baseline gap-2 px-1">
-              <span className="font-serif text-base font-semibold" style={{ color: PERSPECTIVE_COLOR[ALBUMS[k].who] }}>
+              <span lang="ja" className="font-serif text-base font-semibold" style={{ color: PERSPECTIVE_COLOR[ALBUMS[k].who] }}>
                 『{ALBUMS[k].ja}』
               </span>
               <span className="truncate text-[11px] text-mist">{ALBUMS[k].who === 'amy' ? '艾米视角' : '艾尔玛视角'}</span>
@@ -287,7 +287,7 @@ function MobileSongRow({ song }: { song: Song }) {
           </span>
           <span className="min-w-0 flex-1">
             <span className="flex items-baseline gap-2">
-              <span className="truncate font-serif text-[15px] font-semibold text-foam">{song.titleJa}</span>
+              <span lang="ja" className="truncate font-serif text-[15px] font-semibold text-foam">{song.titleJa}</span>
               {song.isInstrumental && <span className="shrink-0 rounded bg-veil/5 px-1 text-[10px] text-mist">Inst.</span>}
             </span>
             <span className="block truncate text-xs text-mist">{song.titleZh}</span>
@@ -308,7 +308,7 @@ function MobileSongRow({ song }: { song: Song }) {
           <p className="text-[13px] leading-relaxed text-foam/80">{song.storySummaryZh}</p>
           <div className="flex flex-wrap gap-1.5">
             {song.motifIds.map((id) => (
-              <span key={id} className="rounded border border-veil/15 px-1.5 py-px font-serif text-[11px] text-foam/80">
+              <span lang="ja" key={id} className="rounded border border-veil/15 px-1.5 py-px font-serif text-[11px] text-foam/80">
                 # {motifById.get(id)!.labelJa}
               </span>
             ))}

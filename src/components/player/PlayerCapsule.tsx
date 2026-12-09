@@ -43,7 +43,7 @@ export function PlayerCapsule() {
           <MiniBars active={playing} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-serif text-sm text-foam">{song?.titleJa ?? '—'}</span>
+          <span lang="ja" className="block truncate font-serif text-sm text-foam">{song?.titleJa ?? '—'}</span>
           <span className="mt-1.5 block h-0.5 overflow-hidden rounded bg-veil/10">
             <span className="block h-full rounded bg-elma/80 transition-[width] duration-300" style={{ width: `${progress * 100}%` }} />
           </span>

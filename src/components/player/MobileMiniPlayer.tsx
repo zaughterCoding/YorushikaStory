@@ -31,7 +31,7 @@ export function MobileMiniPlayer() {
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5">
             {song && <span className="size-1.5 shrink-0 rounded-full" style={{ background: PERSPECTIVE_COLOR[song.perspective] }} />}
-            <span className="truncate font-serif text-sm text-foam">{song?.titleJa ?? '—'}</span>
+            <span lang="ja" className="truncate font-serif text-sm text-foam">{song?.titleJa ?? '—'}</span>
           </span>
           <span className="block truncate text-[11px] text-mist">
             {song ? `${song.titleZh} · ${hasLocal ? '本地音频' : '点按展开播放器'}` : '尚未选择曲目'}

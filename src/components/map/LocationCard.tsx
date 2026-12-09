@@ -42,7 +42,7 @@ export function LocationCard() {
             <h3 className="mt-1.5 font-serif text-[15px] font-semibold leading-snug text-foam">{loc.nameZh}</h3>
             <p className="text-[11px] text-mist">{loc.nameEn}</p>
             <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-foam/75 lg:line-clamp-4">{loc.significanceZh}</p>
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
+            <div lang="ja" className="mt-2.5 flex flex-wrap gap-1.5">
               {loc.relatedSongIds.map((id) => {
                 const s = songById.get(id)!
                 const c = PERSPECTIVE_COLOR[s.perspective]

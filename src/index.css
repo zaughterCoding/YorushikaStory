@@ -26,10 +26,21 @@
   --postmark-amy: #2e6f95;
   --postmark-elma: #a8613f;
 
-  --font-display: 'Cormorant Garamond', 'Noto Serif JP', serif;
-  --font-serif: 'Noto Serif JP', 'Songti SC', serif;
-  --font-sans: 'Noto Sans JP', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  /*
+   * 中文正文用思源（Noto）SC，日文片段（lang="ja"）切换到同一家族的 JP 版：
+   * 两者字形设计与字重完全一致，避免 JP 字体缺简体字时回退到系统字体造成粗细不一。
+   */
+  --font-display: 'Cormorant Garamond', 'Noto Serif SC', 'Noto Serif JP', serif;
+  --font-serif: 'Noto Serif SC', 'Noto Serif JP', 'Songti SC', serif;
+  --font-sans: 'Noto Sans SC', 'Noto Sans JP', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --font-hand: 'Homemade Apple', 'Cormorant Garamond', cursive;
+}
+
+/* 日文文本（歌名、信件原文、歌词、意象名）：优先 JP 字形（如「辞」「乗」「直」的日本写法） */
+:lang(ja) {
+  --font-display: 'Cormorant Garamond', 'Noto Serif JP', 'Noto Serif SC', serif;
+  --font-serif: 'Noto Serif JP', 'Noto Serif SC', serif;
+  --font-sans: 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif;
 }
 
 :root[data-theme='dark'] {

@@ -23,7 +23,7 @@ export function MotifInfo() {
         {motif ? (
           <motion.div key={motif.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
             <div className="flex items-center gap-2">
-              <span className="font-serif text-base font-semibold text-amy">{motif.labelJa}</span>
+              <span lang="ja" className="font-serif text-base font-semibold text-amy">{motif.labelJa}</span>
               <span className="text-xs text-mist">{motif.labelZh}</span>
               <span className="rounded bg-veil/5 px-1.5 text-[10px] text-mist">{CATEGORY[motif.category]}</span>
               {selectedMotifId === motif.id && (
@@ -33,7 +33,7 @@ export function MotifInfo() {
               )}
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-foam/75">{motif.descriptionZh}</p>
-            <div className="mt-2 flex max-h-24 flex-wrap gap-1 overflow-y-auto">
+            <div lang="ja" className="mt-2 flex max-h-24 flex-wrap gap-1 overflow-y-auto">
               {songsByMotif(motif.id).map((s) => (
                 <button
                   key={s.id}
@@ -50,7 +50,7 @@ export function MotifInfo() {
           <motion.div key="song" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
             <p className="text-xs text-mist">
               当前曲目
-              <span className="ml-1.5 font-serif text-sm" style={{ color: song ? PERSPECTIVE_COLOR[song.perspective] : undefined }}>
+              <span lang="ja" className="ml-1.5 font-serif text-sm" style={{ color: song ? PERSPECTIVE_COLOR[song.perspective] : undefined }}>
                 {song?.titleJa ?? '—'}
               </span>
             </p>

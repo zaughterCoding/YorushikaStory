@@ -144,7 +144,7 @@ function TourCard({ index }: { index: number }) {
 
         <p className="mt-4 font-serif text-[15px] leading-[1.95] text-foam/90">{stop.narration}</p>
 
-        <blockquote className="mt-4 border-l-2 pl-3 font-serif text-sm leading-relaxed text-foam/70" style={{ borderColor: alpha(c, 0.5) }}>
+        <blockquote lang="ja" className="mt-4 border-l-2 pl-3 font-serif text-sm leading-relaxed text-foam/70" style={{ borderColor: alpha(c, 0.5) }}>
           「{letter.excerptJa}」
           <footer className="mt-1 text-xs text-mist">—— {letter.author === 'amy' ? '艾米的信' : '艾尔玛的日记'} · {letter.dateLabel}</footer>
         </blockquote>
@@ -155,7 +155,7 @@ function TourCard({ index }: { index: number }) {
             <Music2 className="size-4" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-serif text-[15px] text-foam">{song.titleJa}</p>
+            <p lang="ja" className="truncate font-serif text-[15px] text-foam">{song.titleJa}</p>
             <p className="truncate text-xs text-mist">
               {song.titleZh} · {song.album === 'dakaboku' ? '『だから僕は音楽を辞めた』' : '『エルマ』'} #{song.trackNumber}
             </p>
