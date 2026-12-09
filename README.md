@@ -48,7 +48,7 @@ npm run preview    # 预览生产构建
 | `intertextuality.json` | 多对多互文条目，`literature` 可为 `null` |
 | `motifs.json` | 意象图谱（节点 + 意象↔意象 / 意象↔曲目连线） |
 
-所有核心实体带 `arc` 字段，为扩展至夜鹿全专辑预留。补充 B 站视频号只需填写 `songs.json` 的 `bilibiliBvid`；修改数据后运行 `npm run validate` 检查引用完整性。
+所有核心实体带 `arc` 字段，为扩展至夜鹿全专辑预留。补充 B 站视频只需填写 `songs.json` 的 `bilibiliBvid`（合集视频再加 `bilibiliPage` 指定分 P）；修改数据后运行 `npm run validate` 检查引用完整性。
 
 ### 扩展插槽
 

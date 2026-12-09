@@ -88,14 +88,15 @@ export function PlayerPopover() {
 
 function BilibiliPane({ song }: { song: Song }) {
   const keyword = encodeURIComponent(`ヨルシカ ${song.titleJa}`)
+  const page = song.bilibiliPage ?? 1
   return (
     <div className="space-y-3">
       {song.bilibiliBvid ? (
         <div className="aspect-video overflow-hidden rounded-lg border border-white/10 bg-black">
           <iframe
-            key={song.bilibiliBvid}
+            key={`${song.bilibiliBvid}-${page}`}
             title={`B 站：${song.titleJa}`}
-            src={`https://player.bilibili.com/player.html?isOutside=true&bvid=${song.bilibiliBvid}&p=1&autoplay=0&danmaku=0&high_quality=1`}
+            src={`https://player.bilibili.com/player.html?isOutside=true&bvid=${song.bilibiliBvid}&p=${page}&autoplay=0&danmaku=0&high_quality=1`}
             className="size-full"
             allow="autoplay; fullscreen; encrypted-media"
             allowFullScreen
@@ -118,7 +119,7 @@ function BilibiliPane({ song }: { song: Song }) {
       )}
       <div className="flex flex-wrap gap-3 text-xs text-mist">
         {song.bilibiliBvid && (
-          <a className="inline-flex items-center gap-1 hover:text-foam" href={`https://www.bilibili.com/video/${song.bilibiliBvid}`} target="_blank" rel="noopener noreferrer">
+          <a className="inline-flex items-center gap-1 hover:text-foam" href={`https://www.bilibili.com/video/${song.bilibiliBvid}${page > 1 ? `?p=${page}` : ''}`} target="_blank" rel="noopener noreferrer">
             <ExternalLink className="size-3" /> 在 B 站打开
           </a>
         )}

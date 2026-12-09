@@ -20,6 +20,8 @@ export interface Song {
   locationIds: string[]
   motifIds: string[]
   bilibiliBvid: string | null
+  /** 合集视频中的分 P 序号（从 1 开始），缺省为 1 */
+  bilibiliPage?: number
   youtubeId: string | null
   pairedSongId: string | null
 }

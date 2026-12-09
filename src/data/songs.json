@@ -11,7 +11,8 @@
     "storySummaryZh": "故事倒叙的起点，记录着艾米在斯德哥尔摩老城石板路录下的夏日杂踏声与木箱封存前的最后一天。平静的钢琴与街头环境音交织，为整趟以告别为终点的瑞典之旅拉开序幕。",
     "locationIds": ["loc-stockholm-gamla-stan"],
     "motifIds": ["motif-summer", "motif-letter", "motif-journey"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 1,
     "youtubeId": null,
     "pairedSongId": "song-elma-01"
   },
@@ -28,6 +29,7 @@
     "locationIds": ["loc-stockholm-gamla-stan", "loc-visby-ringmuren"],
     "motifIds": ["motif-blue", "motif-music", "motif-art", "motif-loss"],
     "bilibiliBvid": "BV1Zg411R7r3",
+    "bilibiliPage": 1,
     "youtubeId": "4MoRLTAJY_0",
     "pairedSongId": "song-elma-02"
   },
@@ -44,6 +46,7 @@
     "locationIds": ["loc-stockholm-gamla-stan", "loc-stockholm-jarnpojken"],
     "motifIds": ["motif-summer", "motif-moonlight", "motif-music", "motif-loss"],
     "bilibiliBvid": "BV15km1BMEoo",
+    "bilibiliPage": 1,
     "youtubeId": "Vs5NViM8TSY",
     "pairedSongId": "song-elma-03"
   },
@@ -59,7 +62,8 @@
     "storySummaryZh": "旅途中难得的静谧日常。艾米坐在街角喝着便宜的咖啡，思考诗句、贫困与生活的重量，却在看似平淡的吐槽中流露出对创作本质的执拗——即便一无所有，笔尖仍停不下来。",
     "locationIds": ["loc-visby-botaniska", "loc-visby-st-karin"],
     "motifIds": ["motif-coffee", "motif-art", "motif-journey"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 4,
     "youtubeId": null,
     "pairedSongId": "song-elma-04"
   },
@@ -75,7 +79,8 @@
     "storySummaryZh": "录制于维斯比阿尔梅达伦以北海岸线树荫长椅上的纯音乐。海风、脚步声与温柔的吉他声交融，定格了艾米在哥特兰岛眺望波罗的海时短暂被治愈的午后时光。",
     "locationIds": ["loc-visby-almedalen-coast", "loc-visby-ringmuren"],
     "motifIds": ["motif-summer", "motif-sea", "motif-journey"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 5,
     "youtubeId": null,
     "pairedSongId": "song-elma-05"
   },
@@ -91,7 +96,8 @@
     "storySummaryZh": "用轻快躁动的节拍包裹着自暴自弃的讽刺与释放。艾米抛开道德、理智与世俗评判，邀约人们在无意义的青春尽头忘情起舞，像是一场明知终局却仍要燃尽的狂欢。",
     "locationIds": ["loc-visby-windmill", "loc-visby-hogklint"],
     "motifIds": ["motif-music", "motif-art", "motif-loss"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 6,
     "youtubeId": null,
     "pairedSongId": "song-elma-06"
   },
@@ -107,7 +113,8 @@
     "storySummaryZh": "六月雨歇之后，湿润反光的北欧石板街让艾米重新审视“描写风景”的意义。他意识到语言与旋律总在追赶消逝的瞬间，于是试着把雨后清澈的空气与街道封进乐曲之中。",
     "locationIds": ["loc-visby-st-karin", "loc-lund-allhelgonakyrkan"],
     "motifIds": ["motif-rain", "motif-art", "motif-journey", "motif-memory"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 7,
     "youtubeId": null,
     "pairedSongId": "song-elma-07"
   },
@@ -123,7 +130,8 @@
     "storySummaryZh": "初夏五月，艾米倚在被浓郁青绿色浸染的窗边回望过去。花绿青是既鲜艳又带毒性的颜料，恰如他对音乐既痴迷又被其反噬的心境，在疾走的旋律中透出窒息般的透明感。",
     "locationIds": ["loc-linkoping-gamla", "loc-visby-botaniska"],
     "motifIds": ["motif-blue", "motif-summer", "motif-art", "motif-memory"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 8,
     "youtubeId": null,
     "pairedSongId": "song-elma-08"
   },
@@ -139,7 +147,8 @@
     "storySummaryZh": "当白昼褪去，艾米在似夜非夜的暮色中陷入深层自我怀疑。作品是否只是廉价的赝品、自己是否配得上“艺术”之名，这些尖锐的拷问在冷冽的吉他声里反复回荡。",
     "locationIds": ["loc-lund-cathedral", "loc-stockholm-st-george"],
     "motifIds": ["motif-moonlight", "motif-art", "motif-imitation", "motif-loss"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 9,
     "youtubeId": null,
     "pairedSongId": "song-elma-09"
   },
@@ -155,7 +164,8 @@
     "storySummaryZh": "录制于隆德诸圣教堂门廊避雨时的纯音乐。绵密的雨声与克制的木吉他声勾勒出异乡独行的寂静，也是艾米在书信中向艾尔玛倾诉心境转折的重要时空锚点。",
     "locationIds": ["loc-lund-allhelgonakyrkan"],
     "motifIds": ["motif-rain", "motif-letter", "motif-journey"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 10,
     "youtubeId": null,
     "pairedSongId": "song-elma-10"
   },
@@ -171,7 +181,8 @@
     "storySummaryZh": "艾米在孤身行走的旅途中反复记起艾尔玛的温度与背影。即便终将淡出彼此的生命，他也祈愿艾尔玛永远不要忘记这场只属于他一个人的寂静游行，以及留在纸页上的足迹。",
     "locationIds": ["loc-lund-kiliansgatan", "loc-stockholm-gamla-stan"],
     "motifIds": ["motif-journey", "motif-memory", "motif-voice", "motif-loss"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 11,
     "youtubeId": "ry3Tupx4BL4",
     "pairedSongId": "song-elma-11"
   },
@@ -187,7 +198,8 @@
     "storySummaryZh": "艾米直接写给艾尔玛的温柔告白与托付。在自己即将放弃音乐、沉入寂静之前，他赞美艾尔玛纯净的目光与未来的可能，将未竟的歌与活下去的希望悄悄交到她手中。",
     "locationIds": ["loc-visby-hogklint", "loc-gotland-rute-church"],
     "motifIds": ["motif-letter", "motif-music", "motif-voice", "motif-memory"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 12,
     "youtubeId": null,
     "pairedSongId": "song-elma-12"
   },
@@ -203,7 +215,8 @@
     "storySummaryZh": "倒叙时间线回溯至艾米启程前夕的旧日夏末记忆（关町暮色与铃虫鸣声）。空灵的弦音像记忆退潮前的最后一次回眸，连接起他退租离开日本、踏上瑞典单程旅途的决定。",
     "locationIds": ["loc-stockholm-gamla-stan"],
     "motifIds": ["motif-summer", "motif-memory", "motif-journey"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1gtWtz3ELo",
+    "bilibiliPage": 13,
     "youtubeId": null,
     "pairedSongId": "song-elma-13"
   },
@@ -220,6 +233,7 @@
     "locationIds": ["loc-stockholm-gamla-stan", "loc-visby-ringmuren"],
     "motifIds": ["motif-music", "motif-art", "motif-letter", "motif-loss"],
     "bilibiliBvid": "BV1WLBTY8EKs",
+    "bilibiliPage": 1,
     "youtubeId": "KTZ-y85Erus",
     "pairedSongId": "song-elma-14"
   },
@@ -235,7 +249,8 @@
     "storySummaryZh": "收到艾米留下的木箱书信与照片后，艾尔玛坐上穿越瑞典原野的列车。伴随规律的铁轨声与钢琴旋律，她隔着车窗望向艾米曾经看过的风景，正式踏上追寻与模仿他的旅程。",
     "locationIds": ["loc-sweden-railway", "loc-stockholm-gamla-stan"],
     "motifIds": ["motif-journey", "motif-letter", "motif-memory"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 1,
     "youtubeId": null,
     "pairedSongId": "song-daka-01"
   },
@@ -251,7 +266,8 @@
     "storySummaryZh": "与《蓝二乘》精准镜像的艾尔玛视角开篇曲。她带着失去艾米的深沉忧郁独自前行，站在艾米曾经停留的风景里，试图理解他信中反复提及的妥协、孤独与“只属于你的音乐”。",
     "locationIds": ["loc-visby-ringmuren", "loc-stockholm-gamla-stan"],
     "motifIds": ["motif-blue", "motif-music", "motif-imitation", "motif-loss"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 2,
     "youtubeId": null,
     "pairedSongId": "song-daka-02"
   },
@@ -267,7 +283,8 @@
     "storySummaryZh": "对应《八月、某、月光》的温柔回响。傍晚海风停歇之际，艾尔玛在盛开的花影与余晖中迷失思绪，不同于艾米的尖锐愤世，她以细腻恍惚的笔触触摸着他留下的夏日残像。",
     "locationIds": ["loc-visby-botaniska", "loc-visby-almedalen-coast"],
     "motifIds": ["motif-summer", "motif-sea", "motif-imitation", "motif-memory"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 3,
     "youtubeId": null,
     "pairedSongId": "song-daka-03"
   },
@@ -283,7 +300,8 @@
     "storySummaryZh": "与《写诗人与咖啡》遥相呼应。艾尔玛在维斯比雨天的咖啡馆里点了一杯卡布奇诺，看着灰白奶泡与窗外雨丝，用轻盈却暗藏酸涩的旋律写下对艾米的思念与无法言说的空白。",
     "locationIds": ["loc-visby-st-karin", "loc-visby-ringmuren"],
     "motifIds": ["motif-rain", "motif-coffee", "motif-art", "motif-memory"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 4,
     "youtubeId": "PWbRleMGagU",
     "pairedSongId": "song-daka-04"
   },
@@ -299,7 +317,8 @@
     "storySummaryZh": "艾尔玛抵达延雪平、漫步在韦特恩湖畔时记录的纯音乐。澄澈而略带凉意的旋律映照着辽阔湖面，与艾米在维斯比海边录下的《7/13》隔空形成海与湖的静谧对照。",
     "locationIds": ["loc-jonkoping-lake-vattern"],
     "motifIds": ["motif-sea", "motif-journey", "motif-memory"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 5,
     "youtubeId": null,
     "pairedSongId": "song-daka-05"
   },
@@ -315,7 +334,8 @@
     "storySummaryZh": "呼应《起舞吧》，艾尔玛以更具戏剧张力的摇滚节奏探讨信仰、艺术与虚妄。她逐渐发现自己在模仿艾米写歌的过程中，也开始直面他生前曾苦苦挣扎的创作焦虑与神性拷问。",
     "locationIds": ["loc-lund-cathedral", "loc-visby-windmill"],
     "motifIds": ["motif-music", "motif-art", "motif-imitation"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 6,
     "youtubeId": null,
     "pairedSongId": "song-daka-06"
   },
@@ -331,7 +351,8 @@
     "storySummaryZh": "对应《六月描绘雨后的街道》。当连绵阴雨终于放晴，阳光洒满北欧古城的屋顶与石阶，艾尔玛的心情也随之短暂澄明，试着用自己的双眼去重新发现世界本身的色彩。",
     "locationIds": ["loc-visby-ringmuren", "loc-linkoping-gamla"],
     "motifIds": ["motif-rain", "motif-summer", "motif-journey"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 7,
     "youtubeId": null,
     "pairedSongId": "song-daka-07"
   },
@@ -347,7 +368,8 @@
     "storySummaryZh": "艾尔玛在隆德与维斯比的街头持续徒步，对照艾米留下的老照片一步步丈量他的足迹。从最初的迷茫模仿到学会用自己的步伐丈量风景，这首歌记录了她内在情绪的悄然成长。",
     "locationIds": ["loc-lund-kiliansgatan", "loc-linkoping-gamla"],
     "motifIds": ["motif-journey", "motif-imitation", "motif-memory"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 8,
     "youtubeId": null,
     "pairedSongId": "song-daka-08"
   },
@@ -363,7 +385,8 @@
     "storySummaryZh": "艾尔玛情绪堤坝彻底溃决的核心篇章。在哥特兰岛与法罗岛辽阔荒凉的海岸风中，她终于无法再假装平静，直面艾米缺席后胸口那道永远无法填满的巨大空洞与剧痛。",
     "locationIds": ["loc-faro-langhammars", "loc-visby-hogklint"],
     "motifIds": ["motif-loss", "motif-sea", "motif-memory", "motif-voice"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 9,
     "youtubeId": "DlyG6MAKUOA",
     "pairedSongId": "song-daka-09"
   },
@@ -379,7 +402,8 @@
     "storySummaryZh": "对应《5/6》的纯音乐间奏，描绘艾尔玛造访哥特兰岛北部被林木环绕的鲁特教堂时的肃穆氛围。庄严而孤寂的和声仿佛为逝者默哀，也是全专步入终章前的情感缓冲。",
     "locationIds": ["loc-gotland-rute-church"],
     "motifIds": ["motif-journey", "motif-loss", "motif-memory"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 10,
     "youtubeId": null,
     "pairedSongId": "song-daka-10"
   },
@@ -395,7 +419,8 @@
     "storySummaryZh": "与《游行》形成双声道互文。艾尔玛在夜色与风声中追忆艾米的嗓音，即便记忆中的轮廓终将模糊，她仍拼命想把他的声音、呼吸与说过的每句话牢牢刻进旋律里。",
     "locationIds": ["loc-stockholm-jarnpojken", "loc-stockholm-st-george"],
     "motifIds": ["motif-voice", "motif-memory", "motif-music", "motif-loss"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 11,
     "youtubeId": null,
     "pairedSongId": "song-daka-11"
   },
@@ -411,7 +436,8 @@
     "storySummaryZh": "与《艾尔玛》对称的呼名曲。艾尔玛不再只是被动追随的影子，而是向已不在人世的艾米发出最温柔也最坚定的回应——她接过了他的歌与目光，也终于学会用自己的方式唱出他的名字。",
     "locationIds": ["loc-visby-ringmuren", "loc-visby-almedalen-coast"],
     "motifIds": ["motif-letter", "motif-music", "motif-imitation", "motif-voice"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 12,
     "youtubeId": null,
     "pairedSongId": "song-daka-12"
   },
@@ -427,7 +453,8 @@
     "storySummaryZh": "全专最后一段纯音乐，宛如沉入深蓝海底仰望水面破碎月光的梦境。它把艾米对大海、月色与沉没的执念温柔托起，为最终章《鹦鹉螺》的盛大落幕铺开深邃水幕。",
     "locationIds": ["loc-visby-hogklint", "loc-faro-langhammars"],
     "motifIds": ["motif-sea", "motif-moonlight", "motif-blue"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 13,
     "youtubeId": null,
     "pairedSongId": "song-daka-13"
   },
@@ -443,7 +470,8 @@
     "storySummaryZh": "双概念专辑的宏大终曲，以凡尔纳《海底两万里》的鹦鹉螺号隐喻永远沉睡在夏日海风中的艾米。艾尔玛在隆德街景与幻梦交错中与他作别，让两人跨越生死的书信与音乐在此圆满闭环。",
     "locationIds": ["loc-lund-bantorget", "loc-lund-kiliansgatan", "loc-stockholm-gamla-stan"],
     "motifIds": ["motif-sea", "motif-summer", "motif-music", "motif-memory", "motif-loss"],
-    "bilibiliBvid": null,
+    "bilibiliBvid": "BV1HJ4m1V7zL",
+    "bilibiliPage": 14,
     "youtubeId": "j83OVgv6woA",
     "pairedSongId": "song-daka-14"
   }
