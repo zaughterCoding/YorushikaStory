@@ -8,6 +8,7 @@ import { PERSPECTIVE_COLOR } from '../components/map/geo'
 import { intertextualities, letters, motifGraph, songById } from '../data'
 import { useArchiveStore } from '../store/useArchiveStore'
 import type { IntertextType, Intertextuality } from '../types'
+import { alpha } from '../theme'
 
 const TYPES: { id: IntertextType | 'all'; label: string }[] = [
   { id: 'all', label: '全部' },
@@ -40,7 +41,7 @@ export function IntertextView() {
   return (
     <div className="grid gap-4 lg:h-full lg:grid-cols-[minmax(320px,0.85fr)_minmax(0,1.3fr)] lg:gap-5">
       <Panel title={<>文学の交点 <span className="text-mist">· {list.length} / {intertextualities.length}</span></>} bodyClassName="flex flex-col" className="max-h-[80vh] lg:max-h-none lg:min-h-0">
-        <div className="space-y-2.5 border-b border-white/10 p-4">
+        <div className="space-y-2.5 border-b border-veil/10 p-4">
           <div className="flex flex-wrap gap-1.5">
             {TYPES.map((t) => (
               <Chip key={t.id} on={type === t.id} onClick={() => setType(t.id)}>
@@ -59,7 +60,7 @@ export function IntertextView() {
           <select
             value={motif}
             onChange={(e) => setMotif(e.target.value)}
-            className="w-full rounded-lg border border-white/10 bg-abyss/80 px-2.5 py-1.5 text-xs text-foam"
+            className="w-full rounded-lg border border-veil/10 bg-abyss/80 px-2.5 py-1.5 text-xs text-foam"
             aria-label="按意象筛选"
           >
             <option value="">全部意象</option>
@@ -80,7 +81,7 @@ export function IntertextView() {
         </ul>
       </Panel>
 
-      <Panel title="Literary Intertextuality · 互文详情" bodyClassName="p-0" className="lg:min-h-0">
+      <Panel title="互文详情" subtitle="Intertextuality" bodyClassName="p-0" className="lg:min-h-0">
         <div className="@container h-full overflow-y-auto p-4 sm:p-6">{current ? <Detail item={current} /> : null}</div>
       </Panel>
     </div>
@@ -91,7 +92,7 @@ function IndexCard({ item, on, onClick }: { item: Intertextuality; on: boolean; 
   return (
     <button
       onClick={onClick}
-      className={`w-full rounded-xl border p-3 text-left transition ${on ? 'border-elma/60 bg-elma/[0.07]' : 'border-white/10 hover:border-white/25 hover:bg-white/[0.03]'}`}
+      className={`w-full rounded-xl border p-3 text-left transition ${on ? 'border-elma/60 bg-elma/[0.07]' : 'border-veil/10 hover:border-veil/25 hover:bg-veil/[0.03]'}`}
     >
       <p className="font-serif text-[13px] leading-snug text-foam">{item.titleZh}</p>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -130,8 +131,8 @@ function Detail({ item }: { item: Intertextuality }) {
                   selectLetter(l.id)
                   setView('letters')
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition hover:bg-white/5"
-                style={{ borderColor: `${PERSPECTIVE_COLOR[l.author]}55`, color: PERSPECTIVE_COLOR[l.author] }}
+                className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition hover:bg-veil/5"
+                style={{ borderColor: `${alpha(PERSPECTIVE_COLOR[l.author], 0.33)}`, color: PERSPECTIVE_COLOR[l.author] }}
               >
                 <Mail className="size-3.5" />
                 {l.author === 'amy' ? '艾米' : '艾尔玛'} · {l.dateLabel}

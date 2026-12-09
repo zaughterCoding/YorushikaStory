@@ -5,7 +5,15 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="YORUSHIKA ARCHIVE：ヨルシカ《だから僕は音楽を辞めた》《エルマ》时空书信与文学宇宙 · 非盈利同人考据" />
-    <meta name="theme-color" content="#0B1320" />
+    <meta name="theme-color" content="#F4F7FA" />
+    <script>
+      // 首帧前按已保存的主题设置 data-theme，避免深色用户刷新时闪一下亮色
+      try {
+        var t = localStorage.getItem('yorushika-theme') === 'dark' ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+        document.documentElement.style.colorScheme = t
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

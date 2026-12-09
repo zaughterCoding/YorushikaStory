@@ -1,10 +1,11 @@
-// 2.5D 叙事地图：双视角路线弧线（艾米暖金虚线 / 艾尔玛青色实线）、发光地标、镜头随叙事 flyTo。
+// 2.5D 叙事地图：双视角路线弧线（艾米虚线 / 艾尔玛实线）、发光地标、镜头随叙事 flyTo；底图与配色随主题切换。
 import { Map as MapLibreMap, Marker, Popup, setWorkerUrl, type ExpressionSpecification } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { Crosshair, Maximize2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { letterById, locationById, locations, songById, songsByMotif } from '../../data'
 import { selectFocusedMotifId, useArchiveStore } from '../../store/useArchiveStore'
+import { PALETTES, useTheme, type JsPalette, type Theme } from '../../theme'
 import type { Perspective } from '../../types'
 import { OVERVIEW_BOUNDS, PERSPECTIVE_COLOR, REGION_LABELS, bearingFor, buildLocations, buildRoutes, type LocationProps } from './geo'
 import { BASEMAP_STYLE, applyArchiveTheme } from './mapTheme'
@@ -18,15 +19,7 @@ const PADDING_WITH_TIMELINE = { top: 60, bottom: 130, left: 30, right: 30 }
 const PADDING_PLAIN = { top: 60, bottom: 40, left: 30, right: 30 }
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const visitedColor: ExpressionSpecification = [
-  'match',
-  ['get', 'visitedBy'],
-  'amy',
-  PERSPECTIVE_COLOR.amy,
-  'elma',
-  PERSPECTIVE_COLOR.elma,
-  PERSPECTIVE_COLOR.both,
-]
+const visitedColor = (pal: JsPalette): ExpressionSpecification => ['match', ['get', 'visitedBy'], 'amy', pal.amy, 'elma', pal.elma, pal.both]
 
 const traveledFilter = (author: Perspective, order: number): ExpressionSpecification => [
   'all',
@@ -48,13 +41,19 @@ export function NarrativeMap({ withTimeline = true }: { withTimeline?: boolean }
   const perspective = useArchiveStore((s) => s.perspective)
   const focusNonce = useArchiveStore((s) => s.focusNonce)
   const focusedMotifId = useArchiveStore(selectFocusedMotifId)
+  const theme = useTheme()
+  const themeRef = useRef(theme)
+  themeRef.current = theme
+  /** 底图实际应用的主题；切换主题时 setStyle 后自增 styleRev，让下方各 effect 重新上色 */
+  const appliedThemeRef = useRef<Theme>(theme)
+  const [styleRev, setStyleRev] = useState(0)
 
   // —— 初始化（StrictMode 下会挂载两次，cleanup 中销毁） ——
   useEffect(() => {
     const container = containerRef.current!
     const map = new MapLibreMap({
       container,
-      style: BASEMAP_STYLE,
+      style: BASEMAP_STYLE[themeRef.current],
       bounds: OVERVIEW_BOUNDS,
       fitBoundsOptions: { padding: PADDING },
       pitch: 40,
@@ -73,8 +72,9 @@ export function NarrativeMap({ withTimeline = true }: { withTimeline?: boolean }
     map.on('load', () => {
       window.clearTimeout(failTimer)
       setFailed(false)
-      applyArchiveTheme(map)
-      addArchiveLayers(map)
+      appliedThemeRef.current = themeRef.current
+      applyArchiveTheme(map, themeRef.current)
+      addArchiveLayers(map, themeRef.current)
       bindInteractions(map)
       setReady(true)
     })
@@ -109,6 +109,19 @@ export function NarrativeMap({ withTimeline = true }: { withTimeline?: boolean }
     }
   }, [])
 
+  // —— 主题切换：保留镜头，换底图后重建自定义图层 ——
+  useEffect(() => {
+    const map = mapRef.current
+    if (!ready || !map || appliedThemeRef.current === theme) return
+    appliedThemeRef.current = theme
+    map.setStyle(BASEMAP_STYLE[theme])
+    map.once('style.load', () => {
+      applyArchiveTheme(map, theme)
+      addArchiveLayers(map, theme)
+      setStyleRev((r) => r + 1)
+    })
+  }, [ready, theme])
+
   // —— 时间轴推进：已走过的路段点亮 ——
   useEffect(() => {
     const map = mapRef.current
@@ -120,7 +133,7 @@ export function NarrativeMap({ withTimeline = true }: { withTimeline?: boolean }
       const visible = perspective === 'both' || perspective === a ? 'visible' : 'none'
       for (const suffix of ['ghost', 'glow', 'line']) map.setLayoutProperty(`route-${a}-${suffix}`, 'visibility', visible)
     }
-  }, [ready, activeLetterId, perspective])
+  }, [ready, styleRev, activeLetterId, perspective])
 
   // —— 地标高亮：当前地点 active、当前曲目取景地 related ——
   const litRef = useRef<string[]>([])
@@ -132,7 +145,7 @@ export function NarrativeMap({ withTimeline = true }: { withTimeline?: boolean }
     for (const id of related) map.setFeatureState({ source: 'archive-locations', id }, { related: true })
     if (activeLocationId) map.setFeatureState({ source: 'archive-locations', id: activeLocationId }, { active: true })
     litRef.current = [...related, ...(activeLocationId ? [activeLocationId] : [])]
-  }, [ready, activeLocationId, activeSongId])
+  }, [ready, styleRev, activeLocationId, activeSongId])
 
   // —— 全局意象高亮：聚焦某意象时，与之无关的地标变暗 ——
   useEffect(() => {
@@ -140,7 +153,7 @@ export function NarrativeMap({ withTimeline = true }: { withTimeline?: boolean }
     if (!ready || !map) return
     const keep = focusedMotifId ? new Set(songsByMotif(focusedMotifId).flatMap((s) => s.locationIds)) : null
     for (const l of locations) map.setFeatureState({ source: 'archive-locations', id: l.id }, { dim: !!keep && !keep.has(l.id) })
-  }, [ready, focusedMotifId])
+  }, [ready, styleRev, focusedMotifId])
 
   // —— 镜头：随叙事焦点 flyTo ——
   useEffect(() => {
@@ -203,19 +216,21 @@ function MapButton({ label, onClick, disabled, children }: { label: string; onCl
       disabled={disabled}
       title={label}
       aria-label={label}
-      className="grid size-8 place-items-center rounded-lg border border-white/10 bg-abyss/70 text-foam/80 backdrop-blur transition hover:border-white/25 hover:text-foam disabled:opacity-40"
+      className="grid size-8 place-items-center rounded-lg border border-veil/10 bg-abyss/70 text-foam/80 backdrop-blur transition hover:border-veil/25 hover:text-foam disabled:opacity-40"
     >
       {children}
     </button>
   )
 }
 
-function addArchiveLayers(map: MapLibreMap) {
+function addArchiveLayers(map: MapLibreMap, theme: Theme) {
+  const pal = PALETTES[theme]
+  const light = theme === 'light'
   map.addSource('archive-routes', { type: 'geojson', data: buildRoutes() })
   map.addSource('archive-locations', { type: 'geojson', data: buildLocations(), promoteId: 'id' })
 
   for (const a of AUTHORS) {
-    const color = PERSPECTIVE_COLOR[a]
+    const color = pal[a]
     const dash = a === 'amy' ? { 'line-dasharray': [2, 1.6] } : {}
     const byAuthor: ExpressionSpecification = ['==', ['get', 'author'], a]
     // 未走过的路线：淡淡的影子
@@ -225,7 +240,7 @@ function addArchiveLayers(map: MapLibreMap) {
       source: 'archive-routes',
       filter: byAuthor,
       layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': color, 'line-opacity': 0.18, 'line-width': 1.4, ...dash },
+      paint: { 'line-color': color, 'line-opacity': light ? 0.3 : 0.18, 'line-width': 1.4, ...dash },
     })
     // 已走过的路线：辉光 + 主线
     map.addLayer({
@@ -234,7 +249,7 @@ function addArchiveLayers(map: MapLibreMap) {
       source: 'archive-routes',
       filter: byAuthor,
       layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': color, 'line-opacity': 0.35, 'line-width': 9, 'line-blur': 7 },
+      paint: { 'line-color': color, 'line-opacity': light ? 0.22 : 0.35, 'line-width': 9, 'line-blur': 7 },
     })
     map.addLayer({
       id: `route-${a}-line`,
@@ -254,10 +269,10 @@ function addArchiveLayers(map: MapLibreMap) {
     type: 'circle',
     source: 'archive-locations',
     paint: {
-      'circle-color': visitedColor,
+      'circle-color': visitedColor(pal),
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, ['case', active, 16, 9], 12, ['case', active, 30, 18]],
       'circle-blur': 1,
-      'circle-opacity': ['case', dim, 0.04, active, 0.75, related, 0.5, 0.22],
+      'circle-opacity': ['case', dim, 0.04, active, light ? 0.55 : 0.75, related, light ? 0.35 : 0.5, light ? 0.16 : 0.22],
     },
   })
   map.addLayer({
@@ -265,9 +280,9 @@ function addArchiveLayers(map: MapLibreMap) {
     type: 'circle',
     source: 'archive-locations',
     paint: {
-      'circle-color': ['case', active, '#ffffff', visitedColor],
+      'circle-color': ['case', active, pal.activeCore, visitedColor(pal)],
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, ['case', active, 4.5, 3], 12, ['case', active, 7, 5.5]],
-      'circle-stroke-color': visitedColor,
+      'circle-stroke-color': visitedColor(pal),
       'circle-stroke-width': ['case', active, 2.5, 1],
       'circle-stroke-opacity': ['case', dim, 0.15, 0.9],
       'circle-opacity': ['case', dim, 0.15, active, 1, related, 1, 0.8],

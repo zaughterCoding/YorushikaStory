@@ -5,6 +5,7 @@ import { letterById, locationById, songById } from '../../data'
 import { useArchiveStore } from '../../store/useArchiveStore'
 import type { Letter } from '../../types'
 import { PERSPECTIVE_COLOR } from '../map/geo'
+import { alpha } from '../../theme'
 
 const KANJI_NUM = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
 const kanji = (n: number) => (n <= 10 ? KANJI_NUM[n] : n < 20 ? `十${KANJI_NUM[n - 10]}` : `${KANJI_NUM[Math.floor(n / 10)]}十${n % 10 ? KANJI_NUM[n % 10] : ''}`)
@@ -43,7 +44,7 @@ function Parchment({ letter }: { letter: Letter }) {
   return (
     <article className="parchment relative overflow-hidden px-6 pb-5 pt-5 sm:px-7">
       {/* 邮戳 */}
-      <Postmark place={place} date={letter.dateLabel.split('/')[0].trim()} color={isAmy ? '#8a5a1c' : '#1f6b78'} />
+      <Postmark place={place} date={letter.dateLabel.split('/')[0].trim()} color={isAmy ? 'var(--postmark-amy)' : 'var(--postmark-elma)'} />
 
       <p className="text-[11px] uppercase tracking-[0.2em] text-parchment-ink/55">
         {isAmy ? 'Letter' : 'Diary'} {String(seq).padStart(2, '0')} · {letter.dateLabel}
@@ -105,8 +106,8 @@ function LetterLinks({ letter }: { letter: Letter }) {
             <button
               key={id}
               onClick={() => selectLetter(id)}
-              className="group flex min-w-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-left text-xs transition hover:bg-white/5"
-              style={{ borderColor: `${c}55`, color: c }}
+              className="group flex min-w-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-left text-xs transition hover:bg-veil/5"
+              style={{ borderColor: `${alpha(c, 0.33)}`, color: c }}
               title="跳转到另一视角的呼应篇"
             >
               <ArrowLeftRight className="size-3.5 shrink-0 transition group-hover:scale-110" />
@@ -127,8 +128,8 @@ function LetterLinks({ letter }: { letter: Letter }) {
             <button
               key={id}
               onClick={() => selectSong(id)}
-              className="rounded-md border px-2 py-0.5 font-serif text-xs transition hover:bg-white/5"
-              style={{ borderColor: `${c}${on ? 'cc' : '40'}`, color: on ? c : `${c}bb`, background: on ? `${c}18` : undefined }}
+              className="rounded-md border px-2 py-0.5 font-serif text-xs transition hover:bg-veil/5"
+              style={{ borderColor: `${alpha(c, on ? 0.8 : 0.25)}`, color: on ? c : `${alpha(c, 0.73)}`, background: on ? `${alpha(c, 0.09)}` : undefined }}
             >
               {s.titleJa}
             </button>

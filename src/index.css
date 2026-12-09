@@ -1,21 +1,65 @@
 @import 'tailwindcss';
 
-/* ===== 主题令牌：暗夜深海蓝 × 羊皮纸 × 暖金/透明青双色 ===== */
+/* ===== 主题令牌 =====
+ * 默认「夏日白昼」：亚麻白 × 雾空淡蓝 × 信纸米白，艾米晴空靛蓝 / 艾尔玛日光暖杏
+ * [data-theme='dark']「八月月光」：暗夜深海蓝 × 羊皮纸 × 暖金 / 透明青
+ * 令牌名沿用语义：abyss=页面底色、deep=面板、foam=主文字、mist=次文字、veil=分隔线/浅色叠层的基色
+ */
 @theme {
-  --color-abyss: #0b1320;        /* 最深底色 */
-  --color-deep: #121e31;         /* 面板底色 */
-  --color-tide: #1a2a42;         /* 抬升层 */
-  --color-mist: #8fa3bf;         /* 次要文字 */
-  --color-foam: #dbe5f1;         /* 主要文字 */
-  --color-parchment: #f3e9d2;    /* 羊皮纸信笺 */
-  --color-parchment-ink: #3a2e22;
-  --color-amy: #e5b869;          /* 艾米线：暖金 */
-  --color-elma: #6bc5d2;         /* 艾尔玛线：透明青 */
+  --color-abyss: #f4f7fa;
+  --color-deep: #ffffff;
+  --color-tide: #eef2f6;
+  --color-mist: #64748b;
+  --color-foam: #1e293b;
+  --color-veil: #0f172a;
+  --color-parchment: #fcf9f2;
+  --color-parchment-ink: #1e293b;
+  --color-amy: #2e6f95;
+  --color-elma: #c57b57;
+  --color-both: #6b7f94;
+  --color-accent: #b8862f;
+  --color-on-accent: #ffffff;
+  /* 非 Tailwind 色：意象星图与信笺邮戳 */
+  --graph-link: #94a3b8;
+  --graph-pill: rgb(255 255 255 / 0.92);
+  --graph-pill-stroke: rgb(100 116 139 / 0.35);
+  --postmark-amy: #2e6f95;
+  --postmark-elma: #a8613f;
 
   --font-display: 'Cormorant Garamond', 'Noto Serif JP', serif;
   --font-serif: 'Noto Serif JP', 'Songti SC', serif;
   --font-sans: 'Noto Sans JP', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --font-hand: 'Homemade Apple', 'Cormorant Garamond', cursive;
+}
+
+:root[data-theme='dark'] {
+  --color-abyss: #0b1320;
+  --color-deep: #121e31;
+  --color-tide: #1a2a42;
+  --color-mist: #8fa3bf;
+  --color-foam: #dbe5f1;
+  --color-veil: #ffffff;
+  --color-parchment: #f3e9d2;
+  --color-parchment-ink: #3a2e22;
+  --color-amy: #e5b869;
+  --color-elma: #6bc5d2;
+  --color-both: #d7e6ef;
+  --color-accent: #e5b869;
+  --color-on-accent: #0b1320;
+  --graph-link: #6bc5d2;
+  --graph-pill: rgb(11 19 32 / 0.85);
+  --graph-pill-stroke: rgb(107 197 210 / 0.45);
+  --postmark-amy: #8a5a1c;
+  --postmark-elma: #1f6b78;
+}
+
+/* 主题切换时颜色平滑过渡（不影响布局动画） */
+:root.theme-transition *,
+:root.theme-transition *::before {
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease !important;
 }
 
 @layer base {
@@ -38,24 +82,36 @@
 
 @layer components {
   /* 半透明毛玻璃面板 */
+  /* 亮色：摊在木桌上的磨砂白明信片；深色：半透明深海蓝毛玻璃 */
   .glass-panel {
-    @apply relative rounded-2xl border border-white/10 bg-deep/55 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl;
+    @apply relative rounded-2xl border border-slate-200/80 bg-white/80 shadow-[0_10px_40px_-18px_rgba(30,41,59,0.22)] backdrop-blur-md;
   }
-  .glass-panel::before {
+  [data-theme='dark'] .glass-panel {
+    @apply border-white/10 bg-deep/55 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl;
+  }
+  [data-theme='dark'] .glass-panel::before {
     content: '';
     @apply pointer-events-none absolute inset-0 rounded-2xl;
     background: linear-gradient(160deg, rgb(255 255 255 / 0.06), transparent 40%);
   }
   .panel-title {
-    @apply border-b border-white/10 px-5 py-3.5 text-[15px] font-medium tracking-wide text-foam/90;
+    @apply px-6 pb-2 pt-5 font-serif text-[15px] font-medium tracking-wide text-foam/90;
   }
   /* 羊皮纸信笺 */
   .parchment {
     @apply rounded-md text-parchment-ink;
     background:
       radial-gradient(ellipse at 20% 10%, rgb(255 255 255 / 0.45), transparent 55%),
-      radial-gradient(ellipse at 85% 90%, rgb(160 120 70 / 0.22), transparent 60%),
+      radial-gradient(ellipse at 85% 90%, rgb(160 120 70 / 0.1), transparent 60%),
       var(--color-parchment);
+    box-shadow:
+      inset 0 0 40px rgb(140 100 50 / 0.12),
+      0 1px 0 rgb(255 255 255 / 0.8) inset,
+      0 14px 34px -16px rgb(30 41 59 / 0.35);
+    border: 1px solid rgb(180 150 100 / 0.18);
+  }
+  [data-theme='dark'] .parchment {
+    border: 0;
     box-shadow:
       inset 0 0 40px rgb(140 100 50 / 0.25),
       0 12px 30px -10px rgb(0 0 0 / 0.6);
@@ -104,7 +160,7 @@
   font-family: var(--font-serif);
   font-size: 13px;
   color: var(--color-foam);
-  background: rgb(11 19 32 / 0.8);
+  background: color-mix(in oklab, var(--color-deep) 88%, transparent);
   border: 1px solid color-mix(in oklab, var(--pulse) 55%, transparent);
   box-shadow: 0 0 14px -4px var(--pulse);
 }
@@ -129,7 +185,7 @@
   pointer-events: none;
   text-align: center;
   line-height: 1.15;
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.9);
+  text-shadow: 0 0 2px var(--color-abyss), 0 1px 8px var(--color-abyss);
 }
 /* maplibre 会在 Marker 根元素写行内 opacity，故渐隐作用在子元素上 */
 .region-label > * {
@@ -151,12 +207,12 @@
 }
 
 .archive-popup .maplibregl-popup-content {
-  background: rgb(11 19 32 / 0.92);
+  background: color-mix(in oklab, var(--color-deep) 94%, transparent);
   color: var(--color-foam);
-  border: 1px solid rgb(255 255 255 / 0.12);
+  border: 1px solid color-mix(in oklab, var(--color-veil) 12%, transparent);
   border-radius: 10px;
   padding: 6px 10px;
-  box-shadow: 0 8px 24px -8px #000;
+  box-shadow: 0 8px 24px -10px rgb(15 23 42 / 0.45);
 }
 .archive-popup .maplibregl-popup-content strong {
   display: block;
@@ -174,14 +230,14 @@
 }
 
 .narrative-map .maplibregl-ctrl-attrib {
-  background: rgb(11 19 32 / 0.7) !important;
+  background: color-mix(in oklab, var(--color-deep) 75%, transparent) !important;
   color: var(--color-mist);
   font-size: 10px;
 }
 .narrative-map .maplibregl-ctrl-attrib a {
   color: var(--color-mist);
 }
-.narrative-map .maplibregl-ctrl-attrib-button {
+[data-theme='dark'] .narrative-map .maplibregl-ctrl-attrib-button {
   filter: invert(1) opacity(0.6);
 }
 .narrative-map .maplibregl-ctrl-bottom-right {

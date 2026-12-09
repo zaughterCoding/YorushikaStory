@@ -4,6 +4,7 @@ import { BadgeCheck, CircleHelp, MapPin } from 'lucide-react'
 import { letterById, locationById, songById } from '../../data'
 import { useArchiveStore } from '../../store/useArchiveStore'
 import { PERSPECTIVE_COLOR } from './geo'
+import { alpha } from '../../theme'
 
 export function LocationCard() {
   const activeLocationId = useArchiveStore((s) => s.activeLocationId)
@@ -21,7 +22,7 @@ export function LocationCard() {
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: -10 }}
         transition={{ duration: 0.3 }}
-        className="pointer-events-auto w-[min(20rem,calc(100%-4rem))] rounded-xl border border-white/10 bg-abyss/75 p-3.5 shadow-xl backdrop-blur-md"
+        className="pointer-events-auto w-[min(20rem,calc(100%-4rem))] rounded-xl border border-veil/10 bg-abyss/75 p-3.5 shadow-xl backdrop-blur-md"
       >
         {loc ? (
           <>
@@ -30,7 +31,7 @@ export function LocationCard() {
               <span>{loc.region}</span>
               <span
                 className={`ml-auto inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${
-                  loc.confidence === 'verified' ? 'bg-emerald-400/10 text-emerald-300' : 'bg-white/10 text-mist'
+                  loc.confidence === 'verified' ? 'bg-emerald-400/10 text-emerald-300' : 'bg-veil/10 text-mist'
                 }`}
                 title={loc.confidence === 'verified' ? '已考证' : '推定坐标'}
               >
@@ -50,8 +51,8 @@ export function LocationCard() {
                   <button
                     key={id}
                     onClick={() => selectSong(id)}
-                    className="rounded-md border px-1.5 py-0.5 font-serif text-[11px] transition hover:bg-white/5"
-                    style={{ borderColor: `${c}${on ? 'cc' : '44'}`, color: on ? c : `${c}cc`, background: on ? `${c}1a` : undefined }}
+                    className="rounded-md border px-1.5 py-0.5 font-serif text-[11px] transition hover:bg-veil/5"
+                    style={{ borderColor: `${alpha(c, on ? 0.8 : 0.27)}`, color: on ? c : `${alpha(c, 0.8)}`, background: on ? `${alpha(c, 0.1)}` : undefined }}
                   >
                     {s.titleJa}
                   </button>

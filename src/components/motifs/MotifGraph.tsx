@@ -17,6 +17,7 @@ import { motifGraph, songById } from '../../data'
 import { selectActiveMotifIds, selectFocusedMotifId, useArchiveStore } from '../../store/useArchiveStore'
 import type { Perspective } from '../../types'
 import { PERSPECTIVE_COLOR } from '../map/geo'
+import { alpha } from '../../theme'
 
 interface GNode extends SimulationNodeDatum {
   id: string
@@ -233,10 +234,9 @@ export function MotifGraph() {
                   key={`${key}-${litPass}`}
                   d={curve(l.source, l.target)}
                   fill="none"
-                  stroke={lit ? '#E5B869' : '#6BC5D2'}
-                  strokeOpacity={lit ? 0.85 : dimOthers ? 0.08 : 0.22}
+                  strokeOpacity={lit ? 0.85 : dimOthers ? 0.08 : 0.3}
                   strokeWidth={lit ? 1.6 : 1}
-                  style={{ transition: 'stroke-opacity .3s' }}
+                  style={{ stroke: lit ? 'var(--color-accent)' : 'var(--graph-link)', transition: 'stroke-opacity .3s' }}
                 >
                   <title>{l.relationZh}</title>
                 </path>
@@ -264,16 +264,15 @@ export function MotifGraph() {
                   style={{ transition: 'opacity .3s' }}
                 >
                   <circle r={12} fill="transparent" />
-                  {active && <circle r={10} fill={c} opacity={0.25} filter="url(#motif-glow)" />}
-                  <circle r={active ? 5.5 : lit ? 4.5 : 3.2} fill={c} stroke={active ? '#fff' : 'none'} strokeWidth={1.5} />
+                  {active && <circle r={10} style={{ fill: c }} opacity={0.25} filter="url(#motif-glow)" />}
+                  <circle r={active ? 5.5 : lit ? 4.5 : 3.2} style={{ fill: c }} stroke={active ? '#fff' : 'none'} strokeWidth={1.5} />
                   {showLabel && (
                     <text
                       x={0}
                       y={-10}
                       textAnchor="middle"
                       fontSize={11}
-                      fill={c}
-                      stroke="#0B1320"
+                      style={{ fill: c, stroke: 'var(--color-deep)' }}
                       strokeWidth={3}
                       paintOrder="stroke"
                       className="pointer-events-none font-serif"
@@ -312,12 +311,14 @@ export function MotifGraph() {
                     width={n.w}
                     height={26}
                     rx={6}
-                    fill={lit ? 'rgba(229,184,105,0.12)' : 'rgba(11,19,32,0.85)'}
-                    stroke={lit ? '#E5B869' : 'rgba(107,197,210,0.45)'}
+                    style={{
+                      fill: lit ? alpha('var(--color-accent)', 0.14) : 'var(--graph-pill)',
+                      stroke: lit ? 'var(--color-accent)' : 'var(--graph-pill-stroke)',
+                    }}
                     strokeWidth={selected ? 2 : 1.2}
                     filter={selected ? 'url(#motif-glow)' : undefined}
                   />
-                  <text textAnchor="middle" dy="0.36em" fontSize={fs} fill={lit ? '#E5B869' : '#DBE5F1'} className="pointer-events-none font-serif">
+                  <text textAnchor="middle" dy="0.36em" fontSize={fs} style={{ fill: lit ? 'var(--color-accent)' : 'var(--color-foam)' }} className="pointer-events-none font-serif">
                     {n.label}
                   </text>
                 </g>

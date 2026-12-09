@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { letters, locationById, songById } from '../../data'
 import { selectFocusedMotifId, selectTimelineIndex, useArchiveStore } from '../../store/useArchiveStore'
+import { alpha } from '../../theme'
 import { PERSPECTIVE_COLOR } from './geo'
 
 const N = letters.length
@@ -36,7 +37,7 @@ export function Timeline() {
   }, [playing, index, stepTimeline])
 
   return (
-    <div className="rounded-xl border border-white/10 bg-abyss/75 px-4 pb-3 pt-2.5 shadow-lg backdrop-blur-md sm:px-5">
+    <div className="rounded-xl border border-veil/10 bg-abyss/75 px-4 pb-3 pt-2.5 shadow-lg backdrop-blur-md sm:px-5">
       {/* 标题行 */}
       <div className="flex items-center gap-3 text-sm">
         <span className="hidden shrink-0 text-amy sm:inline">春—夏 · Amy's Letters</span>
@@ -65,7 +66,7 @@ export function Timeline() {
 
       {/* 轨道 */}
       <div className="relative mt-2.5 h-6">
-        <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-white/10" />
+        <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-veil/10" />
         {/* 已推进部分：从金到青的渐变 */}
         <motion.div
           className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full"
@@ -78,7 +79,7 @@ export function Timeline() {
         />
         {/* 木箱分界 */}
         <div
-          className="absolute top-0 h-full w-px bg-white/25"
+          className="absolute top-0 h-full w-px bg-veil/25"
           style={{ left: `${(pct(SPLIT - 1) + pct(SPLIT)) / 2}%` }}
           title="木箱寄出 → 一年后"
         />
@@ -92,9 +93,9 @@ export function Timeline() {
               className="absolute top-1/2 size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-all"
               style={{
                 left: `${pct(i)}%`,
-                background: i <= index ? PERSPECTIVE_COLOR[l.author] : 'rgb(255 255 255 / 0.25)',
+                background: i <= index ? PERSPECTIVE_COLOR[l.author] : alpha('var(--color-veil)', 0.22),
                 opacity: dim ? 0.3 : 1,
-                boxShadow: hit ? '0 0 0 3px rgb(11 19 32), 0 0 0 4.5px #E5B869, 0 0 10px 3px #E5B86999' : undefined,
+                boxShadow: hit ? `0 0 0 3px var(--color-deep), 0 0 0 4.5px var(--color-accent), 0 0 10px 3px ${alpha('var(--color-accent)', 0.6)}` : undefined,
               }}
             />
           )
@@ -102,7 +103,7 @@ export function Timeline() {
         {/* 滑块 */}
         <motion.span
           className="pointer-events-none absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white"
-          style={{ background: color, boxShadow: `0 0 0 4px ${color}33, 0 0 16px 2px ${color}` }}
+          style={{ background: color, boxShadow: `0 0 0 4px ${alpha(color, 0.2)}, 0 0 16px 2px ${alpha(color, 0.7)}` }}
           initial={false}
           animate={{ left: `${pct(index)}%` }}
           transition={{ type: 'spring', stiffness: 160, damping: 26 }}
@@ -134,7 +135,7 @@ function IconBtn({ label, onClick, disabled, children }: { label: string; onClic
       disabled={disabled}
       title={label}
       aria-label={label}
-      className="grid size-7 shrink-0 place-items-center rounded-md text-foam/70 transition hover:bg-white/10 hover:text-foam disabled:opacity-30"
+      className="grid size-7 shrink-0 place-items-center rounded-md text-foam/70 transition hover:bg-veil/10 hover:text-foam disabled:opacity-30"
     >
       {children}
     </button>

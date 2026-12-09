@@ -9,6 +9,7 @@ import { locations, songById } from '../data'
 import { useArchiveStore } from '../store/useArchiveStore'
 import type { Location, Perspective } from '../types'
 import { Chip } from '../components/ui/Chip'
+import { alpha } from '../theme'
 
 const REGIONS: { id: string; label: string }[] = [
   { id: 'Stockholm', label: '斯德哥尔摩 Stockholm' },
@@ -33,7 +34,7 @@ export function PilgrimageView() {
 
   return (
     <div className="grid gap-4 lg:h-full lg:grid-cols-[minmax(0,1.35fr)_minmax(340px,1fr)] lg:gap-5">
-      <Panel title="Pilgrimage Map · 圣地巡礼地图" className="h-[480px] lg:h-auto lg:min-h-0">
+      <Panel title="圣地巡礼地图" subtitle="Pilgrimage Map" className="h-[480px] lg:h-auto lg:min-h-0">
         <NarrativeMap withTimeline={false} />
         <div className="pointer-events-none absolute left-3 top-3">
           <LocationCard />
@@ -49,7 +50,7 @@ export function PilgrimageView() {
         bodyClassName="flex flex-col"
         className="max-h-[85vh] lg:max-h-none lg:min-h-0"
       >
-        <div className="space-y-2.5 border-b border-white/10 p-4">
+        <div className="space-y-2.5 border-b border-veil/10 p-4">
           <div className="flex flex-wrap gap-1.5">
             <Chip on={who === 'all'} onClick={() => setWho('all')}>
               全部
@@ -99,7 +100,7 @@ function SpotCard({ loc, active }: { loc: Location; active: boolean }) {
   return (
     <li
       ref={ref}
-      className={`rounded-xl border p-3 transition ${active ? 'border-elma/60 bg-elma/[0.07]' : 'border-white/10 hover:border-white/25'}`}
+      className={`rounded-xl border p-3 transition ${active ? 'border-elma/60 bg-elma/[0.07]' : 'border-veil/10 hover:border-veil/25'}`}
     >
       <button onClick={() => selectLocation(loc.id)} className="w-full text-left">
         <div className="flex items-start gap-2">
@@ -121,7 +122,7 @@ function SpotCard({ loc, active }: { loc: Location; active: boolean }) {
         <p className={`mt-1.5 text-xs leading-relaxed text-foam/70 ${active ? '' : 'line-clamp-2'}`}>{loc.significanceZh}</p>
       </button>
       {active && (
-        <div className="mt-2.5 space-y-2.5 border-t border-white/10 pt-2.5">
+        <div className="mt-2.5 space-y-2.5 border-t border-veil/10 pt-2.5">
           <p className="flex items-start gap-1.5 text-xs leading-relaxed text-foam/75">
             <Camera className="mt-px size-3.5 shrink-0 text-amy" />
             <span>
@@ -136,8 +137,8 @@ function SpotCard({ loc, active }: { loc: Location; active: boolean }) {
                 <button
                   key={id}
                   onClick={() => selectSong(id)}
-                  className="rounded border px-1.5 py-px font-serif text-[11px] transition hover:bg-white/5"
-                  style={{ borderColor: `${c}44`, color: c }}
+                  className="rounded border px-1.5 py-px font-serif text-[11px] transition hover:bg-veil/5"
+                  style={{ borderColor: `${alpha(c, 0.27)}`, color: c }}
                 >
                   {s.titleJa}
                 </button>

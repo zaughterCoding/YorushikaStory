@@ -1,9 +1,11 @@
 // Web Audio 音波动画：镜像频谱柱，金 → 青渐变；未播放时为缓慢起伏的静息波。
 import { useCallback, useRef } from 'react'
+import { PALETTES, useTheme } from '../../theme'
 import { useSpectrum } from './useSpectrum'
 
 export function Visualizer({ className = '' }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const pal = PALETTES[useTheme()]
 
   const draw = useCallback((bins: Uint8Array | null, t: number) => {
     const c = ref.current
@@ -19,8 +21,8 @@ export function Visualizer({ className = '' }: { className?: string }) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0)
     g.clearRect(0, 0, w, h)
     const grad = g.createLinearGradient(0, 0, w, 0)
-    grad.addColorStop(0, '#E5B869')
-    grad.addColorStop(1, '#6BC5D2')
+    grad.addColorStop(0, pal.amy)
+    grad.addColorStop(1, pal.elma)
     g.fillStyle = grad
 
     const n = 40
@@ -35,7 +37,7 @@ export function Visualizer({ className = '' }: { className?: string }) {
       g.roundRect(i * (bw + gap), (h - bh) / 2, bw, bh, bw / 2)
       g.fill()
     }
-  }, [])
+  }, [pal])
 
   useSpectrum(draw)
   return <canvas ref={ref} className={`block w-full ${className}`} aria-hidden />

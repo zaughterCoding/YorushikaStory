@@ -7,6 +7,7 @@ import { intertextsBySong, intertextualities, letters, locationById, locations, 
 import { useArchiveStore } from '../store/useArchiveStore'
 import type { Song } from '../types'
 import { Chip } from '../components/ui/Chip'
+import { alpha } from '../theme'
 
 const ALBUMS = {
   dakaboku: { ja: 'だから僕は音楽を辞めた', zh: '所以我放弃了音乐', who: 'amy' as const },
@@ -58,12 +59,12 @@ export function ArchiveView() {
       bodyClassName="flex flex-col"
       className="lg:h-full lg:min-h-0"
     >
-      <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-4 py-3">
-        <label className="flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border border-white/10 bg-abyss/70 px-2.5 py-1.5 sm:max-w-xs">
+      <div className="flex flex-wrap items-center gap-2 border-b border-veil/10 px-4 py-3">
+        <label className="flex min-w-[200px] flex-1 items-center gap-2 rounded-lg border border-veil/10 bg-abyss/70 px-2.5 py-1.5 sm:max-w-xs">
           <Search className="size-4 text-mist" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索曲名 / 中文名 / 故事" className="w-full bg-transparent text-sm text-foam placeholder:text-mist/60 focus:outline-none" />
         </label>
-        <select value={motif} onChange={(e) => setMotif(e.target.value)} className="rounded-lg border border-white/10 bg-abyss/80 px-2.5 py-1.5 text-xs text-foam" aria-label="按意象筛选">
+        <select value={motif} onChange={(e) => setMotif(e.target.value)} className="rounded-lg border border-veil/10 bg-abyss/80 px-2.5 py-1.5 text-xs text-foam" aria-label="按意象筛选">
           <option value="">全部意象</option>
           {motifGraph.nodes.map((m) => (
             <option key={m.id} value={m.id}>
@@ -87,7 +88,7 @@ export function ArchiveView() {
       {/* 专辑表头 */}
       <div className="hidden grid-cols-[1fr_44px_1fr] gap-3 px-4 pt-3 md:grid">
         {(['dakaboku', 'elma'] as const).map((k, i) => (
-          <div key={k} className={`rounded-lg px-3 py-2 ${i === 1 ? 'col-start-3' : ''}`} style={{ background: `${PERSPECTIVE_COLOR[ALBUMS[k].who]}14` }}>
+          <div key={k} className={`rounded-lg px-3 py-2 ${i === 1 ? 'col-start-3' : ''}`} style={{ background: `${alpha(PERSPECTIVE_COLOR[ALBUMS[k].who], 0.08)}` }}>
             <p className="font-serif text-base font-semibold" style={{ color: PERSPECTIVE_COLOR[ALBUMS[k].who] }}>
               『{ALBUMS[k].ja}』
             </p>
@@ -130,8 +131,8 @@ function SongCard({ song, dim }: { song: Song; dim: boolean }) {
 
   return (
     <article
-      className={`rounded-xl border p-3.5 transition ${dim ? 'opacity-30' : ''} ${open ? 'bg-white/[0.05]' : 'hover:bg-white/[0.03]'}`}
-      style={{ borderColor: open ? `${c}99` : 'rgb(255 255 255 / 0.1)', boxShadow: open ? `0 0 26px -12px ${c}` : undefined }}
+      className={`rounded-xl border p-3.5 transition ${dim ? 'opacity-30' : ''} ${open ? 'bg-veil/[0.05]' : 'hover:bg-veil/[0.03]'}`}
+      style={{ borderColor: open ? `${alpha(c, 0.6)}` : alpha('var(--color-veil)', 0.1), boxShadow: open ? `0 0 26px -12px ${c}` : undefined }}
     >
       <button onClick={() => selectSong(open ? null : song.id)} className="w-full text-left" aria-expanded={open}>
         <div className="flex items-baseline gap-2">
@@ -140,16 +141,16 @@ function SongCard({ song, dim }: { song: Song; dim: boolean }) {
           </span>
           <h3 className="font-serif text-base font-semibold text-foam">{song.titleJa}</h3>
           <span className="text-xs text-mist">{song.titleZh}</span>
-          {song.isInstrumental && <span className="ml-auto rounded bg-white/5 px-1.5 py-px text-[10px] text-mist">Inst.</span>}
+          {song.isInstrumental && <span className="ml-auto rounded bg-veil/5 px-1.5 py-px text-[10px] text-mist">Inst.</span>}
         </div>
         <p className={`mt-1.5 text-xs leading-relaxed text-foam/70 ${open ? '' : 'line-clamp-2'}`}>{song.storySummaryZh}</p>
       </button>
 
       {open && (
-        <div className="mt-3 space-y-2.5 border-t border-white/10 pt-3 text-xs">
+        <div className="mt-3 space-y-2.5 border-t border-veil/10 pt-3 text-xs">
           <div className="flex flex-wrap gap-1.5">
             {song.motifIds.map((id) => (
-              <span key={id} className="rounded border border-white/15 px-1.5 py-px font-serif text-[11px] text-foam/80">
+              <span key={id} className="rounded border border-veil/15 px-1.5 py-px font-serif text-[11px] text-foam/80">
                 # {motifById.get(id)!.labelJa}
               </span>
             ))}
@@ -170,7 +171,7 @@ function SongCard({ song, dim }: { song: Song; dim: boolean }) {
                   focusSong(song.id)
                   setView('letters')
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-2.5 py-1 text-foam/85 transition hover:bg-white/5"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-veil/15 px-2.5 py-1 text-foam/85 transition hover:bg-veil/5"
               >
                 <Mail className="size-3.5" /> 在时空书信中查看（{mentions.length}）
               </button>
@@ -178,7 +179,7 @@ function SongCard({ song, dim }: { song: Song; dim: boolean }) {
             <button
               onClick={() => setPlayerOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition hover:brightness-110"
-              style={{ background: `${c}22`, color: c }}
+              style={{ background: `${alpha(c, 0.13)}`, color: c }}
             >
               <Headphones className="size-3.5" /> 收听
             </button>

@@ -5,10 +5,11 @@ import type { Perspective } from '../../types'
 
 export type LngLat = [number, number]
 
+/** DOM 用：CSS 变量，随主题自动切换（MapLibre / Canvas 请用 theme/PALETTES） */
 export const PERSPECTIVE_COLOR: Record<Perspective | 'both', string> = {
-  amy: '#E5B869',
-  elma: '#6BC5D2',
-  both: '#D7E6EF',
+  amy: 'var(--color-amy)',
+  elma: 'var(--color-elma)',
+  both: 'var(--color-both)',
 }
 
 /** 瑞典南部叙事范围（全景视角） */

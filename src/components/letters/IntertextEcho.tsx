@@ -7,6 +7,7 @@ import { intertextualities, letterById, motifById, songById } from '../../data'
 import { selectActiveMotifIds, selectFocusedMotifId, useArchiveStore } from '../../store/useArchiveStore'
 import type { Intertextuality, SongReference } from '../../types'
 import { PERSPECTIVE_COLOR } from '../map/geo'
+import { alpha } from '../../theme'
 
 const TYPE_LABEL = { song_echo: '曲目互文', literature: '文学互文', both: '曲目 × 文学' } as const
 
@@ -45,7 +46,7 @@ export function IntertextEcho() {
               onClick={() => selectIntertext(c.id)}
               title={c.titleZh}
               className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] transition ${
-                c.id === current?.id ? 'border-elma/60 bg-elma/10 text-elma' : 'border-white/10 text-mist hover:text-foam'
+                c.id === current?.id ? 'border-elma/60 bg-elma/10 text-elma' : 'border-veil/10 text-mist hover:text-foam'
               }`}
             >
               {String(i + 1).padStart(2, '0')} · {TYPE_LABEL[c.type]}
@@ -60,7 +61,7 @@ export function IntertextEcho() {
             <IntertextBody item={current} />
           </motion.div>
         ) : (
-          <p className="rounded-xl border border-dashed border-white/10 p-4 text-sm text-mist">这一篇暂无收录的互文条目。</p>
+          <p className="rounded-xl border border-dashed border-veil/10 p-4 text-sm text-mist">这一篇暂无收录的互文条目。</p>
         )}
       </AnimatePresence>
     </section>
@@ -81,9 +82,9 @@ export function IntertextBody({ item }: { item: Intertextuality }) {
       </div>
       {/* 连接线：共鸣卡 → 溯源块 */}
       <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="mx-auto block h-6 w-1/2" aria-hidden>
-        <path d="M 75 0 C 75 14, 25 10, 25 24" fill="none" stroke="#E5B869" strokeOpacity=".6" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
-        <circle cx="75" cy="2" r="2.2" fill="#E5B869" />
-        <circle cx="25" cy="22" r="2.2" fill="#E5B869" />
+        <path d="M 75 0 C 75 14, 25 10, 25 24" fill="none" style={{ stroke: 'var(--color-accent)' }} strokeOpacity=".6" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+        <circle cx="75" cy="2" r="2.2" style={{ fill: 'var(--color-accent)' }} />
+        <circle cx="25" cy="22" r="2.2" style={{ fill: 'var(--color-accent)' }} />
       </svg>
       <SourceBlock item={item} />
     </>
@@ -102,17 +103,17 @@ function ReferenceCard({ reference }: { reference: SongReference }) {
   return (
     <button
       onClick={() => selectSong(song.id)}
-      className="group rounded-xl border bg-white/[0.03] p-3.5 text-left transition hover:bg-white/[0.06]"
-      style={{ borderColor: on ? `${c}aa` : 'rgb(255 255 255 / 0.1)', boxShadow: on ? `0 0 22px -8px ${c}` : undefined }}
+      className="group rounded-xl border bg-veil/[0.03] p-3.5 text-left transition hover:bg-veil/[0.06]"
+      style={{ borderColor: on ? `${alpha(c, 0.67)}` : alpha('var(--color-veil)', 0.1), boxShadow: on ? `0 0 22px -8px ${c}` : undefined }}
     >
       <p className="flex items-center gap-1.5 text-xs text-mist">
         <Music className="size-3.5" style={{ color: c }} />
         {song.perspective === 'amy' ? "Amy's song" : "Elma's song"}
-        {ts !== null && <span className="ml-auto rounded bg-white/5 px-1.5 font-mono text-[10px]">{fmt(ts)}</span>}
+        {ts !== null && <span className="ml-auto rounded bg-veil/5 px-1.5 font-mono text-[10px]">{fmt(ts)}</span>}
       </p>
       <p className="mt-1 font-serif text-base font-semibold text-foam">{song.titleJa}</p>
       <p className="mt-2 font-serif text-[13px] leading-relaxed">
-        <mark className="rounded-sm px-1 py-0.5 text-foam" style={{ background: instrumental ? 'transparent' : `${c}26` }}>
+        <mark className="rounded-sm px-1 py-0.5 text-foam" style={{ background: instrumental ? 'transparent' : `${alpha(c, 0.15)}` }}>
           {reference.lyricJa}
         </mark>
       </p>
@@ -149,7 +150,7 @@ function SourceBlock({ item }: { item: Intertextuality }) {
           <ScrollText className="size-4 text-amy" /> 考据解析
         </p>
       )}
-      <p className={`text-xs leading-[1.8] text-foam/70 ${lit ? 'mt-3 border-t border-white/10 pt-3' : 'mt-2'}`}>{item.analysisZh}</p>
+      <p className={`text-xs leading-[1.8] text-foam/70 ${lit ? 'mt-3 border-t border-veil/10 pt-3' : 'mt-2'}`}>{item.analysisZh}</p>
       <div className="mt-3 flex flex-wrap gap-1.5">
         {item.motifIds.map((id) => {
           const m = motifById.get(id)!
@@ -161,7 +162,7 @@ function SourceBlock({ item }: { item: Intertextuality }) {
               onMouseEnter={() => hoverMotif(id)}
               onMouseLeave={() => hoverMotif(null)}
               className={`rounded-md border px-2 py-0.5 font-serif text-[11px] transition ${
-                on ? 'border-amy/70 bg-amy/15 text-amy' : 'border-white/15 text-foam/60 hover:text-foam'
+                on ? 'border-amy/70 bg-amy/15 text-amy' : 'border-veil/15 text-foam/60 hover:text-foam'
               }`}
             >
               # {m.labelJa}

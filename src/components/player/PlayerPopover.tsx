@@ -8,6 +8,7 @@ import { formatTime, usePlayerStore } from '../../store/usePlayerStore'
 import type { Song } from '../../types'
 import { PERSPECTIVE_COLOR } from '../map/geo'
 import { Visualizer } from './Visualizer'
+import { alpha } from '../../theme'
 
 export function PlayerPopover() {
   const open = useArchiveStore((s) => s.playerOpen)
@@ -47,7 +48,7 @@ export function PlayerPopover() {
           transition={{ duration: 0.2 }}
           className="glass-panel fixed right-3 top-[132px] z-50 w-[min(400px,calc(100vw-1.5rem))] overflow-hidden !bg-abyss/90 lg:right-8 lg:top-[84px]"
         >
-          <header className="flex items-start gap-3 border-b border-white/10 px-4 py-3">
+          <header className="flex items-start gap-3 border-b border-veil/10 px-4 py-3">
             <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: song ? PERSPECTIVE_COLOR[song.perspective] : '#888' }} />
             <div className="min-w-0 flex-1">
               <p className="truncate font-serif text-base font-semibold text-foam">{song?.titleJa ?? '未选择曲目'}</p>
@@ -72,7 +73,7 @@ export function PlayerPopover() {
                 role="tab"
                 aria-selected={mode === id}
                 onClick={() => setMode(id)}
-                className={`rounded-md px-3 py-1 transition ${mode === id ? 'bg-white/10 text-foam' : 'text-mist hover:text-foam'}`}
+                className={`rounded-md px-3 py-1 transition ${mode === id ? 'bg-veil/10 text-foam' : 'text-mist hover:text-foam'}`}
               >
                 {label}
               </button>
@@ -92,7 +93,7 @@ function BilibiliPane({ song }: { song: Song }) {
   return (
     <div className="space-y-3">
       {song.bilibiliBvid ? (
-        <div className="aspect-video overflow-hidden rounded-lg border border-white/10 bg-black">
+        <div className="aspect-video overflow-hidden rounded-lg border border-veil/10 bg-black">
           <iframe
             key={`${song.bilibiliBvid}-${page}`}
             title={`B 站：${song.titleJa}`}
@@ -105,7 +106,7 @@ function BilibiliPane({ song }: { song: Song }) {
           />
         </div>
       ) : (
-        <div className="rounded-lg border border-dashed border-white/15 p-4 text-center">
+        <div className="rounded-lg border border-dashed border-veil/15 p-4 text-center">
           <p className="text-sm text-foam/80">本曲暂未收录 B 站视频号</p>
           <a
             href={`https://search.bilibili.com/all?keyword=${keyword}`}
@@ -159,7 +160,7 @@ function LocalPane({ song }: { song: Song }) {
 
   return (
     <div className="space-y-3">
-      <div className="rounded-lg border border-white/10 bg-black/20 px-3 py-2">
+      <div className="rounded-lg border border-veil/10 bg-veil/5 px-3 py-2">
         <Visualizer className="h-16" />
       </div>
 
@@ -167,7 +168,7 @@ function LocalPane({ song }: { song: Song }) {
         <div className="flex items-center gap-3">
           <button
             onClick={() => (isLoaded ? toggle() : playSong(song.id))}
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-elma/90 text-abyss transition hover:bg-elma"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-elma/90 text-on-accent transition hover:bg-elma"
             aria-label={isLoaded && playing ? '暂停' : '播放'}
           >
             {isLoaded && playing ? <Pause className="size-4 fill-current" /> : <Play className="size-4 translate-x-px fill-current" />}
@@ -212,7 +213,7 @@ function LocalPane({ song }: { song: Song }) {
             handleFiles(e.dataTransfer.files)
           }}
           className={`flex w-full flex-col items-center gap-1.5 rounded-lg border border-dashed px-4 py-4 text-sm transition ${
-            dragOver ? 'border-elma bg-elma/10 text-elma' : 'border-white/15 text-foam/80 hover:border-white/30'
+            dragOver ? 'border-elma bg-elma/10 text-elma' : 'border-veil/15 text-foam/80 hover:border-veil/30'
           }`}
         >
           <Upload className="size-5" />
@@ -242,8 +243,8 @@ function LocalPane({ song }: { song: Song }) {
                 <button
                   key={id}
                   onClick={() => playSong(id)}
-                  className="rounded border px-1.5 py-px font-serif text-[11px] transition hover:bg-white/5"
-                  style={{ borderColor: `${c}${now ? 'cc' : '44'}`, color: c, background: now ? `${c}1a` : undefined }}
+                  className="rounded border px-1.5 py-px font-serif text-[11px] transition hover:bg-veil/5"
+                  style={{ borderColor: `${alpha(c, now ? 0.8 : 0.27)}`, color: c, background: now ? `${alpha(c, 0.1)}` : undefined }}
                 >
                   {now && '♪ '}
                   {s.titleJa}

@@ -1,12 +1,14 @@
 // 氛围背景层：位于所有毛玻璃面板之下（fixed inset-0 -z-10 pointer-events-none）。
 //
-// v1.0：根据视角 / 曲目 / 意象，用数团高斯模糊光斑呈现平滑的暗色氛围渐变。
+// v1.0：根据视角 / 曲目 / 意象，用数团高斯模糊光斑呈现平滑的氛围渐变。
+//   亮色「夏日白昼」= 晴空、日光与水波的淡彩光晕；深色「八月月光」= 深海暗色光晕 + 暗角。
 // v2.0 扩展插槽：保持 props 契约不变，把 renderer 切到 'canvas' | 'webgl'，
 //   在 <SceneSlot /> 中挂载生成式夏日风景（海面、云、蝉鸣粒子等）即可，
 //   上层面板与 Store 无需任何改动。
 import { motion } from 'framer-motion'
 import { useMemo } from 'react'
 import { songById } from '../data'
+import { useTheme, type Theme } from '../theme'
 import type { Perspective } from '../types'
 
 export interface AmbientBackdropProps {
@@ -17,9 +19,9 @@ export interface AmbientBackdropProps {
   renderer?: 'gradient' | 'canvas' | 'webgl'
 }
 
-const PERSPECTIVE_TINT: Record<Perspective, string> = {
-  amy: '#E5B869',
-  elma: '#6BC5D2',
+const PERSPECTIVE_TINT: Record<Theme, Record<Perspective, string>> = {
+  light: { amy: '#7fb6d8', elma: '#f0b48e' },
+  dark: { amy: '#E5B869', elma: '#6BC5D2' },
 }
 
 /** 意象 → 氛围色（低饱和、偏暗，只做光晕不抢内容） */
@@ -40,21 +42,33 @@ const MOTIF_TINT: Record<string, string> = {
   'motif-loss': '#3a4a6e',
 }
 
-const FALLBACK = ['#1f3b63', '#22405e', '#2a3558']
+const FALLBACK: Record<Theme, string[]> = {
+  light: ['#a9d3ee', '#f6dfb0', '#a8dcd5'], // 晴空 · 日光 · 浅海
+  dark: ['#1f3b63', '#22405e', '#2a3558'],
+}
+/** 亮色模式整体光晕强度（浅底上同样的不透明度会显得更重） */
+const LIGHT_SCALE = 0.85
 const EASE = { duration: 2.4, ease: [0.22, 1, 0.36, 1] as const }
 
 export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, renderer = 'gradient' }: AmbientBackdropProps) {
+  const theme = useTheme()
+  const light = theme === 'light'
   const palette = useMemo(() => {
+    // 亮色：首个光斑固定为晴空 / 日光底色，意象色只做点缀
     const tints = activeMotifIds.map((id) => MOTIF_TINT[id]).filter(Boolean)
-    const [a, b, c] = [...tints, ...FALLBACK]
-    return { main: PERSPECTIVE_TINT[perspective], a, b, c }
-  }, [activeMotifIds, perspective])
+    const [a, b, c] = light ? [FALLBACK.light[0], tints[0] ?? FALLBACK.light[1], tints[1] ?? FALLBACK.light[2]] : [...tints, ...FALLBACK.dark]
+    return { main: PERSPECTIVE_TINT[theme][perspective], a, b, c }
+  }, [activeMotifIds, perspective, theme, light])
 
   // 器乐曲氛围更静：整体光晕更弱
-  const intensity = activeSongId && songById.get(activeSongId)?.isInstrumental ? 0.75 : 1
+  const intensity = (activeSongId && songById.get(activeSongId)?.isInstrumental ? 0.75 : 1) * (light ? LIGHT_SCALE : 1)
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-abyss">
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-abyss"
+      style={light ? { backgroundImage: 'linear-gradient(170deg, #f4f7fa 0%, #f6f7f4 55%, #f8f6f0 100%)' } : undefined}
+    >
       {renderer === 'gradient' && (
         <>
           <Blob color={palette.main} opacity={0.16 * intensity} className="-left-[15%] -top-[25%] h-[70vh] w-[60vw]" />
@@ -65,10 +79,17 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
       )}
       {/* v2.0：Canvas / WebGL 生成式风景挂载点 */}
       {renderer !== 'gradient' && <SceneSlot />}
-      {/* 暗角 + 细颗粒，统一压暗，保证面板可读性 */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(5,9,16,0.85)_100%)]" />
+      {/* 深色：暗角压暗保证可读性；亮色：顶部一层淡淡天光 + 底部水波反光 */}
+      {light ? (
+        <>
+          <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/70 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[repeating-linear-gradient(180deg,rgba(120,170,200,0.05)_0px,rgba(120,170,200,0.05)_2px,transparent_2px,transparent_14px)] [mask-image:linear-gradient(to_top,black,transparent)]" />
+        </>
+      ) : (
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(5,9,16,0.85)_100%)]" />
+      )}
       <div
-        className="absolute inset-0 opacity-[0.05] mix-blend-overlay"
+        className={`absolute inset-0 ${light ? 'opacity-[0.035] mix-blend-multiply' : 'opacity-[0.05] mix-blend-overlay'}`}
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
