@@ -1,9 +1,13 @@
 // 「時空の書信」主视图：三栏响应式骨架。
-// Phase 1：各栏为占位内容（已接 Store，可验证联动）；Phase 2/3 替换为地图、信笺阅读器、意象图谱。
+// 左栏：2.5D 叙事地图 + 时间轴（Phase 2）；中/右栏为占位内容，Phase 3 替换为信笺阅读器与意象图谱。
 import { useShallow } from 'zustand/react/shallow'
-import { letterById, letters, locationById, motifById, songById } from '../data'
+import { letterById, motifById, songById } from '../data'
 import { Panel } from '../components/layout/Panel'
-import { selectActiveMotifIds, selectTimelineIndex, useArchiveStore } from '../store/useArchiveStore'
+import { LocationCard } from '../components/map/LocationCard'
+import { NarrativeMap } from '../components/map/NarrativeMap'
+import { PerspectiveToggle } from '../components/map/PerspectiveToggle'
+import { Timeline } from '../components/map/Timeline'
+import { selectActiveMotifIds, useArchiveStore } from '../store/useArchiveStore'
 
 export function LettersView() {
   return (
@@ -16,37 +20,18 @@ export function LettersView() {
 }
 
 function MapColumn() {
-  const index = useArchiveStore(selectTimelineIndex)
-  const setTimelineIndex = useArchiveStore((s) => s.setTimelineIndex)
-  const activeLocationId = useArchiveStore((s) => s.activeLocationId)
-  const loc = activeLocationId ? locationById.get(activeLocationId) : null
-  const letter = letters[index]
-
   return (
-    <Panel title="Interactive 2.5D visual narrative map & timeline" className="min-h-[420px] lg:min-h-0">
-      <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_60%_45%,rgba(107,197,210,0.08),transparent_60%)]">
-        <div className="text-center">
-          <p className="font-serif text-2xl text-foam/80">{loc?.nameZh ?? '（无地点 · 日本）'}</p>
-          <p className="mt-1 text-sm text-mist">{loc ? `${loc.lat.toFixed(4)}, ${loc.lng.toFixed(4)}` : '—'}</p>
-          <p className="mt-4 text-xs text-mist/60">MapLibre 2.5D 地图将在 Phase 2 接入</p>
-        </div>
+    <Panel
+      title="Interactive 2.5D visual narrative map & timeline"
+      actions={<PerspectiveToggle />}
+      className="h-[560px] lg:h-auto lg:min-h-0"
+    >
+      <NarrativeMap />
+      <div className="pointer-events-none absolute left-3 top-3">
+        <LocationCard />
       </div>
-      {/* 时间轴占位：已与 Store 双向绑定 */}
-      <div className="absolute inset-x-4 bottom-4 rounded-xl border border-white/10 bg-abyss/70 px-5 py-3 backdrop-blur">
-        <div className="mb-2 flex justify-between text-sm">
-          <span className="text-amy">Amy's Letters</span>
-          <span className="truncate px-3 text-foam/80">{letter?.dateLabel}</span>
-          <span className="text-elma">Elma's Diary</span>
-        </div>
-        <input
-          type="range"
-          min={0}
-          max={letters.length - 1}
-          value={index}
-          onChange={(e) => setTimelineIndex(Number(e.target.value))}
-          className="w-full accent-elma"
-          aria-label="叙事时间轴"
-        />
+      <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
+        <Timeline />
       </div>
     </Panel>
   )

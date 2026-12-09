@@ -17,6 +17,8 @@ interface ArchiveState {
   activeSongId: string | null
   activeLocationId: string | null
   activeIntertextId: string | null
+  /** 每次显式聚焦（选书信/地点）自增，地图据此重新 flyTo，即使地点未变 */
+  focusNonce: number
 
   // —— 意象高亮：选中（持久）与悬停（瞬时）分离 ——
   selectedMotifId: string | null
@@ -62,19 +64,39 @@ export const useArchiveStore = create<ArchiveState>()((set, get) => ({
   activeSongId: firstLetter.relatedSongIds[0] ?? null,
   activeLocationId: firstLetter.locationId,
   activeIntertextId: null,
+  focusNonce: 0,
   selectedMotifId: null,
   hoveredMotifId: null,
   playerOpen: false,
   playerMode: 'bilibili',
 
   setView: (view) => set({ view }),
-  setPerspective: (perspective) => set({ perspective }),
+  setPerspective: (perspective) => {
+    // 切到单一视角时，若当前书信属于另一视角，跳到它的呼应篇
+    const cur = letterById.get(get().activeLetterId)
+    if (perspective !== 'both' && cur && cur.author !== perspective) {
+      const echo = cur.echoLetterIds.map((id) => letterById.get(id)).find((l) => l?.author === perspective)
+      const target = echo ?? letters.find((l) => l.author === perspective)
+      if (target) return set((s) => ({ perspective, ...focusFromLetter(target.id), focusNonce: s.focusNonce + 1 }))
+    }
+    set({ perspective })
+  },
 
-  selectLetter: (id) => set(focusFromLetter(id)),
+  selectLetter: (id) => {
+    const letter = letterById.get(id)
+    if (!letter) return
+    // 在单一视角下选中另一视角的书信 → 自动放开为双线
+    const p = get().perspective
+    set((s) => ({
+      ...focusFromLetter(id),
+      perspective: p !== 'both' && p !== letter.author ? 'both' : p,
+      focusNonce: s.focusNonce + 1,
+    }))
+  },
 
   setTimelineIndex: (index) => {
     const clamped = Math.max(0, Math.min(letters.length - 1, Math.round(index)))
-    set(focusFromLetter(letters[clamped].id))
+    get().selectLetter(letters[clamped].id)
   },
 
   stepTimeline: (delta) => {
@@ -95,8 +117,19 @@ export const useArchiveStore = create<ArchiveState>()((set, get) => ({
   },
 
   selectLocation: (id) => {
-    if (!id || !locationById.has(id)) return set({ activeLocationId: null })
-    set({ activeLocationId: id })
+    const loc = id ? locationById.get(id) : undefined
+    if (!id || !loc) return set({ activeLocationId: null })
+    const { perspective, activeLetterId } = get()
+    // 地图 → 时间轴反向联动：优先保持当前书信，否则跳到该地点的书信（当前视角优先）
+    if (letterById.get(activeLetterId)?.locationId === id) return set((s) => ({ focusNonce: s.focusNonce + 1 }))
+    const candidates = letters.filter((l) => l.locationId === id)
+    const letter = candidates.find((l) => perspective === 'both' || l.author === perspective) ?? candidates[0]
+    if (letter) return get().selectLetter(letter.id)
+    // 无书信的地点：只聚焦地点，并把当前曲目切到该地点的关联曲目
+    const song =
+      loc.relatedSongIds.map((sid) => songById.get(sid)).find((s) => perspective === 'both' || s?.perspective === perspective) ??
+      songById.get(loc.relatedSongIds[0])
+    set((s) => ({ activeLocationId: id, activeSongId: song?.id ?? s.activeSongId, focusNonce: s.focusNonce + 1 }))
   },
 
   selectIntertext: (activeIntertextId) => set({ activeIntertextId }),
