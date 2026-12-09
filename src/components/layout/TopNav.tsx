@@ -1,7 +1,6 @@
-import { AudioLines, Play } from 'lucide-react'
-import { songById } from '../../data'
 import { useArchiveStore } from '../../store/useArchiveStore'
 import type { ViewId } from '../../types'
+import { PlayerCapsule } from '../player/PlayerCapsule'
 
 const TABS: { id: ViewId; ja: string; en: string }[] = [
   { id: 'letters', ja: '時空の書信', en: 'Time & Letters' },
@@ -56,31 +55,5 @@ function Logo() {
         <p className="font-serif text-xs text-foam/70 lg:text-sm">ヨルシカ文学・時空書信宇宙</p>
       </div>
     </div>
-  )
-}
-
-/** 右上角胶囊播放器（Phase 4 接入 B 站浮窗与本地音频，此处为外观骨架） */
-function PlayerCapsule() {
-  const activeSongId = useArchiveStore((s) => s.activeSongId)
-  const setPlayerOpen = useArchiveStore((s) => s.setPlayerOpen)
-  const song = activeSongId ? songById.get(activeSongId) : null
-
-  return (
-    <button
-      onClick={() => setPlayerOpen(true)}
-      className="ml-auto flex w-56 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-left transition hover:border-white/20 lg:ml-0 lg:w-72"
-      title="展开播放器"
-    >
-      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.06]">
-        <AudioLines className="size-5 text-mist" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-serif text-sm text-foam">{song?.titleJa ?? '—'}</span>
-        <span className="mt-1.5 block h-0.5 rounded bg-white/10">
-          <span className="block h-full w-2/5 rounded bg-elma/80" />
-        </span>
-      </span>
-      <Play className="size-5 shrink-0 fill-foam/80 text-foam/80" />
-    </button>
   )
 }

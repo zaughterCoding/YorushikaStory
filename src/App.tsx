@@ -1,22 +1,58 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { AmbientBackdrop } from './components/AmbientBackdrop'
 import { Footer } from './components/layout/Footer'
 import { TopNav } from './components/layout/TopNav'
+import { PlayerPopover } from './components/player/PlayerPopover'
+import { usePlayerFollow } from './components/player/usePlayerFollow'
 import { selectActiveMotifIds, selectEffectivePerspective, useArchiveStore } from './store/useArchiveStore'
+import type { ViewId } from './types'
+import { ArchiveView } from './views/ArchiveView'
+import { IntertextView } from './views/IntertextView'
 import { LettersView } from './views/LettersView'
-import { PlaceholderView } from './views/PlaceholderView'
+import { PilgrimageView } from './views/PilgrimageView'
+
+const VIEWS: ViewId[] = ['letters', 'intertext', 'pilgrimage', 'archive']
+const viewFromHash = (): ViewId | null => {
+  const v = window.location.hash.replace(/^#\/?/, '') as ViewId
+  return VIEWS.includes(v) ? v : null
+}
+
+// 首屏直接按 hash 初始化视图（在首次渲染之前），避免先写回默认视图
+const initialView = viewFromHash()
+if (initialView) useArchiveStore.setState({ view: initialView })
+
+/** 视图 ↔ URL hash 同步：GitHub Pages 上无需服务端路由即可分享 / 前进后退 */
+function useHashView() {
+  const view = useArchiveStore((s) => s.view)
+  const setView = useArchiveStore((s) => s.setView)
+  useEffect(() => {
+    const onHash = () => {
+      const v = viewFromHash()
+      if (v) setView(v)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [setView])
+  useEffect(() => {
+    if (viewFromHash() !== view) window.history.pushState(null, '', `#/${view}`)
+  }, [view])
+}
 
 export default function App() {
   const view = useArchiveStore((s) => s.view)
   const activeSongId = useArchiveStore((s) => s.activeSongId)
   const activeMotifIds = useArchiveStore(useShallow(selectActiveMotifIds))
   const perspective = useArchiveStore(selectEffectivePerspective)
+  useHashView()
+  usePlayerFollow()
 
   return (
     <div className="flex min-h-full flex-col lg:h-full">
       <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
       <TopNav />
+      <PlayerPopover />
       <main className="mx-auto w-full max-w-[1920px] flex-1 px-4 py-4 lg:min-h-0 lg:px-8 lg:py-6">
         <AnimatePresence mode="wait">
           <motion.div
@@ -28,9 +64,9 @@ export default function App() {
             transition={{ duration: 0.25 }}
           >
             {view === 'letters' && <LettersView />}
-            {view === 'intertext' && <PlaceholderView title="文学の交点 · Literary Intertextuality" note="Phase 4：互文全景视图" />}
-            {view === 'pilgrimage' && <PlaceholderView title="聖地巡礼 · Pilgrimage Map" note="Phase 4：圣地巡礼视图" />}
-            {view === 'archive' && <PlaceholderView title="考証図鑑 · Archive" note="Phase 4：考据图鉴视图" />}
+            {view === 'intertext' && <IntertextView />}
+            {view === 'pilgrimage' && <PilgrimageView />}
+            {view === 'archive' && <ArchiveView />}
           </motion.div>
         </AnimatePresence>
       </main>

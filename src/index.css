@@ -187,3 +187,6 @@
 .narrative-map .maplibregl-ctrl-bottom-right {
   bottom: 118px;
 }
+.narrative-map--plain .maplibregl-ctrl-bottom-right {
+  bottom: 0;
+}

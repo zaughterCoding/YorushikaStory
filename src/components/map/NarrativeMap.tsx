@@ -14,7 +14,8 @@ setWorkerUrl(workerUrl)
 
 const AUTHORS: Perspective[] = ['amy', 'elma']
 /** 地图下方被时间轴浮层占用的高度 */
-const PADDING = { top: 60, bottom: 130, left: 30, right: 30 }
+const PADDING_WITH_TIMELINE = { top: 60, bottom: 130, left: 30, right: 30 }
+const PADDING_PLAIN = { top: 60, bottom: 40, left: 30, right: 30 }
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const visitedColor: ExpressionSpecification = [
@@ -33,7 +34,8 @@ const traveledFilter = (author: Perspective, order: number): ExpressionSpecifica
   ['<=', ['get', 'toOrder'], order],
 ]
 
-export function NarrativeMap() {
+export function NarrativeMap({ withTimeline = true }: { withTimeline?: boolean }) {
+  const PADDING = withTimeline ? PADDING_WITH_TIMELINE : PADDING_PLAIN
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const pulseRef = useRef<Marker | null>(null)
@@ -176,7 +178,7 @@ export function NarrativeMap() {
   return (
     <div className="absolute inset-0">
       {/* 注意：maplibre 会给容器加 position: relative，故用 h-full 而非 inset-0 撑开 */}
-      <div ref={containerRef} className="narrative-map h-full w-full" />
+      <div ref={containerRef} className={`narrative-map h-full w-full ${withTimeline ? "" : "narrative-map--plain"}`} />
       {!ready && (
         <div className="absolute inset-0 grid place-items-center bg-abyss/60 text-sm text-mist">
           {failed ? '底图加载失败：请检查网络（CartoDB 瓦片需联网）' : '正在展开瑞典的夏天…'}

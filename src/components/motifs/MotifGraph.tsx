@@ -209,7 +209,8 @@ export function MotifGraph() {
 
   return (
     <div ref={wrapRef} className="absolute inset-0">
-      {size.w > 0 && (
+      {/* 坐标在 effect 中播种，播种前不渲染，避免 translate(undefined) */}
+      {size.w > 0 && graph.nodes[0].x != null && (
         <svg ref={svgRef} width={size.w} height={size.h} className="select-none" onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
           <defs>
             <filter id="motif-glow" x="-50%" y="-50%" width="200%" height="200%">
