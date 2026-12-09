@@ -3,8 +3,8 @@ import { Map as MapLibreMap, Marker, Popup, setWorkerUrl, type ExpressionSpecifi
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { Crosshair, Maximize2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { letterById, locationById, songById } from '../../data'
-import { useArchiveStore } from '../../store/useArchiveStore'
+import { letterById, locationById, locations, songById, songsByMotif } from '../../data'
+import { selectFocusedMotifId, useArchiveStore } from '../../store/useArchiveStore'
 import type { Perspective } from '../../types'
 import { OVERVIEW_BOUNDS, PERSPECTIVE_COLOR, REGION_LABELS, bearingFor, buildLocations, buildRoutes, type LocationProps } from './geo'
 import { BASEMAP_STYLE, applyArchiveTheme } from './mapTheme'
@@ -45,6 +45,7 @@ export function NarrativeMap() {
   const activeSongId = useArchiveStore((s) => s.activeSongId)
   const perspective = useArchiveStore((s) => s.perspective)
   const focusNonce = useArchiveStore((s) => s.focusNonce)
+  const focusedMotifId = useArchiveStore(selectFocusedMotifId)
 
   // —— 初始化（StrictMode 下会挂载两次，cleanup 中销毁） ——
   useEffect(() => {
@@ -130,6 +131,14 @@ export function NarrativeMap() {
     if (activeLocationId) map.setFeatureState({ source: 'archive-locations', id: activeLocationId }, { active: true })
     litRef.current = [...related, ...(activeLocationId ? [activeLocationId] : [])]
   }, [ready, activeLocationId, activeSongId])
+
+  // —— 全局意象高亮：聚焦某意象时，与之无关的地标变暗 ——
+  useEffect(() => {
+    const map = mapRef.current
+    if (!ready || !map) return
+    const keep = focusedMotifId ? new Set(songsByMotif(focusedMotifId).flatMap((s) => s.locationIds)) : null
+    for (const l of locations) map.setFeatureState({ source: 'archive-locations', id: l.id }, { dim: !!keep && !keep.has(l.id) })
+  }, [ready, focusedMotifId])
 
   // —— 镜头：随叙事焦点 flyTo ——
   useEffect(() => {
@@ -237,6 +246,7 @@ function addArchiveLayers(map: MapLibreMap) {
 
   const active: ExpressionSpecification = ['boolean', ['feature-state', 'active'], false]
   const related: ExpressionSpecification = ['boolean', ['feature-state', 'related'], false]
+  const dim: ExpressionSpecification = ['boolean', ['feature-state', 'dim'], false]
   map.addLayer({
     id: 'loc-halo',
     type: 'circle',
@@ -245,7 +255,7 @@ function addArchiveLayers(map: MapLibreMap) {
       'circle-color': visitedColor,
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, ['case', active, 16, 9], 12, ['case', active, 30, 18]],
       'circle-blur': 1,
-      'circle-opacity': ['case', active, 0.75, related, 0.5, 0.22],
+      'circle-opacity': ['case', dim, 0.04, active, 0.75, related, 0.5, 0.22],
     },
   })
   map.addLayer({
@@ -257,8 +267,8 @@ function addArchiveLayers(map: MapLibreMap) {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, ['case', active, 4.5, 3], 12, ['case', active, 7, 5.5]],
       'circle-stroke-color': visitedColor,
       'circle-stroke-width': ['case', active, 2.5, 1],
-      'circle-stroke-opacity': 0.9,
-      'circle-opacity': ['case', active, 1, related, 1, 0.8],
+      'circle-stroke-opacity': ['case', dim, 0.15, 0.9],
+      'circle-opacity': ['case', dim, 0.15, active, 1, related, 1, 0.8],
     },
   })
 }

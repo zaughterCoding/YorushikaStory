@@ -3,8 +3,8 @@
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { letters, locationById } from '../../data'
-import { selectTimelineIndex, useArchiveStore } from '../../store/useArchiveStore'
+import { letters, locationById, songById } from '../../data'
+import { selectFocusedMotifId, selectTimelineIndex, useArchiveStore } from '../../store/useArchiveStore'
 import { PERSPECTIVE_COLOR } from './geo'
 
 const N = letters.length
@@ -18,7 +18,11 @@ export function Timeline() {
   const perspective = useArchiveStore((s) => s.perspective)
   const setTimelineIndex = useArchiveStore((s) => s.setTimelineIndex)
   const stepTimeline = useArchiveStore((s) => s.stepTimeline)
+  const focusedMotifId = useArchiveStore(selectFocusedMotifId)
   const [playing, setPlaying] = useState(false)
+  /** 全局意象高亮：提及该意象相关曲目的书信 */
+  const motifHit = (songIds: string[]) =>
+    !!focusedMotifId && songIds.some((id) => songById.get(id)?.motifIds.includes(focusedMotifId))
 
   const letter = letters[index]
   const color = PERSPECTIVE_COLOR[letter.author]
@@ -81,14 +85,16 @@ export function Timeline() {
         {/* 刻度 */}
         {letters.map((l, i) => {
           const dim = perspective !== 'both' && perspective !== l.author
+          const hit = motifHit(l.relatedSongIds)
           return (
             <span
               key={l.id}
-              className="absolute top-1/2 size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity"
+              className="absolute top-1/2 size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-all"
               style={{
                 left: `${pct(i)}%`,
                 background: i <= index ? PERSPECTIVE_COLOR[l.author] : 'rgb(255 255 255 / 0.25)',
                 opacity: dim ? 0.3 : 1,
+                boxShadow: hit ? '0 0 0 3px rgb(11 19 32), 0 0 0 4.5px #E5B869, 0 0 10px 3px #E5B86999' : undefined,
               }}
             />
           )

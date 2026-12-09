@@ -15,7 +15,7 @@ export function TopNav() {
   const setView = useArchiveStore((s) => s.setView)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-abyss/70 backdrop-blur-xl">
+    <header className="relative z-30 border-b lg:sticky lg:top-0 border-white/10 bg-abyss/70 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1920px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:flex-nowrap lg:px-8">
         <Logo />
         <nav className="order-3 -mx-4 flex w-full overflow-x-auto px-4 lg:order-none lg:mx-auto lg:w-auto lg:px-0" aria-label="主视图">

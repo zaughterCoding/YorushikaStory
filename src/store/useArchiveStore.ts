@@ -36,6 +36,8 @@ interface ArchiveState {
   setTimelineIndex: (index: number) => void
   stepTimeline: (delta: number) => void
   selectSong: (id: string | null) => void
+  /** 从全局入口（如意象图谱）聚焦曲目：若有书信提及该曲，时间轴同步跳转 */
+  focusSong: (id: string) => void
   selectLocation: (id: string | null) => void
   selectIntertext: (id: string | null) => void
   selectMotif: (id: string | null) => void
@@ -116,6 +118,19 @@ export const useArchiveStore = create<ArchiveState>()((set, get) => ({
     })
   },
 
+  focusSong: (id) => {
+    const song = songById.get(id)
+    if (!song) return
+    const cur = letterById.get(get().activeLetterId)
+    if (cur?.relatedSongIds.includes(id)) return get().selectSong(id)
+    const p = get().perspective
+    const candidates = letters.filter((l) => l.relatedSongIds.includes(id))
+    const letter = candidates.find((l) => p === 'both' || l.author === p) ?? candidates[0]
+    if (!letter) return get().selectSong(id)
+    get().selectLetter(letter.id)
+    set({ activeSongId: id })
+  },
+
   selectLocation: (id) => {
     const loc = id ? locationById.get(id) : undefined
     if (!id || !loc) return set({ activeLocationId: null })
@@ -160,3 +175,6 @@ export const selectActiveMotifIds = (s: ArchiveState): string[] => {
   if (s.selectedMotifId) return [s.selectedMotifId]
   return s.activeSongId ? (songById.get(s.activeSongId)?.motifIds ?? []) : []
 }
+
+/** 用户主动聚焦的意象（悬停优先于选中），不含「当前曲目默认意象」 */
+export const selectFocusedMotifId = (s: ArchiveState) => s.hoveredMotifId ?? s.selectedMotifId
