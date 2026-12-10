@@ -1,0 +1,180 @@
+[
+  {
+    "id": "scene-p1-01",
+    "arc": "natsukusa",
+    "roll": "roll-01",
+    "order": 1,
+    "timeStampLabel": "JULY · 午后夏阴",
+    "titleJa": "夏陰のピアノとカトレア",
+    "titleZh": "树荫下的钢琴声与盛放的卡特兰",
+    "excerptJa": "",
+    "excerptZh": "",
+    "summaryZh": "35mm 胶卷转动的第一帧，定格在盛夏午后蝉鸣尚未喧嚣的树荫之下。清澈利落的独奏钢琴声缓缓铺开，随即切入疾走明快的摇滚吉他。如同在灼热日光下骤然绽放的卡特兰，少年青涩而执拗的爱恋、悸动与失落在此刻首次显影，正式确立了夜鹿以“透明之夏”承载青春痛感的最初美学。",
+    "relatedSongIds": ["song-natsukusa-01", "song-natsukusa-02"],
+    "futureEcho": null
+  },
+  {
+    "id": "scene-p1-02",
+    "arc": "natsukusa",
+    "roll": "roll-01",
+    "order": 2,
+    "timeStampLabel": "JULY · 晴空与空白",
+    "titleJa": "言って。届かないさよなら",
+    "titleZh": "说吧：轻盈旋律里未能传达的告别",
+    "excerptJa": "",
+    "excerptZh": "",
+    "summaryZh": "画面转向过曝般刺眼的盛夏街景。清脆欢快的拍手与木吉他节奏背后，藏着无法接受挚爱悄然离去的巨大空白。少年反复催促着对方开口说话、告诉自己真相，越是轻盈明亮的曲调，越将“还没来得及好好道别”的遗憾放大到令人鼻酸，成为夜鹿早期最深入人心的夏日切片。",
+    "relatedSongIds": ["song-natsukusa-03"],
+    "futureEcho": {
+      "targetArc": "amy-elma",
+      "targetSongId": "song-daka-11",
+      "noteZh": "这种以清澈旋律包裹丧失感与告别执念的叙事基调，直接为 Part 2 艾米与艾尔玛跨越生死的夏日书信奠定了情感底色。"
+    }
+  },
+  {
+    "id": "scene-p1-03",
+    "arc": "natsukusa",
+    "roll": "roll-01",
+    "order": 3,
+    "timeStampLabel": "AUGUST · 烈日回望",
+    "titleJa": "あの夏に咲け、色褪せる記憶",
+    "titleZh": "在那年夏天绽放：定格在记忆里的烈日",
+    "excerptJa": "",
+    "excerptZh": "",
+    "summaryZh": "胶片曝光被推至盛夏正午的最高点。疾驰的吉他扫弦宛如热浪翻涌的柏油马路，记录着青春行将结束时拼命想抓住什么的焦躁。明明知道时光终将褪色、那个夏天再也无法重来，少年依然倔强地祈愿曾经炽热的情感能在回忆深处永远绽放。",
+    "relatedSongIds": ["song-natsukusa-04"],
+    "futureEcho": null
+  },
+  {
+    "id": "scene-p1-04",
+    "arc": "natsukusa",
+    "roll": "roll-01",
+    "order": 4,
+    "timeStampLabel": "AUGUST · 暮色与夏夜烟火",
+    "titleJa": "飛行から靴の花火へ",
+    "titleZh": "掠过长空的飞行与鞋底炸裂的烟火",
+    "excerptJa": "ねぇ ねぇ 何か言おうにも言葉足らずだ",
+    "excerptZh": "呐，呐，明明想说点什么却又词不达意",
+    "summaryZh": "白昼在《飛行》轻盈失重的纯音乐中缓缓褪去，镜头落向夏夜微风拂过的暗色路面。融入宫泽贤治《银河铁道之夜》星祭意象的烟火在鞋底骤然绽放又迅速熄灭，把少年欲言又止的笨拙心意与转瞬即逝的夏夜悸动，封存进这一卷最温柔也最易碎的夜景帧里。",
+    "relatedSongIds": ["song-natsukusa-05", "song-natsukusa-06"],
+    "futureEcho": {
+      "targetArc": "gentou",
+      "targetSongId": "song-gentou-10",
+      "noteZh": "《靴の花火》于六年后经重新编曲收录进 Part 4 音乐画集《幻燈》，在更宏大的文学画廊语境下成为第 1 章盛夏记忆的情感高点。"
+    }
+  },
+  {
+    "id": "scene-p1-05",
+    "arc": "natsukusa",
+    "roll": "roll-01",
+    "order": 5,
+    "timeStampLabel": "LATE AUGUST · 夏末积云",
+    "titleJa": "雲と幽霊、透明な余韻",
+    "titleZh": "仰望白云与身旁的幽灵：第一卷胶片的终幕",
+    "excerptJa": "",
+    "excerptZh": "",
+    "summaryZh": "第一卷胶片在夏末高远的白云下缓缓收束。没有撕心裂肺的痛哭，少年只是安静地抬起头，将缺席之人的影子想象成随风漂浮在身旁的透明幽灵。晴空、积雨云与挥之不去的思念融为一体，为《夏草が邪魔をする》留下了极为清澈绵长的尾韵。",
+    "relatedSongIds": ["song-natsukusa-07"],
+    "futureEcho": {
+      "targetArc": "plagiarism",
+      "targetSongId": "song-tousaku-14",
+      "noteZh": "将逝去或缺席之人化作夏日风景中“幽灵/亡灵”的透明意象，在 Part 3《盗作》终曲《花に亡霊》中迎来了更具宿命感的延续。"
+    }
+  },
+  {
+    "id": "scene-p1-06",
+    "arc": "natsukusa",
+    "roll": "roll-02",
+    "order": 6,
+    "timeStampLabel": "REEL 02 · 序幕与自嘲",
+    "titleJa": "前世の記憶と負け犬の宣言",
+    "titleZh": "前世回响与败犬宣言：拒绝廉价安可",
+    "excerptJa": "",
+    "excerptZh": "",
+    "summaryZh": "装入第二卷胶片，色调从第一卷的清透转向略带粗粝与锋芒的暗红。静谧的纯音乐《前世》如梦初醒般拉开帷幕，随即被《負け犬にアンコールはいらない》爽利躁动的失真吉他撕开。少年不再只低头感伤，而是坦然认领“败犬”的标签，用带刺的自嘲向平庸日常宣战。",
+    "relatedSongIds": ["song-makeinu-01", "song-makeinu-02"],
+    "futureEcho": null
+  },
+  {
+    "id": "scene-p1-07",
+    "arc": "natsukusa",
+    "roll": "roll-02",
+    "order": 7,
+    "timeStampLabel": "NIGHT · 燥热街道",
+    "titleJa": "爆弾魔、すべてを吹き飛ばす衝動",
+    "titleZh": "爆弹魔：想炸毁记忆与无聊现实的少年冲动",
+    "excerptJa": "",
+    "excerptZh": "",
+    "summaryZh": "在压抑烦闷的暗夜街道上，青春期的无力与愤怒被压缩成极具速度感的疾走摇滚。少年幻想化身“爆弹魔”，将令人窒息的记忆、庸常的建筑与连同自己在内的一切虚妄彻底引爆，呈现出夜鹿初期作品中最具破坏力与宣泄感的锋利切面。",
+    "relatedSongIds": ["song-makeinu-03"],
+    "futureEcho": {
+      "targetArc": "plagiarism",
+      "targetSongId": "song-tousaku-04",
+      "noteZh": "两年后经重新编曲再录进 Part 3《盗作》，从青春期纯粹的宣泄幻想，蜕变为音乐小偷在丧妻与虚伪掌声中滋生的毁灭冲动。"
+    }
+  },
+  {
+    "id": "scene-p1-08",
+    "arc": "natsukusa",
+    "roll": "roll-02",
+    "order": 8,
+    "timeStampLabel": "DUSK · 教室黑板前",
+    "titleJa": "ヒッチコック、大人への問いかけ",
+    "titleZh": "希区柯克：黄昏教室里向“先生”抛出的质问",
+    "excerptJa": "",
+    "excerptZh": "",
+    "summaryZh": "夕阳斜照进空荡的教室，少年站在黑板与课桌之间，向象征大人世界的“先生”抛出连环质问。为何梦想总被敷衍、为何人生充满悬疑电影般无解的荒诞？尖锐却透着迷茫的追问在明快旋律里层层递进，成为夜鹿宇宙中极具辨识度的“师徒对话”原型。",
+    "relatedSongIds": ["song-makeinu-04"],
+    "futureEcho": {
+      "targetArc": "nininshou",
+      "targetSongId": "song-nininshou-18",
+      "noteZh": "八年后正式收束进 Part 5《二人称》书简悬疑线，原本面向泛指大人的质问，精准转化为少年向通信“先生”发出的灵魂核爆拷问。"
+    }
+  },
+  {
+    "id": "scene-p1-09",
+    "arc": "natsukusa",
+    "roll": "roll-02",
+    "order": 9,
+    "timeStampLabel": "MIDNIGHT · 坠落与透明",
+    "titleJa": "落下と準透明少年の叫び",
+    "titleZh": "坠落与准透明少年：在消失边缘放声呐喊",
+    "excerptJa": "体の何処かで誰かが叫んでるんだ",
+    "excerptZh": "在身体的某处，有谁正在放声呐喊着",
+    "summaryZh": "纯音乐《落下》精准镜像了第一卷的《飛行》，将前半张积蓄的反叛燥热骤然抽空为缓慢下坠的清冷失重感。紧随其后的《準透明少年》从暗影中猛然跃起，描绘少年既渴望被世界看见、又想彻底变得透明消失的撕裂心境，把深藏心底的呐喊化作透亮吉他音墙。",
+    "relatedSongIds": ["song-makeinu-05", "song-makeinu-06"],
+    "futureEcho": null
+  },
+  {
+    "id": "scene-p1-10",
+    "arc": "natsukusa",
+    "roll": "roll-02",
+    "order": 10,
+    "timeStampLabel": "AUGUST · 雨晴海岸",
+    "titleJa": "ただ君に晴れ、海風のフィルム",
+    "titleZh": "只为你放晴：雨晴海岸、拍手声与盛夏胶片",
+    "excerptJa": "夜に浮かんでいた海月のような月が爆ぜた",
+    "excerptZh": "浮在夜空如水母般的月亮骤然爆裂",
+    "summaryZh": "整卷胶片最明朗耀眼的巅峰一帧，海风、铁道、神社鸟居与富山雨晴海岸的蔚蓝天光扑面而来。轻快的拍手节拍驱散了前段的阴郁与自嘲，哪怕连夜空如水母般的月亮都悄然爆裂，少年依然把最澄澈的祝福留给记忆里的那个人——只愿你的世界永远放晴。",
+    "relatedSongIds": ["song-makeinu-07"],
+    "futureEcho": {
+      "targetArc": "nininshou",
+      "targetSongId": "song-nininshou-08",
+      "noteZh": "呼唤风与光芒拨开阴郁、祈愿天空放晴的明朗母题，跨越多年在 Part 5《二人称》的《晴る》中再次激昂回响。"
+    }
+  },
+  {
+    "id": "scene-p1-11",
+    "arc": "natsukusa",
+    "roll": "roll-02",
+    "order": 11,
+    "timeStampLabel": "WINTER → SUMMER · 巴士站牌",
+    "titleJa": "冬眠を越えて、夏のバス停で待つ",
+    "titleZh": "走出漫长冬眠：在夏日巴士站牌下静静等候",
+    "excerptJa": "",
+    "excerptZh": "",
+    "summaryZh": "胶片尾声先在《冬眠》中短暂沉入寒冬，任由疲惫与孤独在梦境里安静蛰伏；当旋律切入终曲《夏、バス停、君を待つ》，季节悄然完成轮回，温暖的木吉他声重新洒满盛夏的巴士站牌。少年安静地坐在长椅上等待着谁的到来，既圆满收束了原初之夏，也面向更辽阔的夜鹿宇宙敞开了车门。",
+    "relatedSongIds": ["song-makeinu-08", "song-makeinu-09"],
+    "futureEcho": null
+  }
+]

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 数据体检脚本：检查各篇章 JSON（src/data/arcs/amy-elma、plagiarism、gentou、nininshou）的语法、ID 唯一性、跨文件引用与双向一致性。
+// 数据体检脚本：检查各篇章 JSON（src/data/arcs/natsukusa、amy-elma、plagiarism、gentou、nininshou）的语法、ID 唯一性、跨文件引用与双向一致性。
 // 用法：node scripts/validate-data.mjs   （有 error 时以退出码 1 结束，可接入 CI）
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -719,6 +719,144 @@ if (Object.values(p5).every(Boolean)) {
     `Part 5：songs ${p5.songs.length}（${ACTS.map((a) => `${a} ${p5.songs.filter((s) => s.act === a).length}`).join(' / ')}）· correspondences ${p5.letters.length} · intertextuality ${p5.inters.length}（跨篇章 ${p5.inters.filter((i) => i.arc === 'cross-arc').length}）· motifs ${p5.motifs.nodes.length} nodes / ${p5.motifs.links.length} links`,
     `Part 5 与 Part 2~4 共享意象：${p5.motifs.nodes.filter((m) => p234.has(m.id)).length} 个 · 跨篇章书简 ${p5.letters.filter((l) => l.crossArcRef).length} 封`,
     `Part 5 诗稿摘录待补录：${p5.letters.filter((l) => !l.boySubmission.excerptJa).length}/${p5.letters.length} 封`,
+  )
+}
+
+// ==================== Part 1 · natsukusa ====================
+const P1_DIR = join(DATA_DIR, '..', 'natsukusa')
+const p1 = {
+  songs: load('songs.json', P1_DIR),
+  scenes: load('scenes.json', P1_DIR),
+  inters: load('intertextuality.json', P1_DIR),
+  motifs: load('motifs.json', P1_DIR),
+}
+if (Object.values(p1).every(Boolean)) {
+  const F = (f) => `natsukusa/${f}`
+  const tSong = indexById(p1.songs, F('songs.json'))
+  const tScene = indexById(p1.scenes, F('scenes.json'))
+  indexById(p1.inters, F('intertextuality.json'))
+  const tMotif = indexById(p1.motifs.nodes, F('motifs.json#nodes'))
+  // Part 2~5 曲目（跨篇章引用的落点）及其所属篇章
+  const arcOf = new Map()
+  for (const [arc, list] of [['amy-elma', songs], ['plagiarism', p3.songs], ['gentou', p4.songs], ['nininshou', p5.songs]])
+    for (const x of list ?? []) arcOf.set(x.id, { arc, song: x })
+  for (const id of tSong.keys()) if (arcOf.has(id)) err(`[${F('songs.json')}] id ${id} 与其他篇章曲目冲突`)
+
+  const ROLLS = { 'roll-01': 'natsukusa', 'roll-02': 'makeinu' }
+  const HEX = /^#[0-9a-fA-F]{6}$/
+  {
+    const f = F('songs.json')
+    for (const s of p1.songs) {
+      if (s.arc !== 'natsukusa') err(`[${f}] ${s.id}.arc 应为 "natsukusa"`)
+      enumCheck(f, s.id, 'roll', s.roll, Object.keys(ROLLS))
+      if (ROLLS[s.roll] && s.album !== ROLLS[s.roll]) err(`[${f}] ${s.id}.album = "${s.album}"，但 ${s.roll} 对应 "${ROLLS[s.roll]}"`)
+      if (typeof s.isInstrumental !== 'boolean') err(`[${f}] ${s.id}.isInstrumental 应为布尔值`)
+      for (const k of ['titleJa', 'titleZh', 'storySummaryZh', 'frameCode']) if (!s[k]) err(`[${f}] ${s.id}.${k} 为空`)
+      if (s.isInstrumental && s.quoteJa) warn(`[${f}] ${s.id}：纯音乐却带有 quoteJa`)
+      if (s.quoteJa && !s.quoteZh) warn(`[${f}] ${s.id}：有 quoteJa 但缺 quoteZh`)
+      if (!Array.isArray(s.filmTone) || s.filmTone.length !== 2 || !s.filmTone.every((c) => HEX.test(c)))
+        err(`[${f}] ${s.id}.filmTone 应为两个 #RRGGBB 色值`)
+      for (const id of s.motifIds ?? []) ref(f, s.id, 'motifIds', id, tMotif, F('motifs.json'))
+      if (!s.sceneIds?.length) warn(`[${f}] ${s.id} 未归属任何胶片场景`)
+      for (const id of s.sceneIds ?? []) {
+        ref(f, s.id, 'sceneIds', id, tScene, F('scenes.json'))
+        const sc = tScene.get(id)
+        if (sc && !sc.relatedSongIds.includes(s.id)) err(`[双向] ${s.id}.sceneIds 含 ${id}，但该场景 relatedSongIds 未含此曲`)
+        if (sc && sc.roll !== s.roll) warn(`[${f}] ${s.id}（${s.roll}）归属的场景 ${id} 在 ${sc.roll}`)
+      }
+      for (const id of s.relatedSongIds ?? []) {
+        ref(f, s.id, 'relatedSongIds', id, tSong, f)
+        if (id === s.id) err(`[${f}] ${s.id}.relatedSongIds 指向自身`)
+      }
+    }
+    // 两卷各自曲序连续，帧号全卷连续（01A…）且与卷内曲序同向
+    for (const roll of Object.keys(ROLLS)) {
+      const list = p1.songs.filter((s) => s.roll === roll).sort((a, b) => a.trackNumber - b.trackNumber)
+      if (list.some((s, i) => s.trackNumber !== i + 1)) err(`[${f}] ${roll} 曲序不连续：${list.map((s) => s.trackNumber).join(',')}`)
+    }
+    const byFrame = [...p1.songs].sort((a, b) => a.frameCode.localeCompare(b.frameCode))
+    byFrame.forEach((s, i) => {
+      const want = `${String(i + 1).padStart(2, '0')}A`
+      if (s.frameCode !== want) err(`[${f}] ${s.id}.frameCode = "${s.frameCode}"，按顺序应为 "${want}"`)
+    })
+    const rollIdx = byFrame.map((s) => Object.keys(ROLLS).indexOf(s.roll))
+    if (rollIdx.some((r, i) => i && r < rollIdx[i - 1])) err(`[${f}] 帧号与胶片卷次交错`)
+  }
+
+  {
+    const f = F('scenes.json')
+    const sorted = [...p1.scenes].sort((a, b) => a.order - b.order)
+    if (sorted.some((x, i) => x.order !== i + 1)) err(`[${f}] order 不连续：${sorted.map((x) => x.order).join(',')}`)
+    for (const sc of p1.scenes) {
+      if (sc.arc !== 'natsukusa') err(`[${f}] ${sc.id}.arc 应为 "natsukusa"`)
+      enumCheck(f, sc.id, 'roll', sc.roll, Object.keys(ROLLS))
+      for (const k of ['timeStampLabel', 'titleJa', 'titleZh', 'summaryZh']) if (!sc[k]) err(`[${f}] ${sc.id}.${k} 为空`)
+      if (Boolean(sc.excerptJa) !== Boolean(sc.excerptZh)) warn(`[${f}] ${sc.id}：excerptJa / excerptZh 只填了一边`)
+      if (!sc.relatedSongIds?.length) warn(`[${f}] ${sc.id} 没有关联曲目`)
+      for (const id of sc.relatedSongIds ?? []) {
+        ref(f, sc.id, 'relatedSongIds', id, tSong, F('songs.json'))
+        const s = tSong.get(id)
+        if (s && !s.sceneIds.includes(sc.id)) err(`[双向] ${sc.id}.relatedSongIds 含 ${id}，但该曲 sceneIds 未含此场景`)
+      }
+      const x = sc.futureEcho
+      if (x) {
+        const hit = arcOf.get(x.targetSongId)
+        if (!hit) err(`[${f}] ${sc.id}.futureEcho.targetSongId → "${x.targetSongId}" 在 Part 2~5 中都不存在（断链）`)
+        else if (hit.arc !== x.targetArc) err(`[${f}] ${sc.id}.futureEcho.targetArc = "${x.targetArc}"，但 ${x.targetSongId} 属于 ${hit.arc}`)
+        if (!x.noteZh) err(`[${f}] ${sc.id}.futureEcho.noteZh 为空`)
+      }
+    }
+  }
+
+  {
+    const f = F('intertextuality.json')
+    for (const i of p1.inters) {
+      enumCheck(f, i.id, 'arc', i.arc, ['natsukusa', 'cross-arc'])
+      enumCheck(f, i.id, 'type', i.type, ['song_echo', 'literature', 'both'])
+      let crossRefs = 0
+      for (const r of i.references ?? []) {
+        if (r.timestampSec !== null && typeof r.timestampSec !== 'number') err(`[${f}] ${i.id} timestampSec 类型错误`)
+        const own = tSong.get(r.songId)
+        const other = arcOf.get(r.songId)?.song
+        if (own || other) {
+          if (!own) crossRefs++
+          if ((own ?? other).isInstrumental && r.lyricJa) warn(`[${f}] ${i.id}：纯音乐 ${r.songId} 却带有歌词切片`)
+        } else err(`[${f}] ${i.id}.references.songId → "${r.songId}" 在各篇章 songs.json 中都不存在（断链）`)
+      }
+      if (crossRefs && i.arc !== 'cross-arc') err(`[${f}] ${i.id} 引用了其他篇章曲目，但 arc 不是 "cross-arc"`)
+      if (!crossRefs && i.arc === 'cross-arc') warn(`[${f}] ${i.id} arc=cross-arc 却没有引用其他篇章的曲目`)
+      for (const id of i.motifIds ?? []) ref(f, i.id, 'motifIds', id, tMotif, F('motifs.json'))
+      if ((i.type === 'literature' || i.type === 'both') && !i.literature) err(`[${f}] ${i.id} type=${i.type} 但 literature 为 null`)
+      if (i.type === 'song_echo' && i.literature) warn(`[${f}] ${i.id} type=song_echo 却带有 literature`)
+    }
+  }
+
+  {
+    const f = F('motifs.json')
+    for (const m of p1.motifs.nodes) enumCheck(f, m.id, 'category', m.category, ['season', 'color', 'object', 'concept', 'emotion'])
+    const tGraph = new Map([...tMotif, ...tSong])
+    const tKeys = new Set()
+    for (const [idx, k] of p1.motifs.links.entries()) {
+      for (const end of ['source', 'target']) if (!tGraph.has(k[end])) err(`[${f}] links[${idx}].${end} → "${k[end]}" 既不是意象节点也不是曲目（断链）`)
+      const key = [k.source, k.target].sort().join('|')
+      if (tKeys.has(key)) warn(`[${f}] 重复连线：${key}`)
+      tKeys.add(key)
+      const s = tSong.get(k.target) ?? tSong.get(k.source)
+      const m = tMotif.get(k.source) ?? tMotif.get(k.target)
+      if (s && m && !s.motifIds.includes(m.id)) warn(`[语义] ${f} 连线 ${m.id} → ${s.id}，但该曲 motifIds 不含 ${m.id}`)
+    }
+    const tUsed = new Set([...p1.songs, ...p1.inters].flatMap((x) => x.motifIds ?? []))
+    for (const m of p1.motifs.nodes) if (!tUsed.has(m.id)) warn(`[覆盖] Part 1 意象 ${m.id} 未被任何曲目 / 互文引用`)
+  }
+
+  const p2345 = new Set(
+    [motifs, p3.motifs, p4.motifs, p5.motifs].flatMap((g) => (g?.nodes ?? []).map((m) => m.id)),
+  )
+  const vocal = p1.songs.filter((s) => !s.isInstrumental)
+  infos.push(
+    `Part 1：songs ${p1.songs.length}（${Object.keys(ROLLS).map((r) => `${r} ${p1.songs.filter((s) => s.roll === r).length}`).join(' / ')}）· scenes ${p1.scenes.length} · intertextuality ${p1.inters.length}（跨篇章 ${p1.inters.filter((i) => i.arc === 'cross-arc').length}）· motifs ${p1.motifs.nodes.length} nodes / ${p1.motifs.links.length} links`,
+    `Part 1 与 Part 2~5 共享意象：${p1.motifs.nodes.filter((m) => p2345.has(m.id)).length} 个 · 伏笔回声场景 ${p1.scenes.filter((s) => s.futureEcho).length} 个`,
+    `Part 1 人声曲目歌词切片待补录：${vocal.filter((s) => !s.quoteJa).length}/${vocal.length} 首`,
   )
 }
 

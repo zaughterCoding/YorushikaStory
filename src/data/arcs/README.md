@@ -5,6 +5,11 @@
 ```
 src/data/arcs/
 ├── README.md
+├── natsukusa/           # Part 1 · 夏草与败犬（数据就位，视图待建）
+│   ├── songs.json       # 16 曲：Roll 01《夏草が邪魔をする》7 + Roll 02《負け犬にアンコールはいらない》9
+│   ├── scenes.json      # 11 格 35mm 夏日胶片场景，含指向 Part 2~5 的 futureEcho
+│   ├── intertextuality.json
+│   └── motifs.json
 ├── amy-elma/            # Part 2 · 时空书信（已开放）
 │   ├── songs.json
 │   ├── locations.json
@@ -37,8 +42,8 @@ src/data/arcs/
 - **篇章专属数据**：载体特有的结构（如 Part 3 的卡带 A/B 面、小说章节）在 `src/types/` 下新增类型文件，JSON 放在本篇章目录内。
 - **ID 前缀**：建议 `<类型>-<arcId 缩写>-<序号>`，如 `song-tosaku-01`，避免与其他篇章冲突。
 - **静态资源**：图片放在 `public/images/arcs/<arcId>/`，通过 `${import.meta.env.BASE_URL}images/arcs/<arcId>/...` 引用，禁止外链。
-- **统一出口**：组件一律通过 `src/data/index.ts` 导入，不直接引用 JSON 路径。Part 2 沿用 v1.0 导出名（`songs` / `letters` …），Part 3 以 `plag*` 前缀导出（`plagSongs` / `plagChapters` …），Part 4 以 `gentou*` 前缀导出（`gentouSongs` / `gentouLiteraryWorks` …，曲目已并入 `allSongs`），Part 5 以 `ninin*` 前缀导出（`nininSongs` / `nininLetters` …，曲目已并入 `allSongs`），跨篇章组件（全局播放器、氛围背景）使用 `allSongs` / `allSongById`。
+- **统一出口**：组件一律通过 `src/data/index.ts` 导入，不直接引用 JSON 路径。Part 2 沿用 v1.0 导出名（`songs` / `letters` …），Part 3 以 `plag*` 前缀导出（`plagSongs` / `plagChapters` …），Part 4 以 `gentou*` 前缀导出（`gentouSongs` / `gentouLiteraryWorks` …，曲目已并入 `allSongs`），Part 5 以 `ninin*` 前缀导出（`nininSongs` / `nininLetters` …，曲目已并入 `allSongs`），Part 1 以 `natsu*` 前缀导出（`natsuSongs` / `natsuScenes` …，曲目已并入 `allSongs` 且排在最前），跨篇章组件（全局播放器、氛围背景）使用 `allSongs` / `allSongById`。
 - **Part 2 导览脚本** `src/data/tourStops.ts` 仍在 `src/data/` 根目录；Part 3 的导览脚本放在本篇章目录内。
-- **数据体检**：`npm run validate`（`build` 前自动执行）覆盖 `amy-elma/`、`plagiarism/`、`gentou/` 与 `nininshou/`。
+- **数据体检**：`npm run validate`（`build` 前自动执行）覆盖 `natsukusa/`、`amy-elma/`、`plagiarism/`、`gentou/` 与 `nininshou/`。
 
 开放一个篇章：数据就位 → `arcs.ts` 中 `status: 'available'` 并填写 `route` → 在 `App.tsx` 的篇章路由表挂载视图。

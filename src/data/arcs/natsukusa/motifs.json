@@ -1,0 +1,214 @@
+{
+  "nodes": [
+    {
+      "id": "motif-cloud",
+      "labelJa": "雲",
+      "labelZh": "夏云与远方",
+      "category": "object",
+      "descriptionZh": "初期夜鹿最频繁仰望的夏日天际意象，串联《言って。》《飛行》《雲と幽霊》与《ただ君に晴れ》，承载透明的思念与孤独。",
+      "weight": 9
+    },
+    {
+      "id": "motif-fireworks",
+      "labelJa": "花火",
+      "labelZh": "烟火与夏祭",
+      "category": "object",
+      "descriptionZh": "在鞋底骤然绽放又迅速熄灭的夏夜光亮，象征青春期词不达意的悸动与转瞬即逝的盛夏约定。",
+      "weight": 8
+    },
+    {
+      "id": "motif-bus-stop",
+      "labelJa": "バス停",
+      "labelZh": "巴士站与等候",
+      "category": "object",
+      "descriptionZh": "定格在《ただ君に晴れ》与终曲《夏、バス停、君を待つ》中的夏日路标，代表漫长而安静的守望与远行前夕。",
+      "weight": 8
+    },
+    {
+      "id": "motif-youth",
+      "labelJa": "少年・青春",
+      "labelZh": "少年与青春",
+      "category": "concept",
+      "descriptionZh": "Part 1 整卷胶片的主角底色，涵盖青涩爱恋、败犬自嘲与《準透明少年》渴望被看见又想消失的撕裂感。",
+      "weight": 10
+    },
+    {
+      "id": "motif-rebellion",
+      "labelJa": "反抗・問い",
+      "labelZh": "反叛与质问",
+      "category": "concept",
+      "descriptionZh": "驱动《負け犬にアンコールはいらない》《爆弾魔》与《ヒッチコック》的锋利动能，向平庸现实与大人世界发出不甘追问。",
+      "weight": 9
+    },
+    {
+      "id": "motif-winter",
+      "labelJa": "冬眠",
+      "labelZh": "冬眠与蛰伏",
+      "category": "season",
+      "descriptionZh": "在炽热盛夏之后骤然切入的寒冬休止符，象征躲进梦境熬过疲惫与孤独、静候季节再次轮回的渴望。",
+      "weight": 7
+    },
+    {
+      "id": "motif-summer",
+      "labelJa": "夏",
+      "labelZh": "夏天",
+      "category": "season",
+      "descriptionZh": "夜鹿全宇宙最初确立的时间容器，从树荫钢琴一路延展至雨晴海岸与夏日巴士站，耀眼却注定消逝。",
+      "weight": 10
+    },
+    {
+      "id": "motif-music",
+      "labelJa": "音楽",
+      "labelZh": "音乐",
+      "category": "concept",
+      "descriptionZh": "从《夏陰、ピアノを弾く》的最初琴声到拒绝安可的摇滚呐喊，记录着夜鹿原初的创作悸动。",
+      "weight": 9
+    },
+    {
+      "id": "motif-flower",
+      "labelJa": "花",
+      "labelZh": "花",
+      "category": "object",
+      "descriptionZh": "《カトレア》与《あの夏に咲け》中在盛夏烈日下倔强绽放的花朵，喻指回不去的青春炽热。",
+      "weight": 7
+    },
+    {
+      "id": "motif-loss",
+      "labelJa": "喪失",
+      "labelZh": "丧失与空洞",
+      "category": "emotion",
+      "descriptionZh": "藏在轻盈吉他与拍手声背后的告别空白，在《言って。》《雲と幽霊》与《落下》中奠定全站悲剧美学原点。",
+      "weight": 9
+    },
+    {
+      "id": "motif-voice",
+      "labelJa": "声",
+      "labelZh": "声音",
+      "category": "concept",
+      "descriptionZh": "涵盖《言って。》里急切渴求的回应、《ヒッチコック》的连环质问以及《準透明少年》发自心底的呐喊。",
+      "weight": 8
+    },
+    {
+      "id": "motif-memory",
+      "labelJa": "記憶",
+      "labelZh": "记忆与遗忘",
+      "category": "emotion",
+      "descriptionZh": "既想在《あの夏に咲け》中死死留住，又想在《爆弾魔》里彻底炸毁的矛盾青春锚点。",
+      "weight": 9
+    },
+    {
+      "id": "motif-wind",
+      "labelJa": "風",
+      "labelZh": "风",
+      "category": "object",
+      "descriptionZh": "串联《飛行》的云端滑翔与《落下》的失重气流的无形介质，勾勒出两张迷你专之间的升落节奏。",
+      "weight": 7
+    },
+    {
+      "id": "motif-blue",
+      "labelJa": "藍・青",
+      "labelZh": "蓝与青色",
+      "category": "color",
+      "descriptionZh": "35mm 胶片里略微过曝的盛夏晴空与透明少年底色，透出清冽而略带忧郁的视觉温度。",
+      "weight": 8
+    },
+    {
+      "id": "motif-night",
+      "labelJa": "夜",
+      "labelZh": "黑夜",
+      "category": "object",
+      "descriptionZh": "承载夏夜烟火、爆弹魔躁动街道与准透明少年独白的时间幕布。",
+      "weight": 8
+    },
+    {
+      "id": "motif-fire",
+      "labelJa": "火",
+      "labelZh": "火焰与焚烧",
+      "category": "object",
+      "descriptionZh": "从《靴の花火》易碎的火花跃升至《爆弾魔》灼热的爆破冲动，埋下后续 Part 3 与 Part 4 火焰母题的种子。",
+      "weight": 8
+    },
+    {
+      "id": "motif-ghost",
+      "labelJa": "亡霊・幽霊",
+      "labelZh": "亡灵与幻影",
+      "category": "concept",
+      "descriptionZh": "在《雲と幽霊》中首次亮相的透明逝者残影，成为贯穿夜鹿多张专辑的核心思念化身。",
+      "weight": 8
+    },
+    {
+      "id": "motif-dream",
+      "labelJa": "夢",
+      "labelZh": "梦境",
+      "category": "concept",
+      "descriptionZh": "连接《前世》的转生余韵、《落下》的失重恍惚与《冬眠》沉睡避世的游离空间。",
+      "weight": 7
+    },
+    {
+      "id": "motif-mentor",
+      "labelJa": "先生",
+      "labelZh": "先生与师徒",
+      "category": "concept",
+      "descriptionZh": "在《ヒッチコック》中初次作为大人世界象征被少年连环质问，八年后于 Part 5《二人称》演化为完整悬疑主线。",
+      "weight": 8
+    },
+    {
+      "id": "motif-sun",
+      "labelJa": "太陽・晴れ",
+      "labelZh": "晴空与太阳",
+      "category": "object",
+      "descriptionZh": "在《ただ君に晴れ》中达到亮度峰值的盛夏晴光，寄托着把所有晴朗留给对方的纯粹祝愿。",
+      "weight": 8
+    },
+    {
+      "id": "motif-snow",
+      "labelJa": "雪・冬",
+      "labelZh": "雪与冬",
+      "category": "season",
+      "descriptionZh": "伴随《冬眠》悄然降临的静谧冷意，为盛夏主导的早期曲库提供珍贵的季节反差。",
+      "weight": 6
+    },
+    {
+      "id": "motif-journey",
+      "labelJa": "旅",
+      "labelZh": "旅途与逃亡",
+      "category": "concept",
+      "descriptionZh": "停驻在终曲夏日巴士站牌下的出发前夜，悄然指向 Part 2 远赴北欧的漫长巡礼。",
+      "weight": 7
+    }
+  ],
+  "links": [
+    { "source": "motif-summer", "target": "motif-cloud", "relationZh": "盛夏晴空与慢速流动的白云" },
+    { "source": "motif-summer", "target": "motif-fireworks", "relationZh": "夏夜绽放又瞬间熄灭的鞋底烟火" },
+    { "source": "motif-summer", "target": "motif-winter", "relationZh": "从盛夏放晴沉入冬眠再重返夏日的季节轮回" },
+    { "source": "motif-cloud", "target": "motif-blue", "relationZh": "过曝35mm胶片里的蔚蓝长空" },
+    { "source": "motif-cloud", "target": "motif-ghost", "relationZh": "随白云飘浮身旁的透明幽灵" },
+    { "source": "motif-fireworks", "target": "motif-fire", "relationZh": "从易碎夏夜火花到爆破冲动的火焰谱系" },
+    { "source": "motif-fireworks", "target": "motif-night", "relationZh": "照亮夏夜微风与暗色路面的短暂微光" },
+    { "source": "motif-bus-stop", "target": "motif-journey", "relationZh": "在夏日巴士站牌下等待下一段远行" },
+    { "source": "motif-youth", "target": "motif-rebellion", "relationZh": "以败犬自嘲与摇滚锋芒对抗平庸日常" },
+    { "source": "motif-rebellion", "target": "motif-mentor", "relationZh": "黄昏教室里向大人与“先生”抛出的质问" },
+    { "source": "motif-winter", "target": "motif-snow", "relationZh": "寒冬静默中渴望沉睡蛰伏的冷调留白" },
+    { "source": "motif-winter", "target": "motif-dream", "relationZh": "躲进漫长冬眠梦境以熬过孤独" },
+    { "source": "motif-loss", "target": "motif-memory", "relationZh": "未能传达的告别与挥之不去的盛夏记忆" },
+    { "source": "motif-sun", "target": "motif-blue", "relationZh": "雨晴海岸耀眼的晴空与海天一色" },
+    { "source": "motif-music", "target": "motif-voice", "relationZh": "从清澈琴声到破茧呐喊的早期发声" },
+    { "source": "motif-flower", "target": "motif-memory", "relationZh": "祈愿曾经炽热的情感在回忆深处永不凋谢" },
+    { "source": "motif-music", "target": "song-natsukusa-01", "relationZh": "夏荫之下响起的夜鹿宇宙第一声钢琴" },
+    { "source": "motif-flower", "target": "song-natsukusa-02", "relationZh": "盛夏骤然盛放的青涩卡特兰" },
+    { "source": "motif-voice", "target": "song-natsukusa-03", "relationZh": "轻盈吉他声中急切渴求回应的告别" },
+    { "source": "motif-summer", "target": "song-natsukusa-04", "relationZh": "祈愿在回不去的那个夏天永远绽放" },
+    { "source": "motif-wind", "target": "song-natsukusa-05", "relationZh": "掠过夏日长空与云层的轻盈飞行" },
+    { "source": "motif-fireworks", "target": "song-natsukusa-06", "relationZh": "夏夜鞋底绽放又熄灭的星祭烟火" },
+    { "source": "motif-ghost", "target": "song-natsukusa-07", "relationZh": "晴空白云下若隐若现的透明幽灵" },
+    { "source": "motif-dream", "target": "song-makeinu-01", "relationZh": "如梦初醒般回望前生记忆的转生序曲" },
+    { "source": "motif-rebellion", "target": "song-makeinu-02", "relationZh": "拒绝廉价掌声与安可的败犬宣言" },
+    { "source": "motif-fire", "target": "song-makeinu-03", "relationZh": "想炸毁无聊现实与记忆的爆弹魔冲动" },
+    { "source": "motif-mentor", "target": "song-makeinu-04", "relationZh": "向“先生”抛出连环质问的希区柯克" },
+    { "source": "motif-loss", "target": "song-makeinu-05", "relationZh": "镜像《飛行》的清冷失重下坠" },
+    { "source": "motif-youth", "target": "song-makeinu-06", "relationZh": "渴望被看见又想透明消失的少年呐喊" },
+    { "source": "motif-sun", "target": "song-makeinu-07", "relationZh": "把雨晴海岸的所有晴朗都留给你" },
+    { "source": "motif-winter", "target": "song-makeinu-08", "relationZh": "躲进漫长冬眠熬过疲惫与寒冬" },
+    { "source": "motif-bus-stop", "target": "song-makeinu-09", "relationZh": "季节轮回后在夏日巴士站牌下静静等候" }
+  ]
+}

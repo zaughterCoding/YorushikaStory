@@ -1,0 +1,369 @@
+[
+  {
+    "id": "inter-p1-01",
+    "arc": "cross-arc",
+    "type": "both",
+    "titleZh": "跨篇章再录：《靴の花火》× Part 4《幻燈》与《银河铁道之夜》星祭意象",
+    "references": [
+      {
+        "songId": "song-natsukusa-06",
+        "lyricJa": "ねぇ ねぇ 何か言おうにも言葉足らずだ",
+        "lyricZh": "呐，呐，明明想说点什么却又词不达意",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-10",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "宫泽贤治",
+      "workTitle": "《银河铁道之夜》",
+      "originalQuote": "无论多么痛苦的事，只要走正道，上坡也好下坡也好，都是在靠近真正的幸福。",
+      "connectionZh": "《靴の花火》吸纳了《银河铁道之夜》中星祭夏夜与生离死别的透明哀伤，将鞋底绽放又瞬间熄灭的烟火化作连接青春悸动与彼岸的信物。"
+    },
+    "analysisZh": "这首歌最初作为《夏草が邪魔をする》的抒情高点出现，六年后经重新编曲录制并收入 Part 4 音乐画集《幻燈》第 1 章。从 2017 年略带青涩的夏夜悸动，到 2023 年画廊语境下更显沉静的宿命回响，它见证了夜鹿文学美学跨越六年的生长轨迹。",
+    "motifIds": ["motif-fireworks", "motif-summer", "motif-night", "motif-fire"]
+  },
+  {
+    "id": "inter-p1-02",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章再录：《爆弾魔》× Part 3《盗作》的毁灭冲动重构",
+    "references": [
+      {
+        "songId": "song-makeinu-03",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-tousaku-04",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "同一首疾走摇滚曲目在两张专辑中承载了截然不同的心理重量：在 2018 年的《負け犬》里，它是少年面对无聊现实与压抑记忆时纯粹的青春宣泄；而在 2020 年 Part 3《盗作》再录版中，它被嵌入音乐小偷的人生叙事，蜕变为丧妻与虚假掌声夹击下企图炸毁一切的绝望自毁冲动。",
+    "motifIds": ["motif-rebellion", "motif-fire", "motif-memory", "motif-night"]
+  },
+  {
+    "id": "inter-p1-03",
+    "arc": "cross-arc",
+    "type": "both",
+    "titleZh": "跨篇章回收：《ヒッチコック》× Part 5《二人称》与希区柯克悬疑美学",
+    "references": [
+      {
+        "songId": "song-makeinu-04",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-18",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "阿尔弗雷德·希区柯克",
+      "workTitle": "悬疑电影美学原型",
+      "originalQuote": null,
+      "connectionZh": "借悬疑大师之名喻指成长过程中无法看透的大人世界与充满反转的荒诞日常，让看似轻快的校园发问隐隐透出不安的戏剧张力。"
+    },
+    "analysisZh": "2018 年的《ヒッチコック》以黄昏教室里少年向泛指“先生”抛出的连环质问刺破世俗敷衍；八年后，它被正式纳入 Part 5 书简型概念大专《二人称》第 18 轨，原本抽象的青春发问瞬间精准落位为少年向通信“先生”发出的灵魂核爆拷问，完成了夜鹿宇宙跨度最长的一次伏笔回收。",
+    "motifIds": ["motif-rebellion", "motif-mentor", "motif-voice", "motif-summer"]
+  },
+  {
+    "id": "inter-p1-04",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章幽灵谱系：《雲と幽霊》× Part 3《花に亡霊》",
+    "references": [
+      {
+        "songId": "song-natsukusa-07",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-tousaku-14",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "两首曲目同为各自专辑的温柔终曲，共同构筑了夜鹿标志性的“夏日逝者残影”母题。从《雲と幽霊》中将缺席之人轻柔地想象成随白云漂浮的透明幽灵，到 Part 3《花に亡霊》里在蝉鸣与花香中反复浮现亡妻身影，思念始终被安放在最明朗却易逝的盛夏风景里。",
+    "motifIds": ["motif-cloud", "motif-ghost", "motif-summer", "motif-loss"]
+  },
+  {
+    "id": "inter-p1-05",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章丧失原点：《言って。》× Part 2《パレード》",
+    "references": [
+      {
+        "songId": "song-natsukusa-03",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-daka-11",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "《言って。》确立了夜鹿极具辨识度的情感反差——越是清脆轻盈的吉他与拍手节奏，越能放大直面失去与告别空白时的酸楚。这份“未能好好道别、唯恐被遗忘”的痛感，直接延展至 Part 2 艾米在《パレード》中孤身行走时的深沉牵挂。",
+    "motifIds": ["motif-voice", "motif-loss", "motif-memory", "motif-cloud"]
+  },
+  {
+    "id": "inter-p1-06",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章晴空回响：《ただ君に晴れ》× Part 5《晴る》",
+    "references": [
+      {
+        "songId": "song-makeinu-07",
+        "lyricJa": "夜に浮かんでいた海月のような月が爆ぜた",
+        "lyricZh": "浮在夜空如水母般的月亮骤然爆裂",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-08",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "两首以“放晴”为核心祈愿的曲目跨越多年遥相呼应。《ただ君に晴れ》在富山雨晴海岸的海风与拍手声里，把最澄澈的盛夏晴空留给记忆中的那个人；Part 5《晴る》则以更为宏阔激昂的鼓点与吉他拨开连绵阴霾，让向天空呼唤放晴的少年生命力再度迸发。",
+    "motifIds": ["motif-summer", "motif-sun", "motif-bus-stop", "motif-cloud"]
+  },
+  {
+    "id": "inter-p1-07",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章冬日留白：《冬眠》× Part 4《雪国》",
+    "references": [
+      {
+        "songId": "song-makeinu-08",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-05",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "在以盛夏为主导色调的夜鹿宇宙里，偶现的冬日曲目总是承担着情绪降温与静默蛰伏的功能。从 Part 1《冬眠》渴望在寒风中沉睡以熬过孤独，到 Part 4《雪国》穿过隧道后映入眼帘的洁白静谧，冷冽的冬雪成为炙热青春之外最克制的喘息空间。",
+    "motifIds": ["motif-winter", "motif-snow", "motif-dream", "motif-loss"]
+  },
+  {
+    "id": "inter-p1-08",
+    "arc": "natsukusa",
+    "type": "song_echo",
+    "titleZh": "《夏陰、ピアノを弾く》×《夏、バス停、君を待つ》：两卷胶片的首尾闭环",
+    "references": [
+      {
+        "songId": "song-natsukusa-01",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：夏陰、ピアノを弾く）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-makeinu-09",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：夏、バス停、君を待つ）",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "两首标题均以“夏”字起笔的纯音乐，精准锚定了 Part 1 第一帧与最后一帧。开篇在午后树荫下响起澄澈独奏钢琴，终章则在走出《冬眠》后重返夏日巴士站牌静静等候——整整十六帧胶片绕过悲伤、反叛与寒冬，最终又回到那个透明的夏天。",
+    "motifIds": ["motif-summer", "motif-music", "motif-bus-stop", "motif-memory"]
+  },
+  {
+    "id": "inter-p1-09",
+    "arc": "natsukusa",
+    "type": "song_echo",
+    "titleZh": "《飛行》×《落下》：双迷你专第 5 轨纯音乐的升空与坠落镜像",
+    "references": [
+      {
+        "songId": "song-natsukusa-05",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：飛行）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-makeinu-05",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：落下）",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "《夏草》与《負け犬》的第 5 轨被刻意安排为一对意义完全相反的纯音乐间奏：《飛行》在云端与夏日长风间轻盈滑翔，充满向上的悬浮感；《落下》则将前段积蓄的躁动骤然抽空，转为向深处缓慢下坠的清冷失重感，展现出 n-buna 早期已然成型的专辑结构对称意识。",
+    "motifIds": ["motif-cloud", "motif-wind", "motif-loss", "motif-dream"]
+  },
+  {
+    "id": "inter-p1-10",
+    "arc": "natsukusa",
+    "type": "song_echo",
+    "titleZh": "《カトレア》×《あの夏に咲け》：盛夏怒放的花朵与灼热回望",
+    "references": [
+      {
+        "songId": "song-natsukusa-02",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-natsukusa-04",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "Roll 01 中的两首疾走摇滚曲目均以“绽放”为核心意象。《カトレア》用明艳而带刺的卡特兰隐喻令人移不开眼的青涩悸动；《あの夏に咲け》则站在时光流逝后的彼端，向回不去的盛夏发出倔强呐喊，愿曾经炽热的情感在记忆里永不凋谢。",
+    "motifIds": ["motif-flower", "motif-summer", "motif-youth", "motif-memory"]
+  },
+  {
+    "id": "inter-p1-11",
+    "arc": "natsukusa",
+    "type": "song_echo",
+    "titleZh": "《前世》×《負け犬にアンコールはいらない》：转生序曲与败犬宣言",
+    "references": [
+      {
+        "songId": "song-makeinu-01",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：前世）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-makeinu-02",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "紧扣实体盘随附书册「生まれ変わり（转生）」概念，《前世》以如梦初醒的静谧钢琴回望前生余韵，下一秒即由同名主打曲《負け犬にアンコールはいらない》猛然炸裂。由极静切入极噪的反差，宣告了第二卷胶片从温柔感伤转向锋利自嘲的叙事升级。",
+    "motifIds": ["motif-dream", "motif-music", "motif-rebellion", "motif-youth"]
+  },
+  {
+    "id": "inter-p1-12",
+    "arc": "natsukusa",
+    "type": "song_echo",
+    "titleZh": "《落下》×《準透明少年》：从失重暗影跃出的透明呐喊",
+    "references": [
+      {
+        "songId": "song-makeinu-05",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：落下）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-makeinu-06",
+        "lyricJa": "体の何処かで誰かが叫んでるんだ",
+        "lyricZh": "在身体的某处，有谁正在放声呐喊着",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "两首曲目在听觉情绪上无缝咬合。《落下》像一场无人察觉的深夜下坠，将听众拖入真空般的寂静；紧接着《準透明少年》以清澈疾走的吉他骤然冲破水面，把青春期既渴望被看见、又想彻底变得透明消失的矛盾呐喊推向高潮。",
+    "motifIds": ["motif-youth", "motif-blue", "motif-voice", "motif-night"]
+  },
+  {
+    "id": "inter-p1-13",
+    "arc": "natsukusa",
+    "type": "song_echo",
+    "titleZh": "《言って。》×《雲と幽霊》：抬头望云的失语与无声相伴",
+    "references": [
+      {
+        "songId": "song-natsukusa-03",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-natsukusa-07",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "在第一卷《夏草が邪魔をする》内部，这两首曲目构成了面对失去时的情绪演变：第 3 轨《言って。》仍停留在不甘与追问之中，拼命想从对方口中换回一句话；到了终曲《雲と幽霊》，少年终于学会安静地仰望白云，在透明的寂静里接纳了幽灵般的思念相伴。",
+    "motifIds": ["motif-cloud", "motif-voice", "motif-ghost", "motif-loss"]
+  },
+  {
+    "id": "inter-p1-14",
+    "arc": "natsukusa",
+    "type": "song_echo",
+    "titleZh": "《負け犬》×《爆弾魔》×《ヒッチコック》：Roll 02 青春反叛三连击",
+    "references": [
+      {
+        "songId": "song-makeinu-02",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-makeinu-03",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-makeinu-04",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "连续排布在第 2 至第 4 轨的三首强节奏摇滚，构成了《負け犬》前半张火力全开的青春宣言：先以败犬自嘲拒绝廉价掌声，再借爆弹魔的极端幻想宣泄破坏欲，最后在黄昏教室里向大人世界抛出尖锐质问，一气呵成地刻画出少年期最具棱角的锋芒。",
+    "motifIds": ["motif-rebellion", "motif-youth", "motif-mentor", "motif-fire"]
+  },
+  {
+    "id": "inter-p1-15",
+    "arc": "natsukusa",
+    "type": "song_echo",
+    "titleZh": "《ただ君に晴れ》×《冬眠》×《夏、バス停、君を待つ》：夏冬轮回的终章剪辑",
+    "references": [
+      {
+        "songId": "song-makeinu-07",
+        "lyricJa": "夜に浮かんでいた海月のような月が爆ぜた",
+        "lyricZh": "浮在夜空如水母般的月亮骤然爆裂",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-makeinu-08",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-makeinu-09",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：夏、バス停、君を待つ）",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "第二卷最后三曲完成了一段精巧的季节蒙太奇：先在《ただ君に晴れ》中把盛夏晴空与海风推至最耀眼的峰值，随即坠入《冬眠》的漫长寒冬短暂蛰伏，最终在纯音乐《夏、バス停、君を待つ》里再度迎来温暖夏风，仿佛青春里的每一次告别都在等待下一次重逢。",
+    "motifIds": ["motif-summer", "motif-winter", "motif-bus-stop", "motif-journey"]
+  }
+]

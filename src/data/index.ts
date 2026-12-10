@@ -4,6 +4,7 @@
 //   · Part 3（plagiarism）以 plag* 前缀导出：plagSongs / plagChapters / plagIntertexts / plagMotifGraph …
 //   · Part 4（gentou）以 gentou* 前缀导出：gentouSongs / gentouLiteraryWorks / gentouIntertexts / gentouMotifGraph …（曲目并入 allSongs）
 //   · Part 5（nininshou）以 ninin* 前缀导出：nininSongs / nininLetters / nininIntertexts / nininMotifGraph …（曲目并入 allSongs）
+//   · Part 1（natsukusa）以 natsu* 前缀导出：natsuSongs / natsuScenes / natsuIntertexts / natsuMotifGraph …（曲目并入 allSongs，排在最前）
 //   · 全局播放器、氛围背景等跨篇章组件使用 allSongs / allSongById / songArcId。
 import type {
   BaseSong,
@@ -17,6 +18,9 @@ import type {
   Location,
   MotifGraph,
   MotifNode,
+  NatsuRoll,
+  NatsuScene,
+  NatsuSong,
   NininAct,
   NininSong,
   PlagiarismChapter,
@@ -42,6 +46,10 @@ import nininSongsJson from './arcs/nininshou/songs.json'
 import nininLettersJson from './arcs/nininshou/correspondences.json'
 import nininIntertextJson from './arcs/nininshou/intertextuality.json'
 import nininMotifsJson from './arcs/nininshou/motifs.json'
+import natsuSongsJson from './arcs/natsukusa/songs.json'
+import natsuScenesJson from './arcs/natsukusa/scenes.json'
+import natsuIntertextJson from './arcs/natsukusa/intertextuality.json'
+import natsuMotifsJson from './arcs/natsukusa/motifs.json'
 
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]))
 
@@ -186,12 +194,58 @@ export const nininSharedMotifParts: ReadonlyMap<string, string[]> = new Map(
     .filter(([, parts]) => parts.length > 0),
 )
 
+// ———————— Part 1 · 夏草与败犬 ————————
+
+/** 按胶片帧序排列：Roll 01 01A–07A，Roll 02 08A–16A */
+export const natsuSongs = [...(natsuSongsJson as NatsuSong[])].sort((a, b) => a.frameCode.localeCompare(b.frameCode))
+/** 已按 order 排序：胶片场景队列直接使用 */
+export const natsuScenes = [...(natsuScenesJson as NatsuScene[])].sort((a, b) => a.order - b.order)
+export const natsuIntertexts = natsuIntertextJson as Intertextuality[]
+export const natsuMotifGraph = natsuMotifsJson as MotifGraph
+
+export const natsuSongById = byId(natsuSongs)
+export const natsuSceneById = byId(natsuScenes)
+export const natsuIntertextById = byId(natsuIntertexts)
+export const natsuMotifById: Map<string, MotifNode> = byId(natsuMotifGraph.nodes)
+
+export const NATSU_ROLLS: NatsuRoll[] = ['roll-01', 'roll-02']
+/** 两卷胶片对应的迷你专辑 */
+export const NATSU_ROLL_LABEL: Record<NatsuRoll, { no: number; ja: string; zh: string; year: number }> = {
+  'roll-01': { no: 1, ja: '夏草が邪魔をする', zh: '夏草碍事', year: 2017 },
+  'roll-02': { no: 2, ja: '負け犬にアンコールはいらない', zh: '败犬不需要安可', year: 2018 },
+}
+export const natsuSongsByRoll = (roll: NatsuRoll) => natsuSongs.filter((s) => s.roll === roll)
+export const natsuScenesByRoll = (roll: NatsuRoll) => natsuScenes.filter((s) => s.roll === roll)
+/** 某曲目参与的互文条目（含跨篇章条目） */
+export const natsuIntertextsBySong = (songId: string) =>
+  natsuIntertexts.filter((i) => i.references.some((r) => r.songId === songId))
+export const natsuSongsByMotif = (motifId: string) => natsuSongs.filter((s) => s.motifIds.includes(motifId))
+/** 某曲目所属的第一个胶片场景 */
+export const natsuSceneBySong = (songId: string) => natsuSceneById.get(natsuSongById.get(songId)?.sceneIds[0] ?? '') ?? null
+/** Part 1 与 Part 2~5 共享的意象 id → 出现的篇章 */
+export const natsuSharedMotifParts: ReadonlyMap<string, string[]> = new Map(
+  natsuMotifGraph.nodes
+    .map(
+      (m) =>
+        [
+          m.id,
+          [
+            motifById.has(m.id) && 'Part 2',
+            plagMotifById.has(m.id) && 'Part 3',
+            gentouMotifById.has(m.id) && 'Part 4',
+            nininMotifById.has(m.id) && 'Part 5',
+          ].filter(Boolean) as string[],
+        ] as const,
+    )
+    .filter(([, parts]) => parts.length > 0),
+)
+
 // ———————— 跨篇章聚合（全局播放器） ————————
 
-export type AnySong = Song | PlagiarismSong | GentouSong | NininSong
+export type AnySong = NatsuSong | Song | PlagiarismSong | GentouSong | NininSong
 
-/** 全部已开放篇章的曲目，按篇章顺序（Part 2 → Part 5）与曲序排列；播放器续播也按此顺序 */
-export const allSongs: AnySong[] = [...songs, ...plagSongs, ...gentouSongs, ...nininSongs]
+/** 全部篇章的曲目，按篇章顺序（Part 1 → Part 5）与曲序排列；播放器续播也按此顺序 */
+export const allSongs: AnySong[] = [...natsuSongs, ...songs, ...plagSongs, ...gentouSongs, ...nininSongs]
 export const allSongById = byId<AnySong>(allSongs)
 
 /** 曲目所属篇章 id（未知曲目为 null） */
@@ -203,6 +257,7 @@ export const songsInArc = (arcId: string): AnySong[] => allSongs.filter((s) => s
 export const isPlagiarismSong = (s: BaseSong | null | undefined): s is PlagiarismSong => s?.arc === 'plagiarism'
 export const isGentouSong = (s: BaseSong | null | undefined): s is GentouSong => s?.arc === 'gentou'
 export const isNininSong = (s: BaseSong | null | undefined): s is NininSong => s?.arc === 'nininshou'
+export const isNatsuSong = (s: BaseSong | null | undefined): s is NatsuSong => s?.arc === 'natsukusa'
 
 /** Part 4 两章的日文章名 */
 export const GENTOU_CHAPTER_LABEL: Record<GentouChapter, { ja: string; zh: string; no: number }> = {
@@ -211,6 +266,8 @@ export const GENTOU_CHAPTER_LABEL: Record<GentouChapter, { ja: string; zh: strin
 }
 
 const ALBUM_LABEL_JA: Record<string, string> = {
+  natsukusa: '『夏草が邪魔をする』',
+  makeinu: '『負け犬にアンコールはいらない』',
   dakaboku: '『だから僕は音楽を辞めた』',
   elma: '『エルマ』',
   plagiarism: '『盗作』',
