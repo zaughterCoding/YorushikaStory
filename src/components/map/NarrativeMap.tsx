@@ -9,6 +9,7 @@ import { PALETTES, useTheme, type JsPalette, type Theme } from '../../theme'
 import type { Perspective } from '../../types'
 import { OVERVIEW_BOUNDS, PERSPECTIVE_COLOR, REGION_LABELS, bearingFor, buildLocations, buildRoutes, type LocationProps } from './geo'
 import { BASEMAP_STYLE, applyArchiveTheme } from './mapTheme'
+import { photoOf, photoSrc } from '../photo/photo'
 
 // MapLibre v6 默认用 import.meta.url 推导 worker 路径，经 Vite 预构建/打包后会失效，这里显式指定
 setWorkerUrl(workerUrl)
@@ -302,8 +303,47 @@ function addArchiveLayers(map: MapLibreMap, theme: Theme) {
   })
 }
 
+/** 纯文字气泡：中文名 + 英文名 */
+function textPopup(p: LocationProps) {
+  const el = document.createElement('div')
+  const strong = document.createElement('strong')
+  strong.textContent = p.nameZh
+  const small = document.createElement('small')
+  small.textContent = p.nameEn
+  el.append(strong, small)
+  return el
+}
+
+/**
+ * 「邮票缩略图」气泡（仅桌面精确指针）：齿孔邮票框 + 实景缩略图 + 中文名。
+ * 图片加载失败时就地退回纯文字气泡，不出现破图。
+ */
+function stampPopup(p: LocationProps, popup: Popup) {
+  const photo = photoOf(locationById.get(p.id))
+  if (!photo) return null
+  const el = document.createElement('div')
+  el.className = 'stamp-pop'
+  const frame = document.createElement('div')
+  frame.className = 'stamp-frame'
+  const img = document.createElement('img')
+  img.alt = ''
+  img.decoding = 'async'
+  img.onload = () => img.classList.add('is-loaded')
+  img.onerror = () => {
+    popup.removeClassName('archive-popup--stamp')
+    popup.setDOMContent(textPopup(p))
+  }
+  img.src = photoSrc(photo)
+  frame.append(img)
+  const name = document.createElement('strong')
+  name.textContent = p.nameZh
+  el.append(frame, name)
+  return el
+}
+
 function bindInteractions(map: MapLibreMap) {
   const popup = new Popup({ closeButton: false, closeOnClick: false, offset: 14, className: 'archive-popup' })
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
 
   map.on('mouseenter', 'loc-core', (e) => {
     map.getCanvas().style.cursor = 'pointer'
@@ -311,10 +351,14 @@ function bindInteractions(map: MapLibreMap) {
     if (!f) return
     const p = f.properties as LocationProps
     const coord = (f.geometry as GeoJSON.Point).coordinates as [number, number]
+    const stamp = finePointer.matches ? stampPopup(p, popup) : null
     popup
       .setLngLat(coord)
-      .setHTML(`<strong>${p.nameZh}</strong><small>${p.nameEn}</small>`)
+      .setDOMContent(stamp ?? textPopup(p))
       .addTo(map)
+    // 容器在 addTo 之后才存在，class 需此时切换
+    if (stamp) popup.addClassName('archive-popup--stamp')
+    else popup.removeClassName('archive-popup--stamp')
   })
   map.on('mouseleave', 'loc-core', () => {
     map.getCanvas().style.cursor = ''

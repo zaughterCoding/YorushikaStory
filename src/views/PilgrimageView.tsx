@@ -1,5 +1,6 @@
 // 「聖地巡礼」：地图 + 按区域分组的圣地清单（考据置信度、取景提示、外部地图链接）。
 // 手机（< md）：撑满剩余高度的全屏地图，点按地标从底部弹出考据详情抽屉。
+// 实景明信片：桌面端置于展开的地点详情卡顶部，手机端置于抽屉内容顶部。
 import { AnimatePresence, motion } from 'framer-motion'
 import { BadgeCheck, Camera, ChevronLeft, ChevronRight, CircleHelp, ExternalLink, Ship, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -14,6 +15,7 @@ import { mobileFillHeight } from './mobile/shared'
 import type { Location, Perspective } from '../types'
 import { Chip } from '../components/ui/Chip'
 import { alpha } from '../theme'
+import { LocationPostcard } from '../components/photo/LocationPostcard'
 
 const REGIONS: { id: string; label: string }[] = [
   { id: 'Stockholm', label: '斯德哥尔摩 Stockholm' },
@@ -107,8 +109,9 @@ function SpotCard({ loc, active }: { loc: Location; active: boolean }) {
   return (
     <li
       ref={ref}
-      className={`rounded-xl border p-3 transition ${active ? 'border-elma/60 bg-elma/[0.07]' : 'border-veil/10 hover:border-veil/25'}`}
+      className={`scroll-mt-10 rounded-xl border p-3 transition ${active ? 'border-elma/60 bg-elma/[0.07]' : 'border-veil/10 hover:border-veil/25'}`}
     >
+      {active && <LocationPostcard loc={loc} className="mb-3" />}
       <button onClick={() => selectLocation(loc.id)} className="w-full text-left">
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
@@ -130,15 +133,15 @@ function SpotCard({ loc, active }: { loc: Location; active: boolean }) {
       </button>
       {active && (
         <div className="mt-2.5 border-t border-veil/10 pt-2.5">
-          <SpotDetail loc={loc} />
+          <SpotDetail loc={loc} mapsLink={false} />
         </div>
       )}
     </li>
   )
 }
 
-/** 取景提示 + 关联曲目 + 坐标与外部地图链接（桌面清单与手机抽屉共用） */
-function SpotDetail({ loc }: { loc: Location }) {
+/** 取景提示 + 关联曲目 + 坐标与外部地图链接（桌面清单与手机抽屉共用）；桌面端明信片已带 Google Maps，可关闭重复链接 */
+function SpotDetail({ loc, mapsLink = true }: { loc: Location; mapsLink?: boolean }) {
   const selectSong = useArchiveStore((s) => s.selectSong)
   return (
     <div className="space-y-2.5">
@@ -168,14 +171,16 @@ function SpotDetail({ loc }: { loc: Location }) {
         <span className="font-mono">
           {loc.lat.toFixed(4)}, {loc.lng.toFixed(4)}
         </span>
-        <a
-          className="inline-flex items-center gap-1 hover:text-foam max-md:py-2"
-          href={`https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <ExternalLink className="size-3" /> Google 地图
-        </a>
+        {mapsLink && (
+          <a
+            className="inline-flex items-center gap-1 hover:text-foam max-md:py-2"
+            href={`https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <ExternalLink className="size-3" /> Google 地图
+          </a>
+        )}
         <a
           className="inline-flex items-center gap-1 hover:text-foam max-md:py-2"
           href={`https://www.openstreetmap.org/?mlat=${loc.lat}&mlon=${loc.lng}#map=17/${loc.lat}/${loc.lng}`}
@@ -253,6 +258,7 @@ function MobilePilgrimageView() {
               </button>
             </header>
             <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-3 pt-2">
+              <LocationPostcard key={loc.id} loc={loc} compact actions={false} className="mb-3" />
               <p className="mb-3 text-[13px] leading-relaxed text-foam/80">{loc.significanceZh}</p>
               <SpotDetail loc={loc} />
             </div>

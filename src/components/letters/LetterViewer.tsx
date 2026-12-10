@@ -6,6 +6,7 @@ import { useArchiveStore } from '../../store/useArchiveStore'
 import type { Letter } from '../../types'
 import { PERSPECTIVE_COLOR } from '../map/geo'
 import { alpha } from '../../theme'
+import { PhotoClip } from '../photo/LocationPostcard'
 
 const KANJI_NUM = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
 const kanji = (n: number) => (n <= 10 ? KANJI_NUM[n] : n < 20 ? `十${KANJI_NUM[n - 10]}` : `${KANJI_NUM[Math.floor(n / 10)]}十${n % 10 ? KANJI_NUM[n % 10] : ''}`)
@@ -61,7 +62,11 @@ function Parchment({ letter }: { letter: Letter }) {
       <p className="mt-3 text-[13px] leading-[1.85] text-parchment-ink/80">{letter.summaryZh}</p>
 
       <footer className="mt-4 flex items-end justify-between gap-4 border-t border-parchment-ink/15 pt-3">
-        <span className="text-[11px] text-parchment-ink/55">{loc ? loc.nameZh : '日本 · 关町'}</span>
+        <span className="flex items-end gap-3">
+          {/* 随信附照：点击唤起灯箱 */}
+          {loc && <PhotoClip loc={loc} className="-mb-1 shrink-0" />}
+          <span className="text-[11px] text-parchment-ink/55">{loc ? loc.nameZh : '日本 · 关町'}</span>
+        </span>
         <span className="font-hand text-base text-parchment-ink/80">— {isAmy ? 'Amy' : 'Elma'}</span>
       </footer>
     </article>

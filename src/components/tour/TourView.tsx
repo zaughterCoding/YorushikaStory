@@ -13,6 +13,8 @@ import { ThemeToggle } from '../layout/TopNav'
 import { IntertextBody } from '../letters/IntertextEcho'
 import { NarrativeMap } from '../map/NarrativeMap'
 import { PERSPECTIVE_COLOR } from '../map/geo'
+import { LocationPostcardBanner } from '../photo/LocationPostcard'
+import { photoOf, useLightboxStore } from '../photo/photo'
 
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
@@ -31,6 +33,8 @@ export function TourView() {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
+      // 灯箱打开时按键归灯箱（Esc 只关大图，不退出导览、不翻站）
+      if (useLightboxStore.getState().locationId) return
       if (e.key === 'ArrowRight') next()
       else if (e.key === 'ArrowLeft') prev()
       else if (e.key === 'Escape' && !document.querySelector('[role=dialog][aria-label="播放器"]')) exit()
@@ -141,6 +145,9 @@ function TourCard({ index }: { index: number }) {
             <span className="ml-1.5 text-xs opacity-80">{loc.nameEn}</span>
           </span>
         </p>
+
+        {/* 实景横幅：仿佛从艾米的木箱里抽出的一张照片（无图则不占位） */}
+        {photoOf(loc) && <LocationPostcardBanner loc={loc} className="mt-4" />}
 
         <p className="mt-4 font-serif text-[15px] leading-[1.95] text-foam/90">{stop.narration}</p>
 
