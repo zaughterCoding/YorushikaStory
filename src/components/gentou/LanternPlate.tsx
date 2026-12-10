@@ -1,9 +1,9 @@
-// 程序化幻灯画框：以曲目的 palette（底色 / 主色 / 点缀色）与 visualMotif 实时生成抽象色域画幅。
-// 不使用任何官方原画：每幅画都是 SVG 矢量构图 + 宣纸颗粒滤镜，按曲目 id 播种，刷新后构图不变。
-//
-// 结构：细画框 → 宽卡纸内衬（matting）→ 4:3 画布（底色层 + 光影层 .lantern-light + 颗粒层）
-// 投映中（isPlaying）：光影层缓慢呼吸漂移，右下角亮起暖色指示灯。
-import { memo, useId, useMemo, type ReactNode } from 'react'
+// 幻灯画框：细画框 → 宽卡纸内衬（matting）→ 4:3 画布。
+// 画布优先显示画集封面插画（public/images/arcs/gentou/covers/，本地 WebP，不使用任何官方原画）；
+// 封面缺失或加载失败时，退回以 palette + visualMotif 程序化生成的 SVG 色域构图（按曲目 id 播种，刷新后不变）。
+// 投映中（isPlaying）：光影层缓慢呼吸，右下角亮起暖色指示灯。
+import { memo, useId, useMemo, useState, type ReactNode } from 'react'
+import { gentouCoverSrc } from '../../data'
 import type { GentouSong, GentouVisualMotif } from '../../types'
 
 export type LanternSize = 'sm' | 'md' | 'lg'
@@ -27,10 +27,15 @@ const MAT: Record<LanternSize, string> = {
   lg: 'p-[7.5%]',
 }
 
+/** 浏览器按渲染宽度在两档封面间挑选 */
+const COVER_SIZES: Record<LanternSize, string> = {
+  sm: '(max-width: 767px) 45vw, 240px',
+  md: '(max-width: 767px) 68vw, 260px',
+  lg: '(max-width: 767px) 92vw, 680px',
+}
+
 export const LanternPlate = memo(function LanternPlate({ song, isPlaying = false, size = 'md', active = false, className = '' }: LanternPlateProps) {
-  const uid = useId().replace(/:/g, '')
-  const [c0, c1, c2] = song.palette
-  const art = useMemo(() => COMPOSE[song.visualMotif]({ c0, c1, c2, rng: seeded(song.id), uid }), [song.visualMotif, song.id, c0, c1, c2, uid])
+  const [coverFailed, setCoverFailed] = useState(false)
 
   return (
     <figure
@@ -46,37 +51,34 @@ export const LanternPlate = memo(function LanternPlate({ song, isPlaying = false
         }}
       >
         {/* 卡纸内缘的斜切线（bevel） */}
-        <div className="relative shadow-[0_0_0_1px_rgb(0_0_0/0.06),inset_0_0_0_1px_rgb(255_255_255/0.08)]">
-          <svg viewBox={`0 0 ${W} ${H}`} className="block aspect-[4/3] w-full" role="img" aria-hidden>
-            <defs>
-              <filter id={`grain-${uid}`} x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed={hash(song.id) % 97} />
-                <feColorMatrix type="saturate" values="0" />
-                <feComponentTransfer>
-                  <feFuncA type="linear" slope="0.5" />
-                </feComponentTransfer>
-                <feComposite in2="SourceGraphic" operator="in" />
-              </filter>
-              <filter id={`soft-${uid}`} x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="14" />
-              </filter>
-              <filter id={`blur-${uid}`} x="-10%" y="-10%" width="120%" height="120%">
-                <feGaussianBlur stdDeviation="3" />
-              </filter>
-              <radialGradient id={`vignette-${uid}`} cx="50%" cy="50%" r="75%">
-                <stop offset="65%" stopColor="#000" stopOpacity="0" />
-                <stop offset="100%" stopColor="#000" stopOpacity="0.16" />
-              </radialGradient>
-              {art.defs}
-            </defs>
-            <rect width={W} height={H} fill={c0} />
-            {art.base}
-            <g className="lantern-light">{art.light}</g>
-            {/* 宣纸 / 画布颗粒 */}
-            <rect width={W} height={H} filter={`url(#grain-${uid})`} opacity="0.22" style={{ mixBlendMode: 'multiply' }} />
-            {/* 幻灯片边缘的轻微暗角 */}
-            <rect width={W} height={H} fill={`url(#vignette-${uid})`} />
-          </svg>
+        <div className="relative overflow-hidden shadow-[0_0_0_1px_rgb(0_0_0/0.06),inset_0_0_0_1px_rgb(255_255_255/0.08)]">
+          {coverFailed ? (
+            <ProceduralCanvas song={song} />
+          ) : (
+            <>
+              <img
+                src={gentouCoverSrc(song.id, size === 'sm' ? 'sm' : 'lg')}
+                srcSet={`${gentouCoverSrc(song.id, 'sm')} 640w, ${gentouCoverSrc(song.id, 'lg')} 1600w`}
+                sizes={COVER_SIZES[size]}
+                width={1600}
+                height={1200}
+                alt=""
+                loading={size === 'lg' ? 'eager' : 'lazy'}
+                decoding="async"
+                draggable={false}
+                onError={() => setCoverFailed(true)}
+                className="block aspect-[4/3] w-full select-none object-cover"
+              />
+              {/* 投映光：只在播放时呼吸，画面本身不位移 */}
+              {isPlaying && (
+                <span
+                  aria-hidden
+                  className="lantern-light pointer-events-none absolute inset-0 mix-blend-soft-light"
+                  style={{ background: 'radial-gradient(ellipse at 50% 35%, color-mix(in oklab, var(--lantern-lamp) 70%, white) 0%, transparent 70%)' }}
+                />
+              )}
+            </>
+          )}
         </div>
         {isPlaying && (
           <span className="absolute bottom-[3%] right-[3%] flex items-center gap-1" title="投映中">
@@ -88,6 +90,45 @@ export const LanternPlate = memo(function LanternPlate({ song, isPlaying = false
     </figure>
   )
 })
+
+/** 封面缺失时的程序化 SVG 色域构图 */
+function ProceduralCanvas({ song }: { song: GentouSong }) {
+  const uid = useId().replace(/:/g, '')
+  const [c0, c1, c2] = song.palette
+  const art = useMemo(() => COMPOSE[song.visualMotif]({ c0, c1, c2, rng: seeded(song.id), uid }), [song.visualMotif, song.id, c0, c1, c2, uid])
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="block aspect-[4/3] w-full" role="img" aria-hidden>
+      <defs>
+        <filter id={`grain-${uid}`} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed={hash(song.id) % 97} />
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.5" />
+          </feComponentTransfer>
+          <feComposite in2="SourceGraphic" operator="in" />
+        </filter>
+        <filter id={`soft-${uid}`} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="14" />
+        </filter>
+        <filter id={`blur-${uid}`} x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="3" />
+        </filter>
+        <radialGradient id={`vignette-${uid}`} cx="50%" cy="50%" r="75%">
+          <stop offset="65%" stopColor="#000" stopOpacity="0" />
+          <stop offset="100%" stopColor="#000" stopOpacity="0.16" />
+        </radialGradient>
+        {art.defs}
+      </defs>
+      <rect width={W} height={H} fill={c0} />
+      {art.base}
+      <g className="lantern-light">{art.light}</g>
+      {/* 宣纸 / 画布颗粒 */}
+      <rect width={W} height={H} filter={`url(#grain-${uid})`} opacity="0.22" style={{ mixBlendMode: 'multiply' }} />
+      {/* 幻灯片边缘的轻微暗角 */}
+      <rect width={W} height={H} fill={`url(#vignette-${uid})`} />
+    </svg>
+  )
+}
 
 // ———————— 构图 ————————
 

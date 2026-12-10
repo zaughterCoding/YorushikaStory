@@ -114,6 +114,13 @@ export const gentouSharedMotifParts: ReadonlyMap<string, string[]> = new Map(
 export const gentouSharedMotifIds: ReadonlySet<string> = new Set(gentouSharedMotifParts.keys())
 
 /** 某曲目对应的文学原著档案 */
+/**
+ * 画集封面：每首曲目一张 4:3 插画，本地 WebP 两档——
+ * public/images/arcs/gentou/covers/<songId>.webp（1600px，大画框）与 <songId>-sm.webp（640px，展墙 / 图鉴缩略）。
+ */
+export const gentouCoverSrc = (songId: string, size: 'sm' | 'lg' = 'lg') =>
+  `${import.meta.env.BASE_URL}images/arcs/gentou/covers/${songId}${size === 'sm' ? '-sm' : ''}.webp`
+
 /** 每首曲目对应的名画（本地 WebP） */
 export const gentouArtworks = gentouArtworksJson as GentouArtwork[]
 export const gentouArtworkBySong: ReadonlyMap<string, GentouArtwork> = new Map(gentouArtworks.map((a) => [a.songId, a]))

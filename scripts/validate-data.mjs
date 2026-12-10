@@ -484,6 +484,18 @@ if (Object.values(p4).every(Boolean)) {
   const litCovered = new Set(p4.inters.map((i) => i.literature?.literaryWorkId).filter(Boolean))
   for (const w of p4.works) if (!litCovered.has(w.id)) warn(`[覆盖] 原著 ${w.id} 未被任何互文条目引用`)
 
+  // Part 4 画集封面：每曲两档本地 WebP（与 src/data/index.ts 的 gentouCoverSrc 约定一致）
+  {
+    const coverDir = join(PUBLIC_DIR, 'images', 'arcs', 'gentou', 'covers')
+    let ok = 0
+    for (const id of gSong.keys()) {
+      const missing = ['', '-sm'].filter((sfx) => !existsSync(join(coverDir, `${id}${sfx}.webp`)))
+      if (missing.length) warn(`[gentou/covers] ${id} 缺少封面 ${missing.map((s) => `${id}${s}.webp`).join('、')}（将退回程序化构图）`)
+      else ok++
+    }
+    infos.push(`Part 4 画集封面：${ok}/${gSong.size} 首齐全`)
+  }
+
   // Part 4 名画对照（存在时才检查）：每曲恰好一幅、本地 WebP 落地、禁止外链
   const gArts = load('artworks.json', P4_DIR)
   if (gArts) {
