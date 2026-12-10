@@ -19,7 +19,7 @@ import { canonicalHash, parseHash, selectArcId, useRouteStore } from './store/us
 import { usePlagiarismStore } from './store/usePlagiarismStore'
 import { useGentouStore } from './store/useGentouStore'
 import { usePlayerStore } from './store/usePlayerStore'
-import { gentouSongs, letterById, plagChapterById, songArcId } from './data'
+import { gentouSongById, gentouSongs, letterById, plagChapterById, songArcId } from './data'
 import { useTourStore } from './store/useTourStore'
 import { ArchiveView } from './views/ArchiveView'
 import { HomeView } from './views/HomeView'
@@ -185,9 +185,21 @@ function Backdrop({ inArc }: { inArc: boolean }) {
         mood={{ colors: TAPE_MOOD[theme][side], intensity: (theme === 'light' ? 1.35 : 1.25) * (rolling ? 1.15 : 1), transition: 1.6 }}
       />
     )
-  if (inArc && arcId !== 'gentou') return <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
-  // Part 4 暂用篇章主色调；Phase 2 改为随当前画作 palette 染色
-  const arc = arcId === 'gentou' ? arcById.get(arcId) : hallArcId ? arcById.get(hallArcId) : null
+  if (arcId === 'gentou') {
+    // Part 4：幻灯机光束漫反射在展厅墙面——光晕染上当前画作的 palette
+    const [c0, c1, c2] = (gentouSongById.get(activeSongId ?? '') ?? gentouSongs[0]).palette
+    return (
+      <AmbientBackdrop
+        activeSongId={activeSongId}
+        activeMotifIds={[]}
+        perspective="amy"
+        tone="gallery"
+        mood={{ colors: [c1, c2, c0, c2], intensity: theme === 'light' ? 1.1 : 1.3, transition: 1.4 }}
+      />
+    )
+  }
+  if (inArc) return <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
+  const arc = hallArcId ? arcById.get(hallArcId) : null
   const mood = arc
     ? {
         colors: [theme === 'light' ? arc.accentColorLight : arc.accentColorDark, ...arc.moodGradient[theme]] as [string, string, string, string],

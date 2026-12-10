@@ -1,5 +1,5 @@
 // Part 4 · 幻燈画廊 展厅：顶栏三视图（画廊漫游 / 文学书架 / 画集图鉴）。
-// Phase 1：路由与全局播放器接入；各子视图在 Phase 2/3 中逐步替换为正式展厅。
+// 「文学书架」「画集图鉴」在 Phase 3 中替换临时曲目清单。
 import { AnimatePresence, motion } from 'framer-motion'
 import { Play } from 'lucide-react'
 import { GentouTopNav } from '../../components/gentou/GentouTopNav'
@@ -8,6 +8,7 @@ import { MINI_PLAYER_H, MobileMiniPlayer } from '../../components/player/MobileM
 import { GENTOU_CHAPTER_LABEL, gentouSongsByChapter } from '../../data'
 import { playGentouSong, useGentouActiveSongId, useGentouStore } from '../../store/useGentouStore'
 import type { GentouChapter } from '../../types'
+import { GalleryView } from './GalleryView'
 
 export function GentouArc() {
   const view = useGentouStore((s) => s.view)
@@ -17,13 +18,19 @@ export function GentouArc() {
       <main className="mx-auto w-full max-w-[1920px] flex-1 px-4 py-4 lg:min-h-0 lg:overflow-y-auto lg:px-8 lg:py-6">
         <AnimatePresence mode="wait">
           <motion.div key={view} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
-            <PlaceholderCatalogue />
+            {view === 'gallery' ? <GalleryView /> : <PlaceholderCatalogue />}
           </motion.div>
         </AnimatePresence>
       </main>
       <Footer />
       <MobileMiniPlayer withTabBar={false} />
-      <div aria-hidden className="shrink-0 md:hidden" style={{ height: `calc(${MINI_PLAYER_H + 18}px + env(safe-area-inset-bottom))` }} />
+      <div
+        aria-hidden
+        className="shrink-0 md:hidden"
+        style={{
+          height: `calc(${MINI_PLAYER_H + 18}px + env(safe-area-inset-bottom))`,
+        }}
+      />
     </div>
   )
 }
@@ -50,10 +57,17 @@ function PlaceholderCatalogue() {
                   ))}
                 </span>
                 <button type="button" onClick={() => focusSong(s.id)} className="min-w-0 flex-1 truncate text-left">
-                  <span lang="ja" className="font-serif text-foam">{s.titleJa}</span>
+                  <span lang="ja" className="font-serif text-foam">
+                    {s.titleJa}
+                  </span>
                   <span className="ml-2 text-xs text-mist">{s.titleZh}</span>
                 </button>
-                <button type="button" aria-label={`播放 ${s.titleJa}`} onClick={() => playGentouSong(s.id)} className="rounded-full p-1.5 text-mist hover:text-foam">
+                <button
+                  type="button"
+                  aria-label={`播放 ${s.titleJa}`}
+                  onClick={() => playGentouSong(s.id)}
+                  className="rounded-full p-1.5 text-mist hover:text-foam"
+                >
                   <Play className="size-4" />
                 </button>
               </li>

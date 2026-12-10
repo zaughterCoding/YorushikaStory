@@ -5,7 +5,12 @@ import type { GentouViewId } from '../../types'
 import { Logo, ThemeToggle } from '../layout/TopNav'
 import { PlayerCapsule } from '../player/PlayerCapsule'
 
-export const GENTOU_TABS: { id: GentouViewId; ja: string; zh: string; en: string }[] = [
+export const GENTOU_TABS: {
+  id: GentouViewId
+  ja: string
+  zh: string
+  en: string
+}[] = [
   { id: 'gallery', ja: '画廊を歩く', zh: '画廊漫游', en: 'Gallery' },
   { id: 'library', ja: '文学の書架', zh: '文学书架', en: 'Library' },
   { id: 'catalogue', ja: '画集図録', zh: '画集图鉴', en: 'Catalogue' },

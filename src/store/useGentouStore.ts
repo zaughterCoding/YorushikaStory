@@ -1,6 +1,7 @@
 // Part 4 · 幻燈画廊 的展厅状态：子视图、展墙筛选与意象聚焦。
 // 与 Part 2/3 的 store 分离；「当前曲目」写回 useArchiveStore.activeSongId，让全局播放器跨篇章共用。
 import { create } from 'zustand'
+import { useMemo } from 'react'
 import { gentouSongById, gentouSongs } from '../data'
 import type { GentouChapter, GentouViewId } from '../types'
 import { useArchiveStore } from './useArchiveStore'
@@ -20,6 +21,8 @@ interface GentouState {
   /** 意象：选中（持久）与悬停（瞬时）分离 */
   selectedMotifId: string | null
   hoveredMotifId: string | null
+  /** 画廊漫游右侧的意象星图抽屉 */
+  motifDrawerOpen: boolean
 
   setView: (view: GentouViewId) => void
   setChapterFilter: (f: GentouChapterFilter) => void
@@ -28,6 +31,7 @@ interface GentouState {
   focusSong: (id: string) => void
   selectMotif: (id: string | null) => void
   hoverMotif: (id: string | null) => void
+  setMotifDrawerOpen: (open: boolean) => void
 }
 
 export const useGentouStore = create<GentouState>()((set) => ({
@@ -36,6 +40,7 @@ export const useGentouStore = create<GentouState>()((set) => ({
   digitalOnly: false,
   selectedMotifId: null,
   hoveredMotifId: null,
+  motifDrawerOpen: false,
 
   setView: (view) => set({ view }),
   setChapterFilter: (chapterFilter) => set({ chapterFilter }),
@@ -46,7 +51,25 @@ export const useGentouStore = create<GentouState>()((set) => ({
   },
   selectMotif: (id) => set((s) => ({ selectedMotifId: id && s.selectedMotifId === id ? null : id })),
   hoverMotif: (hoveredMotifId) => set({ hoveredMotifId }),
+  setMotifDrawerOpen: (motifDrawerOpen) => set({ motifDrawerOpen }),
 }))
+
+/** 展墙上按章节 / 版本筛选后的展品 */
+export function useGallerySongs() {
+  const chapterFilter = useGentouStore((s) => s.chapterFilter)
+  const digitalOnly = useGentouStore((s) => s.digitalOnly)
+  return useMemo(
+    () => gentouSongs.filter((s) => (chapterFilter === 'all' || s.chapter === chapterFilter) && (!digitalOnly || s.releaseType === 'digital')),
+    [chapterFilter, digitalOnly],
+  )
+}
+
+/** 意象聚焦：悬停优先于选中 */
+export function useGentouMotifFocus() {
+  const hovered = useGentouStore((s) => s.hoveredMotifId)
+  const selected = useGentouStore((s) => s.selectedMotifId)
+  return hovered ?? selected
+}
 
 /** 订阅版：Part 4 当前展品；全局当前曲目不属于 Part 4 时回退为第一幅 */
 export function useGentouActiveSongId() {

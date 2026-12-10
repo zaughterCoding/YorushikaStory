@@ -128,6 +128,84 @@
   --paper-rule: rgb(255 255 255 / 0.05);
 }
 
+/* ===== Part 4 · 幻燈画廊：<html data-arc="gentou"> =====
+ * 亮色「纯白美术馆」：象牙展墙 × 铅墨灰字 × 黄铜金点缀，画框为纯白卡纸 + 细墨框 + 射灯投影
+ * 深色「暗室幻灯机」：深暗室底 × 暖白字 × 钨丝灯琥珀，选中画框四周投出暖色幻灯微光
+ */
+:root[data-arc='gentou'] {
+  --color-abyss: #f8f7f4;
+  --color-deep: #fdfcf9;
+  --color-tide: #f2f0ea;
+  --color-mist: #6e6a63;
+  --color-foam: #2b3036;
+  --color-veil: #2b3036;
+  --color-parchment: #fbf8f1;
+  --color-parchment-ink: #2b3036;
+  --color-amy: #b08949;
+  --color-elma: #6b5536;
+  --color-both: #8a8478;
+  --color-accent: #b08949;
+  --color-on-accent: #ffffff;
+  --graph-link: #c9bfae;
+  --graph-pill: rgb(253 252 249 / 0.95);
+  --graph-pill-stroke: rgb(176 137 73 / 0.4);
+  --plate-frame: #2b3036;
+  --plate-mat: #ffffff;
+  --plate-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 22px 40px -22px rgb(43 48 54 / 0.45), 0 4px 10px -6px rgb(43 48 54 / 0.25);
+  --lantern-glow: #b08949;
+  --lantern-lamp: #e2ac6b;
+}
+:root[data-theme='dark'][data-arc='gentou'] {
+  --color-abyss: #0d1016;
+  --color-deep: #151922;
+  --color-tide: #1c212c;
+  --color-mist: #9b9586;
+  --color-foam: #ece4d4;
+  --color-veil: #ffffff;
+  --color-parchment: #e9dfc9;
+  --color-parchment-ink: #24201a;
+  --color-amy: #e2ac6b;
+  --color-elma: #c9a26a;
+  --color-both: #b9b2a2;
+  --color-accent: #e2ac6b;
+  --color-on-accent: #0d1016;
+  --graph-link: #5a4a36;
+  --graph-pill: rgb(21 25 34 / 0.92);
+  --graph-pill-stroke: rgb(226 172 107 / 0.4);
+  --plate-frame: #2e2a24;
+  --plate-mat: #1b1f28;
+  --plate-shadow: 0 0 0 1px rgb(255 255 255 / 0.03) inset, 0 24px 48px -24px rgb(0 0 0 / 0.9);
+  --lantern-glow: #e2ac6b;
+  --lantern-lamp: #e2ac6b;
+}
+
+/* 幻灯画框：投映中的光影层缓慢呼吸 / 漂移；指示灯轻脉动 */
+@keyframes lantern-breathe {
+  0% { opacity: 0.82; transform: translate(0, 0) scale(1); }
+  50% { opacity: 1; transform: translate(-1.2%, 0.8%) scale(1.025); }
+  100% { opacity: 0.88; transform: translate(1%, -0.6%) scale(1.01); }
+}
+@keyframes lantern-lamp {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.lantern-light {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.lantern-playing .lantern-light {
+  animation: lantern-breathe 9s ease-in-out infinite alternate;
+}
+.lantern-lamp {
+  animation: lantern-lamp 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lantern-playing .lantern-light,
+  .lantern-lamp {
+    animation: none;
+  }
+}
+
 /* 主题切换时颜色平滑过渡（不影响布局动画） */
 :root.theme-transition *,
 :root.theme-transition *::before {

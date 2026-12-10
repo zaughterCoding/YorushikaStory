@@ -24,9 +24,10 @@ export interface AmbientBackdropProps {
   mood?: { colors: [string, string, string, string]; intensity?: number; transition?: number } | null
   /**
    * 底色基调：'summer'（Part 2 / 大厅：晴空白昼 + 水波 / 深海暗角）；
-   * 'tape'（Part 3：泛黄旧书纸 + 横向磁带纹 / 黑胶夜色暗角）
+   * 'tape'（Part 3：泛黄旧书纸 + 横向磁带纹 / 黑胶夜色暗角）；
+   * 'gallery'（Part 4：象牙展墙 + 顶部射灯 / 暗室底色 + 幻灯机光束）
    */
-  tone?: 'summer' | 'tape'
+  tone?: 'summer' | 'tape' | 'gallery'
 }
 
 const PERSPECTIVE_TINT: Record<Theme, Record<Perspective, string>> = {
@@ -61,9 +62,11 @@ const LIGHT_SCALE = 0.85
 const EASE = { duration: 2.4, ease: [0.22, 1, 0.36, 1] as const }
 
 const PAPER_GRADIENT = 'linear-gradient(170deg, #f6f2ea 0%, #f3ede2 55%, #efe7d8 100%)'
+const GALLERY_WALL = 'linear-gradient(180deg, #f8f7f4 0%, #f5f3ee 60%, #f2f0ea 100%)'
 
 export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, renderer = 'gradient', mood = null, tone = 'summer' }: AmbientBackdropProps) {
   const tape = tone === 'tape'
+  const gallery = tone === 'gallery'
   const theme = useTheme()
   const light = theme === 'light'
   const palette = useMemo(() => {
@@ -83,7 +86,7 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-abyss"
-      style={light ? { backgroundImage: tape ? PAPER_GRADIENT : 'linear-gradient(170deg, #f4f7fa 0%, #f6f7f4 55%, #f8f6f0 100%)' } : undefined}
+      style={light ? { backgroundImage: gallery ? GALLERY_WALL : tape ? PAPER_GRADIENT : 'linear-gradient(170deg, #f4f7fa 0%, #f6f7f4 55%, #f8f6f0 100%)' } : undefined}
     >
       {renderer === 'gradient' && (
         <>
@@ -96,7 +99,21 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
       {/* v2.0：Canvas / WebGL 生成式风景挂载点 */}
       {renderer !== 'gradient' && <SceneSlot />}
       {/* 深色：暗角压暗保证可读性；亮色：顶部一层淡淡天光 + 底部水波反光 */}
-      {tape ? (
+      {gallery ? (
+        light ? (
+          // 美术馆射灯：顶部一圈柔和白光 + 踢脚线处的淡阴影
+          <>
+            <div className="absolute inset-x-0 top-0 h-[55vh] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(255,255,255,0.85),transparent_70%)]" />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[rgba(43,48,54,0.05)] to-transparent" />
+          </>
+        ) : (
+          // 暗室：幻灯机自上方投下的锥形光束 + 四周压暗
+          <>
+            <div className="absolute left-1/2 top-0 h-[80vh] w-[70vw] -translate-x-1/2 bg-[conic-gradient(from_160deg_at_50%_0%,transparent_0deg,rgba(226,172,107,0.07)_20deg,transparent_40deg)] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_28%,rgba(6,8,12,0.9)_100%)]" />
+          </>
+        )
+      ) : tape ? (
         // 磁带纹：极淡的横向细线（亮色）/ 黑胶夜色暗角（深色）
         light ? (
           <div className="absolute inset-0 bg-[repeating-linear-gradient(180deg,rgba(90,60,35,0.035)_0px,rgba(90,60,35,0.035)_1px,transparent_1px,transparent_6px)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />

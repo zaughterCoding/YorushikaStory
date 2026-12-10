@@ -103,6 +103,14 @@ export const gentouSongsByChapter = (chapter: GentouChapter) => gentouSongs.filt
 export const gentouIntertextsBySong = (songId: string) =>
   gentouIntertexts.filter((i) => i.references.some((r) => r.songId === songId))
 export const gentouSongsByMotif = (motifId: string) => gentouSongs.filter((s) => s.motifIds.includes(motifId))
+/** Part 4 与 Part 2 / Part 3 共享的意象 id → 出现的篇章 */
+export const gentouSharedMotifParts: ReadonlyMap<string, string[]> = new Map(
+  gentouMotifGraph.nodes
+    .map((m) => [m.id, [motifById.has(m.id) && 'Part 2', plagMotifById.has(m.id) && 'Part 3'].filter(Boolean) as string[]] as const)
+    .filter(([, parts]) => parts.length > 0),
+)
+export const gentouSharedMotifIds: ReadonlySet<string> = new Set(gentouSharedMotifParts.keys())
+
 /** 某曲目对应的文学原著档案 */
 export const gentouLiteraryWorksBySong = (songId: string) =>
   gentouLiteraryWorks.filter((w) => w.relatedSongIds.includes(songId))
