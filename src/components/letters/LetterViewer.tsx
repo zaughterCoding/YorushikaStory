@@ -58,7 +58,7 @@ function Parchment({ letter }: { letter: Letter }) {
       </p>
 
       <p className="mt-4 font-hand text-lg leading-relaxed text-parchment-ink/85">{isAmy ? 'Dear Elma,' : 'Dear Amy,'}</p>
-      <blockquote lang="ja" className="mt-1 font-serif text-[17px] leading-relaxed">「{letter.excerptJa}」</blockquote>
+      {letter.excerptJa && <blockquote lang="ja" className="mt-1 font-serif text-[17px] leading-relaxed">「{letter.excerptJa}」</blockquote>}
       <p className="mt-3 text-[13px] leading-[1.85] text-parchment-ink/80">{letter.summaryZh}</p>
 
       <footer className="mt-4 flex items-end justify-between gap-4 border-t border-parchment-ink/15 pt-3">

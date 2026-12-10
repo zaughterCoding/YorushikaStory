@@ -9,13 +9,15 @@
         "songId": "song-daka-02",
         "lyricJa": "高架下、藍二乗、寝転ぶまま",
         "lyricZh": "高架桥下、蓝二乘、就这样躺着",
-        "timestampSec": 58
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-02",
         "lyricJa": "憂一乗、夏の匂いがする",
         "lyricZh": "忧一乘、空气里满是夏天的气息",
-        "timestampSec": 62
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": null,
@@ -32,20 +34,22 @@
         "songId": "song-daka-03",
         "lyricJa": "人生二十七で死ねたらロックンロールは僕を救った",
         "lyricZh": "若能在二十七岁死去，摇滚乐便拯救了我",
-        "timestampSec": 45
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-03",
         "lyricJa": "夕凪、某、花惑い",
         "lyricZh": "晚风止息、某、花影迷离",
-        "timestampSec": 52
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": {
-      "author": "摇滚文化史（27 Club）",
-      "workTitle": "《27岁俱乐部》意象",
+      "author": "Neil Young",
+      "workTitle": "《Hey Hey, My My (Into the Black)》",
       "originalQuote": "It's better to burn out than to fade away.",
-      "connectionZh": "艾米引用“27岁死去”的摇滚传奇执念，表达宁可在创作巅峰燃尽也不愿平庸老去的虚无与决绝。"
+      "connectionZh": "这句歌词因 Kurt Cobain 在遗书中引用而成为「27岁俱乐部」的象征。艾米引用“27岁死去”的摇滚传奇执念，表达宁可在创作巅峰燃尽也不愿平庸老去的虚无与决绝。"
     },
     "analysisZh": "两首曲目共享“时间/气象、某、意象”的三段式标题格式。艾米在八月冷月下以尖锐失真吉他倾泻对世俗与廉价梦想的厌倦；艾尔玛则把烈夏夜色置换为傍晚海风停歇的花丛，用恍惚而克制的笔触回应他留在夏末的焦躁残影。",
     "motifIds": ["motif-summer", "motif-moonlight", "motif-music", "motif-loss"]
@@ -60,13 +64,15 @@
         "songId": "song-daka-04",
         "lyricJa": "安い珈琲を飲みながら",
         "lyricZh": "一边喝着便宜的咖啡",
-        "timestampSec": 34
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-04",
         "lyricJa": "灰色に白んだ言葉はカプチーノみたいな色してる",
         "lyricZh": "泛白成灰的话语，就像卡布奇诺的颜色",
-        "timestampSec": 40
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": null,
@@ -83,13 +89,15 @@
         "songId": "song-daka-06",
         "lyricJa": "踊ろうぜ、人生なんてそんなもんだ",
         "lyricZh": "起舞吧，人生不过就是如此",
-        "timestampSec": 50
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-06",
         "lyricJa": "神様のダンスを踊ろう",
         "lyricZh": "跳起神明之舞吧",
-        "timestampSec": 56
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": {
@@ -111,13 +119,15 @@
         "songId": "song-daka-07",
         "lyricJa": "六月は雨上がりの街を書く",
         "lyricZh": "六月描绘着雨后的街道",
-        "timestampSec": 68
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-07",
         "lyricJa": "雨晴るる、雲の切れ間から",
         "lyricZh": "雨歇天晴，自云层的缝隙间",
-        "timestampSec": 54
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": {
@@ -139,13 +149,15 @@
         "songId": "song-daka-08",
         "lyricJa": "五月は花緑青の窓辺から",
         "lyricZh": "五月自花绿青的窗边望去",
-        "timestampSec": 60
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-08",
         "lyricJa": "ただ歩く、君の見た景色を",
         "lyricZh": "只是行走，走过你曾看过的风景",
-        "timestampSec": 48
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": null,
@@ -162,13 +174,15 @@
         "songId": "song-daka-09",
         "lyricJa": "夜に紛れて偽物を書く",
         "lyricZh": "隐没在夜色中写下赝品",
-        "timestampSec": 52
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-09",
         "lyricJa": "心に穴が空いた、埋まらないまま",
         "lyricZh": "心中空了一洞，始终无法填满",
-        "timestampSec": 64
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": null,
@@ -185,13 +199,15 @@
         "songId": "song-daka-11",
         "lyricJa": "いつか僕のことも忘れてしまうんだろうか",
         "lyricZh": "总有一天，你也会连我也一起忘掉吧",
-        "timestampSec": 72
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-11",
         "lyricJa": "あなたの声がまだ聞こえる",
         "lyricZh": "你的声音此刻依然在耳畔回响",
-        "timestampSec": 66
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": null,
@@ -208,13 +224,15 @@
         "songId": "song-daka-12",
         "lyricJa": "エルマ、君は僕の音楽だ",
         "lyricZh": "艾尔玛，你就是我的音乐",
-        "timestampSec": 78
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-12",
         "lyricJa": "エイミー、君の言う通りだ",
         "lyricZh": "艾米，正如你所说的那样",
-        "timestampSec": 74
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": null,
@@ -231,13 +249,15 @@
         "songId": "song-daka-14",
         "lyricJa": "だから僕は音楽を辞めた",
         "lyricZh": "所以我放弃了音乐",
-        "timestampSec": 82
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-14",
         "lyricJa": "間違ってないよな、さよなら",
         "lyricZh": "并没有错吧，再见了",
-        "timestampSec": 88
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": null,
@@ -254,7 +274,8 @@
         "songId": "song-elma-14",
         "lyricJa": "だから今はただ眠って、夏の匂いの中で",
         "lyricZh": "所以此刻只需安然沉睡，在夏天的气息里",
-        "timestampSec": 195
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-13",
@@ -288,7 +309,8 @@
         "songId": "song-elma-08",
         "lyricJa": "君の真似をして歩いていた",
         "lyricZh": "我曾模仿着你的样子向前行走",
-        "timestampSec": 92
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "literature": {
@@ -328,8 +350,8 @@
     "literature": {
       "author": "宫泽贤治",
       "workTitle": "《银河铁道之夜》",
-      "originalQuote": "穿过夜空与白桦林的列车，载着生者与逝者的思念驶向彼岸。",
-      "connectionZh": "n-buna 深受宫泽贤治影响，《车窗》中规律的铁轨声与孤身凝望窗外流逝风景的意象，正是夜鹿宇宙里连接生者与逝者的铁道隐喻。"
+      "originalQuote": null,
+      "connectionZh": "《车窗》中规律的铁轨声与孤身凝望窗外流逝风景的意象，可与《银河铁道之夜》载着生者与逝者思念驶过夜空的列车类比阅读：两者都以铁道旅程隐喻生者与逝者之间的告别。"
     },
     "analysisZh": "《所以我放弃了音乐》故意采用从 8/31 倒推至 4/10 的逆向时间结构，如同拆开一只按时间倒序叠放信纸的木箱；而《艾尔玛》以《车窗》顺时启程，两张专辑在时间轴上首尾相接，将听众送上一列往返于回忆与现实之间的夏日列车。",
     "motifIds": ["motif-journey", "motif-letter", "motif-memory", "motif-summer"]
@@ -342,8 +364,8 @@
     "references": [
       {
         "songId": "song-daka-05",
-        "lyricJa": "（純音楽：7/13・ヴィスビー海岸録音）",
-        "lyricZh": "（纯音乐：7月13日・维斯比海岸实录）",
+        "lyricJa": "（純音楽：7/13）",
+        "lyricZh": "（纯音乐：7月13日）",
         "timestampSec": null
       },
       {
@@ -365,8 +387,8 @@
     "references": [
       {
         "songId": "song-daka-10",
-        "lyricJa": "（純音楽：5/6・ルンド諸聖教会録音）",
-        "lyricZh": "（纯音乐：5月6日・隆德诸圣教堂实录）",
+        "lyricJa": "（純音楽：5/6）",
+        "lyricZh": "（纯音乐：5月6日）",
         "timestampSec": null
       },
       {
@@ -390,22 +412,30 @@
         "songId": "song-daka-02",
         "lyricJa": "藍二乗、浅い正午",
         "lyricZh": "蓝二乘、浅淡的正午",
-        "timestampSec": 55
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-daka-03",
         "lyricJa": "八月、某、月明かり",
         "lyricZh": "八月、某、月光",
-        "timestampSec": 12
+        "timestampSec": null,
+        "lyricVerified": false
+      },
+      {
+        "songId": "song-elma-13",
+        "lyricJa": "（純音楽：海底、月明かり）",
+        "lyricZh": "（纯音乐：海底、月光）",
+        "timestampSec": null
       }
     ],
     "literature": {
       "author": "萩原朔太郎",
       "workTitle": "《吠月》",
-      "originalQuote": "青色的忧郁与苍白月光交织，照亮近代灵魂无处安放的孤独。",
-      "connectionZh": "n-buna 多次提及日本近代诗人萩原朔太郎对其词作意象的深远影响，双专中高频出现的“青/蓝”、“月光”与神经质的自我凝视均带有鲜明的《吠月》诗学底色。"
+      "originalQuote": null,
+      "connectionZh": "双专中高频出现的“青/蓝”、“月光”与神经质的自我凝视，可与萩原朔太郎《吠月》以冷色与月光映照近代孤独的诗学意象类比阅读。"
     },
-    "analysisZh": "无论是艾米在《蓝二乘》《八月、某、月光》中近乎透明的神经质自白，还是艾尔玛在《海底、月光》中凝望水面的破碎银光，夜鹿都继承了日本近代现代诗中“以冷色与月光显影孤独”的美学传统，让流行摇滚具备了近乎诗集的文学质感。",
+    "analysisZh": "无论是艾米在《蓝二乘》《八月、某、月光》中近乎透明的神经质自白，还是艾尔玛在《海底、月光》中凝望水面的破碎银光，都可与日本近代诗中“以冷色与月光显影孤独”的美学传统相互映照，让流行摇滚具备了近乎诗集的文学质感。",
     "motifIds": ["motif-blue", "motif-moonlight", "motif-art", "motif-loss"]
   }
 ]

@@ -76,6 +76,7 @@ export interface Letter {
   titleJa: string
   titleZh: string
   locationId: string | null
+  /** 书信 / 日记原文摘录；空字符串 = 暂无可核实的原文（界面不渲染引号块） */
   excerptJa: string
   summaryZh: string
   relatedSongIds: string[]
@@ -94,12 +95,15 @@ export interface SongReference {
   lyricJa: string
   lyricZh: string
   timestampSec: number | null
+  /** false = 歌词切片尚未对照官方歌词本校准（界面显示「待校对」）；缺省视为已校准或无需校准（纯音乐） */
+  lyricVerified?: boolean
 }
 
 export interface LiteratureSource {
   author: string
   workTitle: string
-  originalQuote: string
+  /** 原文引语；null = 无可直接引用的原句（界面不渲染引号块） */
+  originalQuote: string | null
   connectionZh: string
 }
 

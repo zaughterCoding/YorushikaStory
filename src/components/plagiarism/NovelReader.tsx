@@ -64,12 +64,14 @@ export function NovelReader({ className = '' }: { className?: string }) {
 
           {/* 正文：竖排摘录（右）+ 剖析（左），窄屏摘录改横排置顶 */}
           <div className="mt-5 grid gap-5 md:grid-cols-[minmax(0,1fr)_auto]">
-            <blockquote
-              lang="ja"
-              className="order-first border-y border-[var(--paper-rule)] py-3 font-serif text-[15px] leading-[2] tracking-[0.08em] text-parchment-ink/90 md:order-last md:max-h-64 md:border-x md:border-y-0 md:px-3 md:py-1 md:[writing-mode:vertical-rl]"
-            >
-              「{ch.excerptJa}」
-            </blockquote>
+            {ch.excerptJa && (
+              <blockquote
+                lang="ja"
+                className="order-first border-y border-[var(--paper-rule)] py-3 font-serif text-[15px] leading-[2] tracking-[0.08em] text-parchment-ink/90 md:order-last md:max-h-64 md:border-x md:border-y-0 md:px-3 md:py-1 md:[writing-mode:vertical-rl]"
+              >
+                「{ch.excerptJa}」
+              </blockquote>
+            )}
             <p className="indent-[2em] font-serif text-[14px] leading-[1.95] text-parchment-ink/85">{ch.summaryZh}</p>
           </div>
 

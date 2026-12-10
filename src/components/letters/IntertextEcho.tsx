@@ -116,9 +116,19 @@ function ReferenceCard({ reference }: { reference: SongReference }) {
         <mark lang="ja" className="rounded-sm px-1 py-0.5 font-serif text-foam" style={{ background: instrumental ? 'transparent' : `${alpha(c, 0.15)}` }}>
           {reference.lyricJa}
         </mark>
+        {reference.lyricVerified === false && <UnverifiedTag />}
       </p>
       <p className="mt-1 text-xs leading-relaxed text-mist">{reference.lyricZh}</p>
     </button>
+  )
+}
+
+/** 歌词切片尚未对照官方歌词本校准 */
+export function UnverifiedTag() {
+  return (
+    <span className="ml-1.5 inline-block rounded-sm border border-dashed border-mist/50 px-1 align-middle font-sans text-[10px] not-italic text-mist" title="该歌词切片尚未对照官方歌词本校准">
+      待校对
+    </span>
   )
 }
 
@@ -140,9 +150,11 @@ function SourceBlock({ item }: { item: Intertextuality }) {
               {lit.workTitle}
             </span>
           </p>
-          <blockquote className="mt-2 border-l-2 border-amy/50 pl-3 font-serif text-[13px] italic leading-relaxed text-foam/85">
-            「{lit.originalQuote}」
-          </blockquote>
+          {lit.originalQuote && (
+            <blockquote className="mt-2 border-l-2 border-amy/50 pl-3 font-serif text-[13px] italic leading-relaxed text-foam/85">
+              「{lit.originalQuote}」
+            </blockquote>
+          )}
           <p className="mt-2 text-xs leading-relaxed text-foam/75">{lit.connectionZh}</p>
         </>
       ) : (

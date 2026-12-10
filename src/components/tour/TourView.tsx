@@ -151,10 +151,12 @@ function TourCard({ index }: { index: number }) {
 
         <p className="mt-4 font-serif text-[15px] leading-[1.95] text-foam/90">{stop.narration}</p>
 
-        <blockquote lang="ja" className="mt-4 border-l-2 pl-3 font-serif text-sm leading-relaxed text-foam/70" style={{ borderColor: alpha(c, 0.5) }}>
-          「{letter.excerptJa}」
-          <footer className="mt-1 text-xs text-mist">—— {letter.author === 'amy' ? '艾米的信' : '艾尔玛的日记'} · {letter.dateLabel}</footer>
-        </blockquote>
+        {letter.excerptJa && (
+          <blockquote lang="ja" className="mt-4 border-l-2 pl-3 font-serif text-sm leading-relaxed text-foam/70" style={{ borderColor: alpha(c, 0.5) }}>
+            「{letter.excerptJa}」
+            <footer className="mt-1 text-xs text-mist">—— {letter.author === 'amy' ? '艾米的信' : '艾尔玛的日记'} · {letter.dateLabel}</footer>
+          </blockquote>
+        )}
 
         {/* 这一幕的曲目 */}
         <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border p-3" style={{ borderColor: alpha(c, 0.3), background: alpha(c, 0.06) }}>

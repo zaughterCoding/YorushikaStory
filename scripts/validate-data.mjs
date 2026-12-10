@@ -80,6 +80,7 @@ const noBvid = songs.filter((s) => !s.bilibiliBvid)
 infos = [
   `bilibiliBvid 覆盖：${songs.length - noBvid.length}/${songs.length}，其余 ${noBvid.length} 首将回退为「B 站搜索」按钮`,
   `实景图覆盖：${locations.filter((l) => l.photo).length}/${locations.length}，其余显示「复古空白明信片」`,
+  `歌词切片待校对：${inters.flatMap((i) => i.references).filter((r) => r.lyricVerified === false).length} 处（见 src/data/arcs/amy-elma/LYRICS_CHECKLIST.md）`,
 ]
 
 // ---------- locations ----------
@@ -141,6 +142,7 @@ for (const i of inters) {
   for (const r of i.references ?? []) {
     ref('intertextuality.json', i.id, 'references.songId', r.songId, songMap, 'songs.json')
     if (r.timestampSec !== null && typeof r.timestampSec !== 'number') err(`[intertextuality.json] ${i.id} timestampSec 类型错误`)
+    if ('lyricVerified' in r && typeof r.lyricVerified !== 'boolean') err(`[intertextuality.json] ${i.id} lyricVerified 应为布尔值`)
   }
   for (const id of i.motifIds ?? []) ref('intertextuality.json', i.id, 'motifIds', id, motifMap, 'motifs.json')
   if (i.type === 'song_echo' && i.literature) warn(`[intertextuality.json] ${i.id} type=song_echo 却带有 literature`)
@@ -193,7 +195,8 @@ for (const m of motifs.nodes) if (!linked.has(m.id)) warn(`[motifs.json] 意象 
     const song = songMap.get(songId)
     const inter = intertextId && interMap.get(intertextId)
     if (letter && !letter.relatedSongIds.includes(songId)) warn(`[${F}] ${id}：曲目 ${songId} 不在书信 ${letterId} 的 relatedSongIds 中`)
-    if (song && !song.locationIds.includes(locationId)) warn(`[${F}] ${id}：地点 ${locationId} 不是曲目 ${songId} 的取景地`)
+    // 曲目没有取景地（如在日本写下的《4/10》）时，导览站的地点只是地图落点，不做一致性检查
+    if (song && song.locationIds.length && !song.locationIds.includes(locationId)) warn(`[${F}] ${id}：地点 ${locationId} 不是曲目 ${songId} 的取景地`)
     if (inter && !inter.references.some((r) => r.songId === songId)) warn(`[${F}] ${id}：互文 ${intertextId} 未引用曲目 ${songId}`)
   }
   infos.push(`导览脚本：${blocks.length / 2} 站`)
