@@ -16,8 +16,9 @@ export const PERSPECTIVE_COLOR: Record<Perspective | 'both', string> = {
 export const SIDE_COLOR = { A: 'var(--color-side-a)', B: 'var(--color-side-b)' } as const
 
 /** 跨篇章曲目强调色：Part 2 按视角，Part 3 按卡带面 */
-export const songColor = (s: { perspective: string; side?: 'A' | 'B' }) =>
-  s.side ? SIDE_COLOR[s.side] : (PERSPECTIVE_COLOR[s.perspective as Perspective] ?? PERSPECTIVE_COLOR.both)
+/** 曲目标识色：Part 3 按卡带面，Part 4 取画作主色（palette[1]），其余按叙述视角 */
+export const songColor = (s: { perspective?: string; side?: 'A' | 'B'; palette?: readonly string[] }) =>
+  s.side ? SIDE_COLOR[s.side] : s.palette ? s.palette[1] : (PERSPECTIVE_COLOR[s.perspective as Perspective] ?? PERSPECTIVE_COLOR.both)
 
 /** 瑞典南部叙事范围（全景视角） */
 export const OVERVIEW_BOUNDS: [LngLat, LngLat] = [

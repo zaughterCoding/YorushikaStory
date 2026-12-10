@@ -39,7 +39,7 @@ export function EvidenceCard({ inter, activeSongId, compact = false }: { inter: 
       <ul className="mt-3 space-y-1.5">
         {inter.references.map((r, i) => {
           const s = allSongById.get(r.songId)
-          const c = s ? songColor(s as { perspective: string; side?: 'A' | 'B' }) : 'var(--color-mist)'
+          const c = s ? songColor(s) : 'var(--color-mist)'
           const p3 = isPlagiarismSong(s)
           const on = r.songId === activeSongId
           return (

@@ -2,7 +2,7 @@
 //
 //   · Part 2（amy-elma）沿用 v1.0 的导出名：songs / letters / locations / intertextualities / motifGraph …
 //   · Part 3（plagiarism）以 plag* 前缀导出：plagSongs / plagChapters / plagIntertexts / plagMotifGraph …
-//   · Part 4（gentou）以 gentou* 前缀导出：gentouSongs / gentouLiteraryWorks / gentouIntertexts / gentouMotifGraph …
+//   · Part 4（gentou）以 gentou* 前缀导出：gentouSongs / gentouLiteraryWorks / gentouIntertexts / gentouMotifGraph …（曲目并入 allSongs）
 //   · 全局播放器、氛围背景等跨篇章组件使用 allSongs / allSongById / songArcId。
 import type {
   BaseSong,
@@ -86,7 +86,6 @@ export const sharedMotifIds: ReadonlySet<string> = new Set(
 )
 
 // ———————— Part 4 · 幻燈画廊 ————————
-// 篇章尚未开放（arcs.ts 中 status = coming_soon），暂不并入 allSongs / 全局播放器。
 
 /** 按画集曲序排列：第 1 章 1–15，第 2 章 16–25 */
 export const gentouSongs = [...(gentouSongsJson as GentouSong[])].sort((a, b) => a.trackNumber - b.trackNumber)
@@ -110,10 +109,10 @@ export const gentouLiteraryWorksBySong = (songId: string) =>
 
 // ———————— 跨篇章聚合（全局播放器） ————————
 
-export type AnySong = Song | PlagiarismSong
+export type AnySong = Song | PlagiarismSong | GentouSong
 
-/** 全部已开放篇章的曲目，按篇章顺序（Part 2 → Part 3）与曲序排列；播放器续播也按此顺序 */
-export const allSongs: AnySong[] = [...songs, ...plagSongs]
+/** 全部已开放篇章的曲目，按篇章顺序（Part 2 → Part 3 → Part 4）与曲序排列；播放器续播也按此顺序 */
+export const allSongs: AnySong[] = [...songs, ...plagSongs, ...gentouSongs]
 export const allSongById = byId<AnySong>(allSongs)
 
 /** 曲目所属篇章 id（未知曲目为 null） */
@@ -123,6 +122,13 @@ export const songArcId = (songId: string | null | undefined) => (songId ? (allSo
 export const songsInArc = (arcId: string): AnySong[] => allSongs.filter((s) => s.arc === arcId)
 
 export const isPlagiarismSong = (s: BaseSong | null | undefined): s is PlagiarismSong => s?.arc === 'plagiarism'
+export const isGentouSong = (s: BaseSong | null | undefined): s is GentouSong => s?.arc === 'gentou'
+
+/** Part 4 两章的日文章名 */
+export const GENTOU_CHAPTER_LABEL: Record<GentouChapter, { ja: string; zh: string; no: number }> = {
+  'summer-portrait': { ja: '夏の肖像', zh: '夏之肖像', no: 1 },
+  'dancing-animals': { ja: '踊る動物', zh: '起舞的动物', no: 2 },
+}
 
 const ALBUM_LABEL_JA: Record<string, string> = {
   dakaboku: '『だから僕は音楽を辞めた』',
@@ -131,8 +137,10 @@ const ALBUM_LABEL_JA: Record<string, string> = {
   creation: '『創作』',
   gentou: '『幻燈』',
 }
-/** 曲目所属专辑的日文书名号标签；Part 3 附带卡带面，如「『盗作』Side A」 */
+/** 曲目所属专辑的日文书名号标签；Part 3 附带卡带面，如「『盗作』Side A」；Part 4 附带章名，如「『幻燈』夏の肖像」 */
 export const albumLabelJa = (s: AnySong) => {
   const label = ALBUM_LABEL_JA[s.album] ?? s.album
-  return isPlagiarismSong(s) ? `${label} Side ${s.side}` : label
+  if (isPlagiarismSong(s)) return `${label} Side ${s.side}`
+  if (isGentouSong(s)) return `${label}${GENTOU_CHAPTER_LABEL[s.chapter].ja}`
+  return label
 }

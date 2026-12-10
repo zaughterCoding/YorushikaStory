@@ -56,3 +56,6 @@ export interface LiteraryWork {
   relatedSongIds: string[]
   motifIds: string[]
 }
+
+/** Part 4 展厅的三个子视图：画廊漫游 / 文学书架 / 画集图鉴 */
+export type GentouViewId = 'gallery' | 'library' | 'catalogue'

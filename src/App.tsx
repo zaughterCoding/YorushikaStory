@@ -17,8 +17,9 @@ import { useTheme } from './theme'
 import { selectActiveMotifIds, selectEffectivePerspective, useArchiveStore } from './store/useArchiveStore'
 import { canonicalHash, parseHash, selectArcId, useRouteStore } from './store/useRouteStore'
 import { usePlagiarismStore } from './store/usePlagiarismStore'
+import { useGentouStore } from './store/useGentouStore'
 import { usePlayerStore } from './store/usePlayerStore'
-import { letterById, plagChapterById, songArcId } from './data'
+import { gentouSongs, letterById, plagChapterById, songArcId } from './data'
 import { useTourStore } from './store/useTourStore'
 import { ArchiveView } from './views/ArchiveView'
 import { HomeView } from './views/HomeView'
@@ -26,14 +27,20 @@ import { IntertextView } from './views/IntertextView'
 import { LettersView } from './views/LettersView'
 import { PilgrimageView } from './views/PilgrimageView'
 import { PlagiarismArc } from './views/plagiarism/PlagiarismArc'
+import { GentouArc } from './views/gentou/GentouArc'
 
 /** 把 hash 应用到路由 / 视图状态；非规范 hash（旧链接、未知路径）就地改写，不新增历史记录 */
 function applyHash() {
-  const { route, view, plagView, previewArcId } = parseHash(window.location.hash)
+  const { route, view, plagView, gentouView, previewArcId } = parseHash(window.location.hash)
   useRouteStore.setState({ route, previewArcId: previewArcId ?? null })
   if (view) useArchiveStore.setState({ view })
   if (plagView) usePlagiarismStore.setState({ view: plagView })
-  const canonical = canonicalHash(route, { view: useArchiveStore.getState().view, plagView: usePlagiarismStore.getState().view })
+  if (gentouView) useGentouStore.setState({ view: gentouView })
+  const canonical = canonicalHash(route, {
+    view: useArchiveStore.getState().view,
+    plagView: usePlagiarismStore.getState().view,
+    gentouView: useGentouStore.getState().view,
+  })
   if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical)
 }
 
@@ -45,14 +52,15 @@ function useHashRoute() {
   const route = useRouteStore((s) => s.route)
   const view = useArchiveStore((s) => s.view)
   const plagView = usePlagiarismStore((s) => s.view)
+  const gentouView = useGentouStore((s) => s.view)
   useEffect(() => {
     window.addEventListener('hashchange', applyHash)
     return () => window.removeEventListener('hashchange', applyHash)
   }, [])
   useEffect(() => {
-    const next = canonicalHash(route, { view, plagView })
+    const next = canonicalHash(route, { view, plagView, gentouView })
     if (window.location.hash !== next) window.history.pushState(null, '', next)
-  }, [route, view, plagView])
+  }, [route, view, plagView, gentouView])
 }
 
 /**
@@ -79,6 +87,8 @@ function useArcLifecycle() {
     } else if (arcId === 'plagiarism') {
       const chapter = plagChapterById.get(usePlagiarismStore.getState().activeChapterId)
       useArchiveStore.setState({ activeSongId: chapter?.relatedSongIds[0] ?? null })
+    } else if (arcId === 'gentou') {
+      useArchiveStore.setState({ activeSongId: gentouSongs[0].id })
     }
   }, [arcId])
 }
@@ -117,6 +127,17 @@ export default function App() {
             transition={{ duration: 0.35 }}
           >
             <PlagiarismArc />
+          </motion.div>
+        ) : arcId === 'gentou' ? (
+          <motion.div
+            key="arc-gentou"
+            className="flex min-h-full flex-1 flex-col max-md:min-h-dvh lg:h-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <GentouArc />
           </motion.div>
         ) : (
           <motion.div
@@ -164,8 +185,9 @@ function Backdrop({ inArc }: { inArc: boolean }) {
         mood={{ colors: TAPE_MOOD[theme][side], intensity: (theme === 'light' ? 1.35 : 1.25) * (rolling ? 1.15 : 1), transition: 1.6 }}
       />
     )
-  if (inArc) return <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
-  const arc = hallArcId ? arcById.get(hallArcId) : null
+  if (inArc && arcId !== 'gentou') return <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
+  // Part 4 暂用篇章主色调；Phase 2 改为随当前画作 palette 染色
+  const arc = arcId === 'gentou' ? arcById.get(arcId) : hallArcId ? arcById.get(hallArcId) : null
   const mood = arc
     ? {
         colors: [theme === 'light' ? arc.accentColorLight : arc.accentColorDark, ...arc.moodGradient[theme]] as [string, string, string, string],
