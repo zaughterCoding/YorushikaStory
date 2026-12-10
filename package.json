@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "validate": "node scripts/validate-data.mjs",
-    "fetch:photos": "node scripts/fetch-location-photos.mjs"
+    "fetch:photos": "node scripts/fetch-location-photos.mjs",
+    "fetch:artworks": "node scripts/fetch-gentou-artworks.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { BookOpen, ChevronLeft, ChevronRight, Orbit, Pause, Play, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { ArtworkCard } from '../../components/gentou/ArtworkCard'
 import { GentouMotifChips, GentouMotifGraph, GentouMotifInfo, SharedMotifBadge } from '../../components/gentou/GentouMotifPanel'
 import { LanternPlate } from '../../components/gentou/LanternPlate'
 import { InstrumentalMark, pad2, PlateLabel, ReleaseBadge } from '../../components/gentou/PlateLabel'
@@ -302,6 +303,7 @@ function ExhibitRight({ song }: { song: GentouSong }) {
   const inters = gentouIntertextsBySong(song.id)
   return (
     <div className="space-y-6">
+      <ArtworkCard songId={song.id} />
       {works.length ? works.map((w) => <LiteraryCard key={w.id} work={w} />) : <ChapterContext song={song} />}
       {inters.length > 0 && (
         <div>

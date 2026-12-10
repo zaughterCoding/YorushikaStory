@@ -7,6 +7,7 @@
 import type {
   BaseSong,
   GentouChapter,
+  GentouArtwork,
   GentouSong,
   Intertextuality,
   Letter,
@@ -32,6 +33,7 @@ import gentouSongsJson from './arcs/gentou/songs.json'
 import gentouLiteraryJson from './arcs/gentou/literaryWorks.json'
 import gentouIntertextJson from './arcs/gentou/intertextuality.json'
 import gentouMotifsJson from './arcs/gentou/motifs.json'
+import gentouArtworksJson from './arcs/gentou/artworks.json'
 
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]))
 
@@ -112,6 +114,12 @@ export const gentouSharedMotifParts: ReadonlyMap<string, string[]> = new Map(
 export const gentouSharedMotifIds: ReadonlySet<string> = new Set(gentouSharedMotifParts.keys())
 
 /** 某曲目对应的文学原著档案 */
+/** 每首曲目对应的名画（本地 WebP） */
+export const gentouArtworks = gentouArtworksJson as GentouArtwork[]
+export const gentouArtworkBySong: ReadonlyMap<string, GentouArtwork> = new Map(gentouArtworks.map((a) => [a.songId, a]))
+/** 名画本地地址：BASE_URL 在 GitHub Pages（base: './'）与本地开发下都正确 */
+export const artworkSrc = (a: GentouArtwork) => (a.image ? `${import.meta.env.BASE_URL}${a.image.replace(/^\/+/, '')}` : null)
+
 export const gentouLiteraryWorksBySong = (songId: string) =>
   gentouLiteraryWorks.filter((w) => w.relatedSongIds.includes(songId))
 

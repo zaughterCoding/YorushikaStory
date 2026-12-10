@@ -484,6 +484,35 @@ if (Object.values(p4).every(Boolean)) {
   const litCovered = new Set(p4.inters.map((i) => i.literature?.literaryWorkId).filter(Boolean))
   for (const w of p4.works) if (!litCovered.has(w.id)) warn(`[覆盖] 原著 ${w.id} 未被任何互文条目引用`)
 
+  // Part 4 名画对照（存在时才检查）：每曲恰好一幅、本地 WebP 落地、禁止外链
+  const gArts = load('artworks.json', P4_DIR)
+  if (gArts) {
+    const T = F('artworks.json')
+    const seenArt = new Set()
+    for (const a of gArts) {
+      const s = gSong.get(a.songId)
+      if (!s) err(`[${T}] songId ${a.songId} 在 songs.json 中不存在（断链）`)
+      else if (s.titleJa !== a.titleJa) err(`[${T}] ${a.songId}.titleJa「${a.titleJa}」与 songs.json「${s.titleJa}」不一致`)
+      if (seenArt.has(a.songId)) err(`[${T}] ${a.songId} 重复`)
+      seenArt.add(a.songId)
+      for (const k of ['artworkTitleZh', 'artworkTitleOriginal', 'artistZh', 'artistOriginal', 'year', 'wikimediaFile', 'curatorialNoteZh'])
+        if (typeof a[k] !== 'string' || !a[k].trim()) err(`[${T}] ${a.songId}.${k} 为空`)
+      if (!['painting', 'ukiyoe'].includes(a.sourceType)) err(`[${T}] ${a.songId}.sourceType 非法：${a.sourceType}`)
+      if (!['Public Domain', 'CC0'].includes(a.license)) err(`[${T}] ${a.songId}.license 须为 Public Domain / CC0，实际 ${a.license}`)
+      if (!/^File:/.test(a.wikimediaFile ?? '')) err(`[${T}] ${a.songId}.wikimediaFile 须以 File: 开头`)
+      if (a.image === null || a.image === undefined) warn(`[${T}] ${a.songId} 尚无本地图片（运行 npm run fetch:artworks）`)
+      else if (!/^images\/arcs\/gentou\/artworks\/song-gentou-\d{2}\.webp$/.test(a.image)) err(`[${T}] ${a.songId}.image 应为 images/arcs/gentou/artworks/<songId>.webp（禁止外链），实际 ${JSON.stringify(a.image)}`)
+      else {
+        const file = join(PUBLIC_DIR, a.image)
+        if (!existsSync(file)) err(`[${T}] ${a.songId}.image → public/${a.image} 文件不存在`)
+        else if (statSync(file).size > 400 * 1024) warn(`[${T}] ${a.songId} 名画 ${(statSync(file).size / 1024).toFixed(0)}KB，超过 400KB`)
+        if (!(a.imageWidth > 0 && a.imageHeight > 0)) err(`[${T}] ${a.songId} 缺少 imageWidth / imageHeight`)
+      }
+    }
+    for (const id of gSong.keys()) if (!seenArt.has(id)) warn(`[${T}] 曲目 ${id} 尚无名画对照`)
+    infos.push(`Part 4 名画对照：${gArts.length} 幅（本地图片 ${gArts.filter((a) => a.image).length}）`)
+  }
+
   // Part 4 策展人导览（存在时才检查）
   const gTourFile = join(P4_DIR, 'tourStops.ts')
   if (existsSync(gTourFile)) {

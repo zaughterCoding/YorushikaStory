@@ -57,5 +57,35 @@ export interface LiteraryWork {
   motifIds: string[]
 }
 
+/** 名画对照的作品类别：西洋绘画 / 浮世绘与新版画 */
+export type ArtworkSourceType = 'painting' | 'ukiyoe'
+
+/**
+ * 每首曲目对应的一幅真实存世名画（公有领域 / CC0）。
+ * 图片由 scripts/fetch-gentou-artworks.mjs 从 Wikimedia Commons 下载并压缩为本地 WebP，网站不外链。
+ */
+export interface GentouArtwork {
+  songId: string
+  titleJa: string
+  artworkTitleZh: string
+  artworkTitleOriginal: string
+  artistZh: string
+  artistOriginal: string
+  year: string
+  sourceType: ArtworkSourceType
+  /** Commons 文件页标题（File:…） */
+  wikimediaFile: string
+  /** Commons 文件页，仅作出处说明 */
+  sourceUrl: string
+  /** 文件缺失时的检索词（srnamespace=6） */
+  fallbackQuery: string
+  license: 'Public Domain' | 'CC0'
+  curatorialNoteZh: string
+  /** public/ 下的本地 WebP 相对路径；抓取失败时为 null */
+  image: string | null
+  imageWidth?: number
+  imageHeight?: number
+}
+
 /** Part 4 展厅的三个子视图：画廊漫游 / 文学书架 / 画集图鉴 */
 export type GentouViewId = 'gallery' | 'library' | 'catalogue'
