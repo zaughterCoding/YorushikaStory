@@ -263,6 +263,61 @@
   --tape: #0d1015;
 }
 
+/* ===== Part 1 · 夏草与败犬：<html data-arc="natsukusa"> =====
+ * 亮色「七月透光看片台」：晴空雾白底 × 玻璃透光反转片框；Roll 01 晴空夏青、Roll 02 夕阳暖橘
+ * 深色「夏夜放映室」：夏夜蓝黑 × 暖白字；Roll 01 发光天青、Roll 02 暖放映橘
+ * 语义位：amy = Roll 01（夏草）、elma = Roll 02（負け犬）
+ */
+:root[data-arc='natsukusa'] {
+  --color-abyss: #f3f9fc;
+  --color-deep: #fbfdfe;
+  --color-tide: #eaf4fa;
+  --color-mist: #5f7384;
+  --color-foam: #1b2b38;
+  --color-veil: #13212d;
+  --color-parchment: #f7fbfd;
+  --color-parchment-ink: #1b2b38;
+  --color-amy: #1e88b5;
+  --color-elma: #d96b38;
+  --color-both: #6a8aa0;
+  --color-accent: #1e88b5;
+  --color-on-accent: #ffffff;
+  --graph-link: #b4cad8;
+  --graph-pill: rgb(251 253 254 / 0.95);
+  --graph-pill-stroke: rgb(30 136 181 / 0.35);
+  --roll-01: #1e88b5;
+  --roll-02: #d96b38;
+  /* 胶片片基（反转片橙棕片基在亮色下用冷灰蓝，像看片台上的透光片） */
+  --film-base: #22313d;
+  --film-edge: #f3f9fc;
+  --film-code: #f4c46b;
+  --lightbox: #ffffff;
+}
+:root[data-theme='dark'][data-arc='natsukusa'] {
+  --color-abyss: #0b121c;
+  --color-deep: #131d2b;
+  --color-tide: #1a2738;
+  --color-mist: #8ea3b8;
+  --color-foam: #e3ecf4;
+  --color-veil: #ffffff;
+  --color-parchment: #16212f;
+  --color-parchment-ink: #e3ecf4;
+  --color-amy: #58c4e8;
+  --color-elma: #f09458;
+  --color-both: #a9bfd2;
+  --color-accent: #58c4e8;
+  --color-on-accent: #0b121c;
+  --graph-link: #2c3e52;
+  --graph-pill: rgb(19 29 43 / 0.92);
+  --graph-pill-stroke: rgb(88 196 232 / 0.4);
+  --roll-01: #58c4e8;
+  --roll-02: #f09458;
+  --film-base: #05080d;
+  --film-edge: #0b121c;
+  --film-code: #f09458;
+  --lightbox: #1a2738;
+}
+
 /* 幻灯画框：投映中的光影层缓慢呼吸 / 漂移；指示灯轻脉动 */
 @keyframes lantern-breathe {
   0% { opacity: 0.82; transform: translate(0, 0) scale(1); }
@@ -345,6 +400,13 @@
   }
   [data-theme='dark'][data-arc='nininshou'] .glass-panel {
     @apply border-white/[0.08] bg-[#1a2029]/75 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.7)];
+  }
+  /* Part 1：亮色面板是看片台上的磨砂玻璃，深色是放映室里的夜蓝玻璃 */
+  [data-arc='natsukusa'] .glass-panel {
+    @apply border-[#d6e7f1] bg-[#fbfdfe]/80 shadow-[0_10px_40px_-18px_rgba(30,90,130,0.25)];
+  }
+  [data-theme='dark'][data-arc='natsukusa'] .glass-panel {
+    @apply border-white/[0.08] bg-[#131d2b]/70 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.75)];
   }
   /*
    * 日式 400 字原稿纸：20 × 20 方格（每格 --genko-cell），格与格之间留细行距；

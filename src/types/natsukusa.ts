@@ -48,3 +48,6 @@ export interface NatsuScene {
   relatedSongIds: string[]
   futureEcho: NatsuFutureEcho | null
 }
+
+/** Part 1 展厅的三个子视图：胶片放映 / 意象萌芽 / 双专胶卷 */
+export type NatsuViewId = 'projector' | 'origins' | 'rolls'

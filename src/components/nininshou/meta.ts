@@ -2,6 +2,7 @@
 import { allSongById } from '../../data'
 import { useArchiveStore } from '../../store/useArchiveStore'
 import { useGentouStore } from '../../store/useGentouStore'
+import { useNatsuStore } from '../../store/useNatsuStore'
 import { useNininStore } from '../../store/useNininStore'
 import { usePlagiarismStore } from '../../store/usePlagiarismStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
@@ -33,6 +34,7 @@ export function jumpToArcSong(songId: string) {
   else if (s.arc === 'plagiarism') usePlagiarismStore.getState().focusSong(songId)
   else if (s.arc === 'gentou') useGentouStore.getState().showInGallery(songId)
   else if (s.arc === 'nininshou') useNininStore.getState().focusSong(songId)
+  else if (s.arc === 'natsukusa') useNatsuStore.getState().showInProjector(songId)
   if (s.arc !== 'nininshou') useRouteStore.getState().enterArc(s.arc)
   const { tracks, loadedSongId, playSong } = usePlayerStore.getState()
   if (tracks[songId] && loadedSongId !== songId) void playSong(songId)
