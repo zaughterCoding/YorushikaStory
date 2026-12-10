@@ -187,7 +187,7 @@
 :root[data-arc='nininshou'] {
   --color-abyss: #faf8f2;
   --color-deep: #fdfcf8;
-  --color-tide: #f3efe4;
+  --color-tide: #f4efe6;
   --color-mist: #66707b;
   --color-foam: #1f2a36;
   --color-veil: #1f2a36;
@@ -203,11 +203,27 @@
   --graph-pill-stroke: rgb(61 107 94 / 0.35);
   --redpen: #c83e37;
   --inkgreen: #3d6b5e;
-  --genko-line: rgb(61 107 94 / 0.13);
+  --genko-line: rgb(130 154 141 / 0.12);
+  --genko-frame: rgb(130 154 141 / 0.42);
   --genko-fold: rgb(200 62 55 / 0.22);
   --genko-paper: #fdfbf5;
   --envelope: #efe6d2;
   --envelope-edge: #d9ccb0;
+  /* 茶封筒（牛皮纸）× 木制信箱 × 黄铜 */
+  --kraft: #c9a075;
+  --kraft-deep: #b88e62;
+  --kraft-light: #dcbb91;
+  --kraft-ink: #4a3423;
+  --kraft-shadow: rgb(92 62 32 / 0.35);
+  --mailbox: #6b4a31;
+  --mailbox-slot: #efe5d3;
+  --brass: #b8913f;
+  --brass-hi: #ecd28c;
+  --ink-blue: #1f2a36;
+  --redpen-2: #d44a3f;
+  --card-stock: #f6efdf;
+  --card-rule: rgb(200 62 55 / 0.28);
+  --tape: #2a2e35;
 }
 :root[data-theme='dark'][data-arc='nininshou'] {
   --color-abyss: #11151b;
@@ -229,10 +245,25 @@
   --redpen: #e86a63;
   --inkgreen: #7fb3a2;
   --genko-line: rgb(214 196 168 / 0.07);
+  --genko-frame: rgb(214 196 168 / 0.22);
   --genko-fold: rgb(232 106 99 / 0.18);
   --genko-paper: #1b212a;
   --envelope: #262d38;
   --envelope-edge: #36404d;
+  --kraft: #7a5d3f;
+  --kraft-deep: #654b31;
+  --kraft-light: #8c6c4a;
+  --kraft-ink: #f1e3cc;
+  --kraft-shadow: rgb(0 0 0 / 0.55);
+  --mailbox: #2a2019;
+  --mailbox-slot: #171c23;
+  --brass: #a8843e;
+  --brass-hi: #d9bd78;
+  --ink-blue: #e7e2d7;
+  --redpen-2: #f07a70;
+  --card-stock: #232a33;
+  --card-rule: rgb(232 106 99 / 0.22);
+  --tape: #0d1015;
 }
 
 /* 幻灯画框：投映中的光影层缓慢呼吸 / 漂移；指示灯轻脉动 */
@@ -257,7 +288,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .lantern-playing .lantern-light,
-  .lantern-lamp {
+  .lantern-lamp,
+  .reel-spin {
     animation: none;
   }
 }
@@ -330,7 +362,7 @@
       repeating-linear-gradient(90deg, var(--genko-line) 0 1px, transparent 1px var(--genko-cell)),
       repeating-linear-gradient(180deg, var(--genko-line) 0 1px, transparent 1px var(--genko-cell));
     background-position: center top, 18px 18px, 18px 18px;
-    border: 1px solid color-mix(in oklab, var(--inkgreen) 22%, transparent);
+    border: 1px solid var(--genko-frame);
     box-shadow:
       0 1px 0 rgb(255 255 255 / 0.8) inset,
       0 18px 40px -22px rgb(31 42 54 / 0.4),
@@ -345,6 +377,83 @@
     .genko-paper {
       --genko-cell: 22px;
     }
+  }
+  /* 纸张褶皱：细噪点纤维 + 两道斜向折痕的明暗（叠在 .genko-paper / 茶封筒之上，不挡交互） */
+  .paper-crease::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-[inherit];
+    background:
+      linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.18) 39.5%, rgb(0 0 0 / 0.025) 41%, transparent 43%),
+      linear-gradient(64deg, transparent 70%, rgb(0 0 0 / 0.02) 71.5%, rgb(255 255 255 / 0.15) 72.5%, transparent 74%),
+      radial-gradient(ellipse at 100% 100%, rgb(150 110 60 / 0.08), transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+  [data-theme='dark'] .paper-crease::after {
+    mix-blend-mode: screen;
+    opacity: 0.2;
+  }
+  /* 茶封筒：牛皮纸底色 + 纤维 + 横向纸纹 */
+  .kraft {
+    background-color: var(--kraft);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .12' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23f)'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, var(--kraft-light), var(--kraft) 40%, var(--kraft-deep));
+    color: var(--kraft-ink);
+  }
+  /* 木制信箱卡槽 */
+  .mailbox {
+    background:
+      repeating-linear-gradient(92deg, rgb(255 255 255 / 0.04) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg, color-mix(in oklab, var(--mailbox) 88%, white), var(--mailbox));
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.12),
+      inset 0 -3px 8px rgb(0 0 0 / 0.35),
+      0 18px 40px -20px rgb(40 24 12 / 0.55);
+  }
+  /* 借阅卡：厚卡纸 + 横格 + 左侧朱线 */
+  .library-card {
+    @apply relative rounded-[3px] text-foam;
+    background-color: var(--card-stock);
+    background-image:
+      linear-gradient(90deg, transparent 46px, var(--card-rule) 46px, var(--card-rule) 47px, transparent 47px),
+      repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in oklab, var(--inkgreen) 18%, transparent) 27px 28px);
+    background-position: 0 0, 0 52px;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.7) inset,
+      0 14px 30px -18px rgb(31 42 54 / 0.45),
+      0 2px 4px -2px rgb(31 42 54 / 0.15);
+  }
+  @media (max-width: 639px) {
+    .library-card {
+      background-image:
+        linear-gradient(90deg, transparent 40px, var(--card-rule) 40px, var(--card-rule) 41px, transparent 41px),
+        repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in oklab, var(--inkgreen) 18%, transparent) 27px 28px);
+    }
+  }
+  [data-theme='dark'] .library-card {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05) inset, 0 18px 36px -18px rgb(0 0 0 / 0.8);
+  }
+  /* 钢笔手写（蓝黑墨水） */
+  .ink-hand {
+    font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif;
+  }
+  /* 朱砂印章：方形双框、略带晕染 */
+  .seal {
+    @apply inline-grid place-items-center font-serif font-bold leading-none;
+    color: var(--redpen);
+    border: 2px solid currentColor;
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--redpen) 6%, transparent);
+    filter: drop-shadow(0 0 0.5px currentColor);
+  }
+  @keyframes reel-spin {
+    to { transform: rotate(360deg); }
+  }
+  .reel-spin {
+    animation: reel-spin 2.4s linear infinite;
   }
   /* 红笔圈注：被先生圈出的原句（朱砂描边 + 手写感的不规则圆角） */
   .redpen-mark {

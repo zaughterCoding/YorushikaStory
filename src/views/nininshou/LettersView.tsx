@@ -4,7 +4,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Mail, Network, PanelRightClose } from 'lucide-react'
 import { ActFilterBar, EnvelopeList } from '../../components/nininshou/EnvelopeList'
-import { IntertextCard } from '../../components/nininshou/IntertextCard'
+import { CitationCard } from '../../components/nininshou/CitationCard'
 import { ManuscriptPaper } from '../../components/nininshou/ManuscriptPaper'
 import { NininMotifChips, NininMotifGraph, NininMotifInfo } from '../../components/nininshou/NininMotifPanel'
 import { nininIntertextsByLetter, nininLetterById, nininLetters } from '../../data'
@@ -21,23 +21,15 @@ function DesktopLetters() {
   const motifOpen = useNininStore((s) => s.motifPanelOpen)
   return (
     <div
-      className={`grid items-start gap-5 md:grid-cols-[240px_minmax(0,1fr)] ${
+      className={`grid items-start gap-5 md:grid-cols-[264px_minmax(0,1fr)] ${
         motifOpen
-          ? 'lg:grid-cols-[240px_minmax(0,1fr)_360px] xl:grid-cols-[280px_minmax(0,1fr)_420px]'
-          : 'lg:grid-cols-[260px_minmax(0,1fr)_44px] xl:grid-cols-[280px_minmax(0,1fr)_44px]'
+          ? 'lg:grid-cols-[264px_minmax(0,1fr)_360px] xl:grid-cols-[300px_minmax(0,1fr)_420px]'
+          : 'lg:grid-cols-[276px_minmax(0,1fr)_44px] xl:grid-cols-[300px_minmax(0,1fr)_44px]'
       }`}
     >
-      <aside data-envelope-scroller className="glass-panel md:sticky md:top-4 md:max-h-[calc(100dvh-140px)] md:overflow-y-auto">
-        <div className="sticky top-0 z-10 border-b border-veil/10 bg-deep/80 px-4 pb-2.5 pt-4 backdrop-blur-md">
-          <p className="flex items-center gap-1.5 font-serif text-[15px] text-foam">
-            <Mail className="size-4 text-[var(--redpen)]" /> 书简队列
-            <span className="ml-auto text-[11px] text-mist">{nininLetters.length} 封往来</span>
-          </p>
-          <div className="mt-2">
-            <ActFilterBar />
-          </div>
-        </div>
-        <div className="p-3">
+      <aside data-envelope-scroller className="mailbox rounded-md md:sticky md:top-4 md:max-h-[calc(100dvh-140px)] md:overflow-y-auto">
+        <MailboxHeader />
+        <div className="mx-2 mb-2 rounded-[3px] bg-black/20 p-2.5 shadow-[inset_0_3px_8px_rgb(0_0_0/0.4)]">
           <EnvelopeList />
         </div>
       </aside>
@@ -45,6 +37,23 @@ function DesktopLetters() {
       <ReadingColumn />
 
       <MotifColumn />
+    </div>
+  )
+}
+
+/** 木信箱的檐板：投信口 + 幕次筛选 */
+function MailboxHeader() {
+  return (
+    <div className="sticky top-0 z-10 px-3.5 pb-2.5 pt-3.5 mailbox">
+      <p className="flex items-center gap-1.5 font-serif text-[15px] text-[#f3e9d6]">
+        <Mail className="size-4 text-[var(--brass-hi)]" /> 茶封筒目次
+        <span className="ml-auto text-[11px] text-[#f3e9d6]/60">{nininLetters.length} 封往来</span>
+      </p>
+      {/* 投信口 */}
+      <div aria-hidden className="mx-auto mt-2 h-1.5 w-2/3 rounded-full bg-black/55 shadow-[0_1px_0_rgb(255_255_255/0.15)]" />
+      <div className="mt-2.5">
+        <ActFilterBar onWood />
+      </div>
     </div>
   )
 }
@@ -59,26 +68,28 @@ function ReadingColumn({ footer }: { footer?: React.ReactNode }) {
         <NininMotifChips />
       </div>
       <AnimatePresence mode="wait">
+        {/* 折叠展开：稿纸沿天头的折线向下摊开 */}
         <motion.div
           key={letter.id}
-          initial={{ opacity: 0, y: 10, rotate: -0.4 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformPerspective: 1400, transformOrigin: '50% 0%' }}
+          initial={{ opacity: 0, rotateX: -38, y: -6 }}
+          animate={{ opacity: 1, rotateX: 0, y: 0 }}
+          exit={{ opacity: 0, rotateX: 12, y: -4 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
           <ManuscriptPaper letter={letter} footer={footer} />
         </motion.div>
       </AnimatePresence>
 
       {inters.length > 0 && (
-        <section aria-label="关联考据">
-          <h3 className="mb-2.5 flex items-baseline gap-2 font-serif text-[15px] text-foam">
-            关联考据
-            <span className="text-xs text-mist">本封书简曲目涉及的文学引用与互文 · {inters.length} 条</span>
+        <section aria-label="引用与文学解题">
+          <h3 className="mb-1 flex flex-wrap items-baseline gap-x-2 font-serif text-[15px] text-foam">
+            引用与文学解题
+            <span className="text-xs text-mist">本封书简曲目涉及的文学引用与互文 · {inters.length} 张借阅卡</span>
           </h3>
-          <div className="grid gap-3 2xl:grid-cols-2">
-            {inters.map((i) => (
-              <IntertextCard key={i.id} inter={i} dense />
+          <div className="grid items-start gap-x-5 gap-y-4 xl:grid-cols-2">
+            {inters.map((i, n) => (
+              <CitationCard key={i.id} inter={i} index={n} />
             ))}
           </div>
         </section>
@@ -151,16 +162,16 @@ function MobileLetters() {
       {pane === 'read' ? (
         <ReadingColumn footer={<PageTurner />} />
       ) : (
-        <div className="glass-panel p-3">
-          <div className="mb-3">
-            <ActFilterBar />
-          </div>
+        <div className="mailbox overflow-hidden rounded-md">
+          <MailboxHeader />
+          <div className="mx-2 mb-2 rounded-[3px] bg-black/20 p-2.5 shadow-[inset_0_3px_8px_rgb(0_0_0/0.4)]">
           <EnvelopeList
             onOpen={() => {
               setPane('read')
               window.scrollTo({ top: 0 })
             }}
           />
+          </div>
         </div>
       )}
     </div>
