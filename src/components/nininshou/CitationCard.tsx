@@ -23,11 +23,8 @@ export function CitationCard({ inter, index }: { inter: Intertextuality; index: 
   return (
     <article className="library-card mt-5 px-6 pb-5 pt-5 max-sm:px-4" style={{ rotate: index % 2 ? '0.35deg' : '-0.3deg' }}>
       <PaperClip />
-      <span aria-hidden className="seal absolute right-12 top-4 size-8 rotate-[-8deg] text-[11px] opacity-60 [writing-mode:vertical-rl] max-sm:right-10">
-        {cross ? '回響' : SEAL_TEXT[inter.type] ?? '互文'}
-      </span>
 
-      <p className="flex flex-wrap items-center gap-2 pr-20 text-[10px] tracking-[0.2em] text-mist">
+      <p className="flex flex-wrap items-center gap-2 pr-12 text-[10px] tracking-[0.2em] text-mist">
         <span>{INTERTEXT_TYPE_LABEL[inter.type]}</span>
         {cross && (
           <span className="inline-flex items-center gap-1 text-[var(--redpen)]">
@@ -37,7 +34,7 @@ export function CitationCard({ inter, index }: { inter: Intertextuality; index: 
       </p>
 
       {/* 衬线大标题：《曲》× 作者《原典》 */}
-      <h4 className="mt-1.5 pr-16 font-serif text-[19px] font-semibold leading-snug text-[var(--ink-blue)]">
+      <h4 className="ink-hand mt-1.5 pr-12 text-[20px] leading-snug tracking-[0.03em] text-[var(--ink-blue)]">
         <span lang="ja">{songs.map(({ s }) => `《${s!.titleJa}》`).join('')}</span>
         {lit && (
           <>
@@ -81,7 +78,7 @@ export function CitationCard({ inter, index }: { inter: Intertextuality; index: 
             </p>
           )}
           {lit?.originalQuote && (
-            <p className="mt-1.5 font-serif text-[14px] leading-relaxed text-[var(--ink-blue)]">
+            <p className="ink-hand mt-1.5 text-[15px] leading-relaxed text-[var(--ink-blue)]">
               「<span className="underline decoration-[var(--redpen)]/70 decoration-wavy decoration-1 underline-offset-[5px]">{lit.originalQuote}</span>」
             </p>
           )}
@@ -95,7 +92,13 @@ export function CitationCard({ inter, index }: { inter: Intertextuality; index: 
         </div>
       )}
 
-      <p className="mt-3.5 text-[13.5px] leading-[1.9] text-[var(--ink-blue)]/85">{inter.analysisZh}</p>
+      <p className="mt-3.5 font-serif text-[13.5px] leading-[1.9] text-[var(--ink-blue)]/85">{inter.analysisZh}</p>
+      {/* 淡朱小印：落在卡片右下角的留白里，不压字 */}
+      <div className="mt-2 flex justify-end">
+        <span aria-hidden className="seal size-8 rotate-[-8deg] text-[11px] opacity-60 [writing-mode:vertical-rl]">
+          {cross ? '回響' : SEAL_TEXT[inter.type] ?? '互文'}
+        </span>
+      </div>
     </article>
   )
 }

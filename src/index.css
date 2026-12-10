@@ -489,8 +489,9 @@
     transform-origin: center;
   }
   /* 钢笔手写（蓝黑墨水） */
+  /* 少年原稿 / 信封字迹：霞鹜文楷（简繁日汉字）+ Klee One（假名）*/
   .ink-hand {
-    font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif;
+    font-family: 'LXGW WenKai Screen', 'Klee One', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
   }
   /* 朱砂印章：方形双框、略带晕染 */
   .seal {
@@ -520,9 +521,11 @@
     -webkit-box-decoration-break: clone;
   }
   /* 红笔批语字体：手写风（中文回退到楷体） */
+  /* 先生の朱筆：马善政毛笔行楷；马善政缺的假名 / 繁体由文楷补齐 */
   .redpen-hand {
-    font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif;
+    font-family: 'Ma Shan Zheng', 'LXGW WenKai Screen', 'Klee One', 'Kaiti SC', 'KaiTi', cursive;
     color: var(--redpen);
+    letter-spacing: 0.04em;
   }
   /* 文库本内页：米黄纸、细格线、版心留白 */
   .bunko-page {

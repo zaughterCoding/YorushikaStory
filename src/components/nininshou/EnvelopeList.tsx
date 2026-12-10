@@ -64,14 +64,14 @@ export function EnvelopeList({ onOpen }: { onOpen?: (id: string) => void }) {
     if (a.top < b.top + 110 || a.bottom > b.bottom) scroller.scrollBy({ top: a.top - b.top - b.height / 3, behavior: 'smooth' })
   }, [activeId, actFilter])
   return (
-    <div ref={rootRef} className="space-y-4">
+    <div ref={rootRef} className="space-y-2">
       {acts.map((act) => (
         <section key={act} aria-label={`第 ${NININ_ACT_LABEL[act].no} 幕`}>
-          <h3 className="mb-2 flex items-baseline gap-2 px-1 font-serif text-[11px] tracking-[0.2em] text-mist/80">
-            第{NININ_ACT_LABEL[act].no}幕<span className="opacity-80">{NININ_ACT_LABEL[act].zh}</span>
-            <span className="h-px flex-1 self-center bg-veil/10" />
+          {/* 幕次只留给读屏：信封像一叠真正叠放的信件那样连贯排列 */}
+          <h3 className="sr-only">
+            第{NININ_ACT_LABEL[act].no}幕 {NININ_ACT_LABEL[act].zh}
           </h3>
-          <ul className="space-y-2.5">
+          <ul className="space-y-2">
             {nininLetters
               .filter((l) => l.act === act)
               .map((l) => (
@@ -143,7 +143,7 @@ function KraftEnvelope({ letter: l, opened, onClick }: { letter: Correspondence;
       {/* 按钮默认把内容垂直居中；标题行固定贴在信封上缘 */}
       <span className="absolute inset-x-0 top-0 z-[2] flex items-start gap-3 px-3.5 pt-3">
         <span className="min-w-0 flex-1">
-          <span className="ink-hand block truncate text-[15.5px] leading-tight">
+          <span className="ink-hand block truncate text-[16px] leading-tight tracking-[0.03em]">
             封筒{kanjiNo(l.order)}
             <span className="mx-1.5 opacity-45">|</span>
             <span lang="ja">{first?.titleJa ?? l.titleJa}</span>

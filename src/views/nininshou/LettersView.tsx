@@ -23,8 +23,8 @@ function DesktopLetters() {
     <div
       className={`grid items-start gap-5 md:grid-cols-[264px_minmax(0,1fr)] ${
         motifOpen
-          ? 'lg:grid-cols-[264px_minmax(0,1fr)_360px] xl:grid-cols-[300px_minmax(0,1fr)_420px]'
-          : 'lg:grid-cols-[276px_minmax(0,1fr)_44px] xl:grid-cols-[300px_minmax(0,1fr)_44px]'
+          ? 'lg:grid-cols-[264px_minmax(0,1fr)_360px] xl:grid-cols-[280px_minmax(0,1fr)_420px]'
+          : 'lg:grid-cols-[276px_minmax(0,1fr)_44px] xl:grid-cols-[280px_minmax(0,1fr)_44px]'
       }`}
     >
       <aside data-envelope-scroller className="linen-panel md:sticky md:top-4 md:max-h-[calc(100dvh-140px)] md:overflow-y-auto">
