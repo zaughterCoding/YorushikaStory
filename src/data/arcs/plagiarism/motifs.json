@@ -107,7 +107,7 @@
     {
       "id": "motif-memory",
       "labelJa": "記憶",
-      "labelZh": "记忆",
+      "labelZh": "记忆与遗忘",
       "category": "emotion",
       "descriptionZh": "既想用炸弹彻底抹除、却又在幼年期钢琴声与花香中死死紧握的矛盾锚点。",
       "weight": 9
@@ -115,7 +115,7 @@
     {
       "id": "motif-journey",
       "labelJa": "旅・逃亡",
-      "labelZh": "游荡与逃亡",
+      "labelZh": "旅途与逃亡",
       "category": "concept",
       "descriptionZh": "从十八岁离家出走、孤身夜行到厌世后的出逃妄想，勾勒出男主角始终无处归属的漂泊轨迹。",
       "weight": 6

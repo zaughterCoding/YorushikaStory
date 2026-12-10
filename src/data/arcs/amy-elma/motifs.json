@@ -83,7 +83,7 @@
     {
       "id": "motif-imitation",
       "labelJa": "模倣",
-      "labelZh": "模仿",
+      "labelZh": "模仿与复制",
       "category": "concept",
       "descriptionZh": "源自王尔德美学的核心命题，艾尔玛通过模仿艾米的足迹与旋律，最终孕育出真实的自我。",
       "weight": 8
@@ -91,7 +91,7 @@
     {
       "id": "motif-journey",
       "labelJa": "旅",
-      "labelZh": "旅程与行走",
+      "labelZh": "旅途与逃亡",
       "category": "concept",
       "descriptionZh": "跨越斯德哥尔摩、维斯比、隆德与延雪平的双重空间轨迹，既是逃离也是追寻。",
       "weight": 9

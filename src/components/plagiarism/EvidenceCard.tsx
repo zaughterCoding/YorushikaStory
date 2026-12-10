@@ -122,7 +122,7 @@ function LiteratureNote({ src }: { src: LiteratureSource }) {
   return (
     <div className="bunko-page mt-3 px-4 py-3">
       <p className="flex items-center gap-1.5 text-[11px] tracking-widest text-parchment-ink/60">
-        <BookOpen className="size-3.5" /> 文学原型 · {src.author}《{src.workTitle.replace(/^《|》$/g, '')}》
+        <BookOpen className="size-3.5" /> 文学原型 · {src.author} · {src.workTitle}
       </p>
       <blockquote className="mt-1.5 border-l-2 border-parchment-ink/25 pl-3 font-serif text-[13px] leading-relaxed text-parchment-ink/90">「{src.originalQuote}」</blockquote>
       <p className="mt-2 text-xs leading-relaxed text-parchment-ink/75">{src.connectionZh}</p>

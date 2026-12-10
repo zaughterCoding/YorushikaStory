@@ -116,7 +116,7 @@
     "motifIds": ["motif-flower", "motif-loss", "motif-memory", "motif-ghost"],
     "bilibiliBvid": null,
     "youtubeId": null,
-    "relatedSongIds": ["song-tousaku-14", "song-sousaku-05"]
+    "relatedSongIds": ["song-tousaku-14", "song-sousaku-05", "song-tousaku-06"]
   },
   {
     "id": "song-tousaku-08",
@@ -150,7 +150,7 @@
     "motifIds": ["motif-theft", "motif-music", "motif-moonlight", "motif-loss", "motif-art"],
     "bilibiliBvid": null,
     "youtubeId": "CS4f3jawFxY",
-    "relatedSongIds": ["song-tousaku-01", "song-tousaku-06", "song-sousaku-03"]
+    "relatedSongIds": ["song-tousaku-01", "song-tousaku-06", "song-sousaku-03", "song-tousaku-03", "song-tousaku-08", "song-tousaku-10"]
   },
   {
     "id": "song-tousaku-10",
@@ -218,7 +218,7 @@
     "motifIds": ["motif-night", "motif-memory", "motif-journey", "motif-summer"],
     "bilibiliBvid": null,
     "youtubeId": "MH5noJJfqDY",
-    "relatedSongIds": ["song-tousaku-12", "song-tousaku-14", "song-sousaku-05"]
+    "relatedSongIds": ["song-tousaku-12", "song-tousaku-14", "song-sousaku-05", "song-tousaku-11"]
   },
   {
     "id": "song-tousaku-14",
@@ -235,7 +235,7 @@
     "motifIds": ["motif-flower", "motif-ghost", "motif-summer", "motif-memory", "motif-loss"],
     "bilibiliBvid": null,
     "youtubeId": "9lVPAWLWtWc",
-    "relatedSongIds": ["song-tousaku-07", "song-tousaku-13", "song-sousaku-02"]
+    "relatedSongIds": ["song-tousaku-07", "song-tousaku-13", "song-sousaku-02", "song-tousaku-12"]
   },
   {
     "id": "song-sousaku-01",

@@ -238,6 +238,8 @@ if (Object.values(p3).every(Boolean)) {
     for (const id of s.relatedSongIds ?? []) {
       ref(f, s.id, 'relatedSongIds', id, pSong, F('songs.json'))
       if (id === s.id) err(`[${f}] ${s.id}.relatedSongIds 指向自身`)
+      const o = pSong.get(id)
+      if (o && !(o.relatedSongIds ?? []).includes(s.id)) warn(`[双向] ${s.id}.relatedSongIds 含 ${id}，但 ${id}.relatedSongIds 未回指`)
     }
   }
   for (const side of ['A', 'B']) {
@@ -301,10 +303,11 @@ if (Object.values(p3).every(Boolean)) {
   for (const m of p3.motifs.nodes) if (!pLinked.has(m.id)) warn(`[${f}] 意象 ${m.id} 是孤立节点`)
   const pUsed = new Set([...p3.songs.flatMap((s) => s.motifIds), ...p3.inters.flatMap((i) => i.motifIds)])
   for (const m of p3.motifs.nodes) if (!pUsed.has(m.id)) warn(`[覆盖] Part 3 意象 ${m.id} 未被任何曲目/互文引用`)
-  // 同 id 意象跨篇章共享：两边的中文名应一致，否则「跨篇章共通意象」会显示两个名字
+  // 同 id 意象跨篇章共享：两边的名字应一致（descriptionZh 可各自不同），否则「跨篇章共通意象」会显示两个名字
   for (const m of p3.motifs.nodes) {
     const p2 = motifMap.get(m.id)
-    if (p2 && p2.labelZh !== m.labelZh) infos.push(`共通意象 ${m.id}：Part 2「${p2.labelZh}」/ Part 3「${m.labelZh}」`)
+    if (p2 && p2.labelZh !== m.labelZh) warn(`[共通意象] ${m.id} 中文名不一致：Part 2「${p2.labelZh}」/ Part 3「${m.labelZh}」`)
+    if (p2 && p2.labelJa !== m.labelJa) infos.push(`共通意象 ${m.id} 日文名不同：Part 2「${p2.labelJa}」/ Part 3「${m.labelJa}」`)
   }
 
   // Part 3 导览脚本（存在时才检查）
@@ -335,10 +338,8 @@ if (Object.values(p3).every(Boolean)) {
     infos.push(`Part 3 导览脚本：${blocks.length / 2} 站`)
   }
 
-  const noMedia = p3.songs.filter((s) => !s.bilibiliBvid && !s.youtubeId)
   infos.push(
     `Part 3：songs ${p3.songs.length}（A ${p3.songs.filter((s) => s.side === 'A').length} / B ${p3.songs.filter((s) => s.side === 'B').length}）· chapters ${p3.chapters.length} · intertextuality ${p3.inters.length} · motifs ${p3.motifs.nodes.length} nodes / ${p3.motifs.links.length} links`,
-    `Part 3 bilibiliBvid 覆盖：${p3.songs.filter((s) => s.bilibiliBvid).length}/${p3.songs.length}；既无 B 站也无 YouTube 的 ${noMedia.length} 首只显示「B 站搜索」`,
     `Part 3 与 Part 2 共享意象：${p3.motifs.nodes.filter((m) => motifMap.has(m.id)).map((m) => m.id).join(', ')}`,
   )
 }
