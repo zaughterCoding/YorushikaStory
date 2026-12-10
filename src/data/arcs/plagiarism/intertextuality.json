@@ -9,7 +9,8 @@
         "songId": "song-tousaku-09",
         "lyricJa": "音楽を盗む。まだ足りない",
         "lyricZh": "窃取音乐，还远远不够",
-        "timestampSec": 54
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-tousaku-01",
@@ -93,7 +94,8 @@
         "songId": "song-tousaku-10",
         "lyricJa": "他人に優しい世間にこの歯が浮くような",
         "lyricZh": "对他人故作温柔的世间，令人齿冷发酸",
-        "timestampSec": 48
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
@@ -116,14 +118,15 @@
         "songId": "song-tousaku-06",
         "lyricJa": "僕もただのレプリカント、心なんてない",
         "lyricZh": "我也不过是个复制人，根本没有心",
-        "timestampSec": 66
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
     "literature": {
       "author": "菲利普·K·迪克",
       "workTitle": "《仿生人会梦见电子羊吗？》（及改编电影《银翼杀手》）",
-      "originalQuote": "仿生人与人类唯一的区别在于共情能力，但若记忆与痛苦皆可植入，真实又在何处？",
+      "originalQuote": null,
       "connectionZh": "“Replicant（复制人）”直接源自《银翼杀手》设定，隐喻丧妻后丧失共情能力、只能靠拼凑他人情感与旋律维生的男主角。"
     },
     "analysisZh": "失去妻子后，男主角觉得自己彻底变成了一具没有真实情感的仿生空壳。他在疾走的吉他声里不断质问：如果连爱意、悲伤与艺术作品都能被精准模仿复制，那么“原创”与“盗作”、“人类”与“复制人”之间究竟还剩下什么界线？",
@@ -139,20 +142,22 @@
         "songId": "song-tousaku-09",
         "lyricJa": "僕はただ壊したかっただけだ",
         "lyricZh": "我不过是想要将其毁掉罢了",
-        "timestampSec": 132
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-tousaku-02",
         "lyricJa": "昼鳶、誰もいない部屋",
         "lyricZh": "昼鸢，潜入空无一人的房间",
-        "timestampSec": 38
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
     "literature": {
       "author": "费奥多尔·陀思妥耶夫斯基",
       "workTitle": "《罪与罚》",
-      "originalQuote": "人往往在理智上为自己的越界辩护，灵魂深处却在渴求一场彻底的惩罚与告白。",
+      "originalQuote": null,
       "connectionZh": "男主角从空巢行窃到公开自白音乐抄袭的心理轨迹，与拉斯科尔尼科夫在傲慢辩护、精神煎熬与主动自首之间的撕裂如出一辙。"
     },
     "analysisZh": "音乐小偷在小说与专辑中反复用冷酷逻辑合理化自己的窃取行为，看似玩世不恭，实则每一步都在将自己推向众叛亲离的悬崖。直到在专访中亲手引爆真相，这场长达数年的“盗作”才显露出它渴望被审判、被毁灭的悲剧内核。",
@@ -168,14 +173,15 @@
         "songId": "song-tousaku-03",
         "lyricJa": "愛を売る、安っぽい春をひさぐ",
         "lyricZh": "兜售爱意，出卖廉价的春色",
-        "timestampSec": 58
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
     "literature": {
       "author": "太宰治",
       "workTitle": "《人间失格》",
-      "originalQuote": "我一生都在用滑稽的表演讨好世人，内心却对这种出卖感到彻骨的羞耻。",
+      "originalQuote": null,
       "connectionZh": "男主角明知听众沉迷的是虚浮包装，却仍像卖春般不断生产迎合市场的甜腻赝品，展现出太宰治式的深层自厌与冷眼旁观。"
     },
     "analysisZh": "“春ひさぎ”在古日语中指代风月交易，n-buna 将其尖锐地转喻为商业音乐工业里的灵魂贩卖。轻佻摇摆的节拍与刻薄自嘲的歌词形成强烈反差，道尽创作者在名利场里既迎合掌声又鄙夷自我的双重扭曲。",
@@ -191,20 +197,22 @@
         "songId": "song-tousaku-04",
         "lyricJa": "もっと燃やして、何もかも吹き飛ばしてしまいたい",
         "lyricZh": "烧得更旺些吧，真想把一切都炸个粉碎",
-        "timestampSec": 70
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-tousaku-11",
         "lyricJa": "珈琲を飲んで、このまま逃亡しよう",
         "lyricZh": "喝完这杯咖啡，就这样一起逃亡吧",
-        "timestampSec": 46
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
     "literature": {
       "author": "芥川龙之介",
       "workTitle": "《齿轮》",
-      "originalQuote": "在无处可逃的焦躁与幻影夹击下，唯有毁灭或彻底消失似乎能换来片刻寂静。",
+      "originalQuote": null,
       "connectionZh": "从《爆弾魔》的暴烈爆破冲动到《逃亡》的微醺抽离，折射出近代日本文学中极度敏感者面对平庸现实时的窒息与逃逸心理。"
     },
     "analysisZh": "《爆弾魔》原本收录于早期迷你专，在《盗作》中经重新编曲录制后被赋予全新语境：它不再只是青春期躁动，而是音乐小偷在无法承受丧妻空洞与虚假掌声时，企图连同记忆与街道一并抹除的终极破坏冲动。",
@@ -220,14 +228,15 @@
         "songId": "song-tousaku-13",
         "lyricJa": "ねえ、このまま夜が来たら僕らどうなるんだろうね",
         "lyricZh": "呐，如果就这样步入黑夜，我们会变成什么样呢",
-        "timestampSec": 52
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
     "literature": {
       "author": "宫泽贤治",
       "workTitle": "《银河铁道之夜》",
-      "originalQuote": "列车驶入无垠黑夜，留下来的人只能在漫长铁道旁遥望早已远去的背影。",
+      "originalQuote": null,
       "connectionZh": "《夜行》以黄昏向黑夜过渡的火车站与长路意象，复现了宫泽贤治笔下“成长即离别、白昼终将沉入孤寂夜行”的透明哀愁。"
     },
     "analysisZh": "置身专辑倒叙终章的《夜行》，褪去了前半张的冷酷锋芒，回望男主角幼年与憧憬的大姐姐分别的黄昏。当光亮渐渐熄灭，时间化作永无止境的夜间行进，这也预示着他成年后在妻子离世时再次跌入无尽长夜的宿命。",
@@ -243,7 +252,8 @@
         "songId": "song-sousaku-04",
         "lyricJa": "風を食む、それだけでいい",
         "lyricZh": "以风为食，仅此便已足够",
-        "timestampSec": 62
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
@@ -266,20 +276,22 @@
         "songId": "song-tousaku-14",
         "lyricJa": "夏の匂いに君の亡霊を見る",
         "lyricZh": "在夏天的气息里看见你的亡灵",
-        "timestampSec": 68
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-sousaku-02",
         "lyricJa": "花吹雪をさらっていく春泥棒",
         "lyricZh": "卷走漫天樱花雪的春泥棒",
-        "timestampSec": 76
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
     "literature": {
       "author": "松尾芭蕉与日本俳句季语传统",
       "workTitle": "俳句“花吹雪”与无常美学",
-      "originalQuote": "樱花最美之时恰是随风飘零之刻，花瓣散落即生命的刻度。",
+      "originalQuote": null,
       "connectionZh": "n-buna 借用日本传统季语“花吹雪”与“物哀”无常观，把罪恶的“泥棒（小偷）”转化为吹落樱花的自然春风。"
     },
     "analysisZh": "两首曲目构成了 Part 3 最动人的季节接力。《花に亡霊》停留在无法走出的盛夏花影里追忆逝者；《春泥棒》则让季节流转至春天，把“偷窃”重新定义为带走花瓣与年岁的清风，让沉重的丧失感在生命自然更迭中获得温柔释怀。",
@@ -301,7 +313,8 @@
         "songId": "song-tousaku-09",
         "lyricJa": "僕は音楽を盗む",
         "lyricZh": "我窃取音乐",
-        "timestampSec": 50
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-sousaku-03",
@@ -325,13 +338,15 @@
         "songId": "song-tousaku-02",
         "lyricJa": "誰かの幸せを盗み見る昼鳶",
         "lyricZh": "窥窃他人幸福的昼鸢",
-        "timestampSec": 42
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-sousaku-01",
         "lyricJa": "強盗みたいに花束を奪って君にあげたい",
         "lyricZh": "想如强盗般抢来花束献给你",
-        "timestampSec": 58
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
@@ -349,19 +364,22 @@
         "songId": "song-tousaku-07",
         "lyricJa": "花の香りに騙されたまま、部屋に一人",
         "lyricZh": "仍沉溺在花香的骗局里，独守空房",
-        "timestampSec": 64
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-tousaku-14",
         "lyricJa": "もう忘れてしまったかな、夏の木陰",
         "lyricZh": "你已经忘掉了吧，夏日的树荫",
-        "timestampSec": 28
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-sousaku-05",
         "lyricJa": "嘘をついた月の下で、さよなら",
         "lyricZh": "在撒谎的月亮之下，道一声再见",
-        "timestampSec": 148
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
@@ -379,13 +397,15 @@
         "songId": "song-tousaku-09",
         "lyricJa": "胸に穴が空いたままだ、何を詰めても足りない",
         "lyricZh": "胸口依旧空了一洞，塞进什么都不够",
-        "timestampSec": 80
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-elma-09",
         "lyricJa": "心に穴が空いた、埋まらないまま",
         "lyricZh": "心中空了一洞，始终无法填满",
-        "timestampSec": 64
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,
@@ -403,13 +423,15 @@
         "songId": "song-tousaku-06",
         "lyricJa": "偽物ばかり並べて、本物を探している",
         "lyricZh": "摆满无数赝品，却仍在寻找真物",
-        "timestampSec": 90
+        "timestampSec": null,
+        "lyricVerified": false
       },
       {
         "songId": "song-daka-09",
         "lyricJa": "夜に紛れて偽物を書く",
         "lyricZh": "隐没在夜色中写下赝品",
-        "timestampSec": 52
+        "timestampSec": null,
+        "lyricVerified": false
       }
     ],
     "classicalMusic": null,

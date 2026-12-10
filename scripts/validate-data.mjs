@@ -80,7 +80,7 @@ const noBvid = songs.filter((s) => !s.bilibiliBvid)
 infos = [
   `bilibiliBvid 覆盖：${songs.length - noBvid.length}/${songs.length}，其余 ${noBvid.length} 首将回退为「B 站搜索」按钮`,
   `实景图覆盖：${locations.filter((l) => l.photo).length}/${locations.length}，其余显示「复古空白明信片」`,
-  `歌词切片待校对：${inters.flatMap((i) => i.references).filter((r) => r.lyricVerified === false).length} 处（见 src/data/arcs/amy-elma/LYRICS_CHECKLIST.md）`,
+  `Part 2 歌词切片待校对：${inters.flatMap((i) => i.references).filter((r) => r.lyricVerified === false).length} 处（见 src/data/arcs/amy-elma/LYRICS_CHECKLIST.md）`,
 ]
 
 // ---------- locations ----------
@@ -255,7 +255,8 @@ if (Object.values(p3).every(Boolean)) {
     if (c.arc !== 'plagiarism') err(`[${f}] ${c.id}.arc 应为 "plagiarism"`)
     enumCheck(f, c.id, 'side', c.side, ['A', 'B'])
     enumCheck(f, c.id, 'perspective', c.perspective, ['thief', 'narrator', 'boy'])
-    for (const k of ['eraLabel', 'titleJa', 'titleZh', 'excerptJa', 'summaryZh']) if (!c[k]) err(`[${f}] ${c.id}.${k} 为空`)
+    if (typeof c.excerptJa !== 'string') err(`[${f}] ${c.id}.excerptJa 应为字符串（无可核实原文时留空）`)
+    for (const k of ['eraLabel', 'titleJa', 'titleZh', 'summaryZh']) if (!c[k]) err(`[${f}] ${c.id}.${k} 为空`)
     for (const id of c.relatedSongIds ?? []) {
       ref(f, c.id, 'relatedSongIds', id, pSong, F('songs.json'))
       const s = pSong.get(id)
@@ -342,6 +343,7 @@ if (Object.values(p3).every(Boolean)) {
   }
 
   infos.push(
+    `Part 3 歌词切片待校对：${p3.inters.flatMap((i) => i.references).filter((r) => r.lyricVerified === false).length} 处（见 src/data/arcs/plagiarism/LYRICS_CHECKLIST.md）`,
     `Part 3：songs ${p3.songs.length}（A ${p3.songs.filter((s) => s.side === 'A').length} / B ${p3.songs.filter((s) => s.side === 'B').length}）· chapters ${p3.chapters.length} · intertextuality ${p3.inters.length} · motifs ${p3.motifs.nodes.length} nodes / ${p3.motifs.links.length} links`,
     `Part 3 与 Part 2 共享意象：${p3.motifs.nodes.filter((m) => motifMap.has(m.id)).map((m) => m.id).join(', ')}`,
   )

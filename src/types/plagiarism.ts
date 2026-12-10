@@ -32,6 +32,7 @@ export interface PlagiarismChapter {
   perspective: ChapterPerspective
   titleJa: string
   titleZh: string
+  /** 小说原文摘录；空字符串 = 暂无可核实的原文（阅读器不渲染摘录块） */
   excerptJa: string
   summaryZh: string
   relatedSongIds: string[]
