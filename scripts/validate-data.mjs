@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 数据体检脚本：检查各篇章 JSON（src/data/arcs/amy-elma、src/data/arcs/plagiarism）的语法、ID 唯一性、跨文件引用与双向一致性。
+// 数据体检脚本：检查各篇章 JSON（src/data/arcs/amy-elma、plagiarism、gentou）的语法、ID 唯一性、跨文件引用与双向一致性。
 // 用法：node scripts/validate-data.mjs   （有 error 时以退出码 1 结束，可接入 CI）
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -346,6 +346,149 @@ if (Object.values(p3).every(Boolean)) {
     `Part 3 歌词切片待校对：${p3.inters.flatMap((i) => i.references).filter((r) => r.lyricVerified === false).length} 处（见 src/data/arcs/plagiarism/LYRICS_CHECKLIST.md）`,
     `Part 3：songs ${p3.songs.length}（A ${p3.songs.filter((s) => s.side === 'A').length} / B ${p3.songs.filter((s) => s.side === 'B').length}）· chapters ${p3.chapters.length} · intertextuality ${p3.inters.length} · motifs ${p3.motifs.nodes.length} nodes / ${p3.motifs.links.length} links`,
     `Part 3 与 Part 2 共享意象：${p3.motifs.nodes.filter((m) => motifMap.has(m.id)).map((m) => m.id).join(', ')}`,
+  )
+}
+
+// ==================== Part 4 · gentou ====================
+const P4_DIR = join(DATA_DIR, '..', 'gentou')
+const p4 = {
+  songs: load('songs.json', P4_DIR),
+  works: load('literaryWorks.json', P4_DIR),
+  inters: load('intertextuality.json', P4_DIR),
+  motifs: load('motifs.json', P4_DIR),
+}
+if (Object.values(p4).every(Boolean)) {
+  const F = (f) => `gentou/${f}`
+  const gSong = indexById(p4.songs, F('songs.json'))
+  const gWork = indexById(p4.works, F('literaryWorks.json'))
+  indexById(p4.inters, F('intertextuality.json'))
+  const gMotif = indexById(p4.motifs.nodes, F('motifs.json#nodes'))
+  const p3Songs = new Map((p3.songs ?? []).map((s) => [s.id, s]))
+  for (const id of gSong.keys()) if (songMap.has(id) || p3Songs.has(id)) err(`[${F('songs.json')}] id ${id} 与其他篇章曲目冲突`)
+
+  const CHAPTERS = ['summer-portrait', 'dancing-animals']
+  const VISUALS = ['sunlight', 'horizon', 'birds', 'flowers', 'snow', 'moon', 'flame', 'prism', 'wind', 'waves', 'shadow', 'maze']
+  {
+    const f = F('songs.json')
+    for (const s of p4.songs) {
+      if (s.arc !== 'gentou') err(`[${f}] ${s.id}.arc 应为 "gentou"`)
+      if (s.album !== 'gentou') err(`[${f}] ${s.id}.album 应为 "gentou"`)
+      enumCheck(f, s.id, 'chapter', s.chapter, CHAPTERS)
+      enumCheck(f, s.id, 'releaseType', s.releaseType, ['digital', 'artbook_only'])
+      enumCheck(f, s.id, 'visualMotif', s.visualMotif, VISUALS)
+      if (typeof s.isInstrumental !== 'boolean') err(`[${f}] ${s.id}.isInstrumental 应为布尔值`)
+      if (!Array.isArray(s.palette) || s.palette.length !== 3 || !s.palette.every((c) => /^#[0-9A-Fa-f]{6}$/.test(c)))
+        err(`[${f}] ${s.id}.palette 应为 3 个 #RRGGBB 颜色，实际为 ${JSON.stringify(s.palette)}`)
+      for (const k of ['titleJa', 'titleZh', 'storySummaryZh']) if (!s[k]) err(`[${f}] ${s.id}.${k} 为空`)
+      for (const id of s.motifIds ?? []) ref(f, s.id, 'motifIds', id, gMotif, F('motifs.json'))
+      for (const id of s.literaryWorkIds ?? []) {
+        ref(f, s.id, 'literaryWorkIds', id, gWork, F('literaryWorks.json'))
+        const w = gWork.get(id)
+        if (w && !w.relatedSongIds.includes(s.id)) warn(`[双向] ${s.id}.literaryWorkIds 含 ${id}，但该作品 relatedSongIds 未含此曲`)
+      }
+      for (const id of s.relatedSongIds ?? []) {
+        ref(f, s.id, 'relatedSongIds', id, gSong, f)
+        if (id === s.id) err(`[${f}] ${s.id}.relatedSongIds 指向自身`)
+        const o = gSong.get(id)
+        if (o && !(o.relatedSongIds ?? []).includes(s.id)) warn(`[双向] ${s.id}.relatedSongIds 含 ${id}，但 ${id}.relatedSongIds 未回指`)
+      }
+    }
+    const sorted = [...p4.songs].sort((a, b) => a.trackNumber - b.trackNumber)
+    if (sorted.some((s, i) => s.trackNumber !== i + 1)) err(`[${f}] 曲序不连续：${sorted.map((s) => s.trackNumber).join(',')}`)
+    // 章节按曲序连续：第 1 章全部排在第 2 章之前
+    const chapIdx = sorted.map((s) => CHAPTERS.indexOf(s.chapter))
+    if (chapIdx.some((c, i) => i && c < chapIdx[i - 1])) err(`[${f}] 章节与曲序交错：第 1 章曲目应全部排在第 2 章之前`)
+  }
+
+  {
+    const f = F('literaryWorks.json')
+    for (const w of p4.works) {
+      if (w.arc !== 'gentou') err(`[${f}] ${w.id}.arc 应为 "gentou"`)
+      enumCheck(f, w.id, 'region', w.region, ['japan', 'world'])
+      for (const k of ['authorZh', 'authorOriginal', 'workTitleZh', 'workTitleOriginal', 'era', 'originalQuoteZh', 'synopsisZh', 'nbunaReframingZh'])
+        if (!w[k]) err(`[${f}] ${w.id}.${k} 为空`)
+      for (const id of w.motifIds ?? []) ref(f, w.id, 'motifIds', id, gMotif, F('motifs.json'))
+      if (!w.relatedSongIds?.length) warn(`[${f}] ${w.id} 未关联任何曲目`)
+      for (const id of w.relatedSongIds ?? []) {
+        ref(f, w.id, 'relatedSongIds', id, gSong, F('songs.json'))
+        const s = gSong.get(id)
+        if (s && !s.literaryWorkIds.includes(w.id)) warn(`[双向] ${w.id}.relatedSongIds 含 ${id}，但该曲 literaryWorkIds 未含此作品`)
+      }
+    }
+  }
+
+  {
+    const f = F('intertextuality.json')
+    for (const i of p4.inters) {
+      enumCheck(f, i.id, 'arc', i.arc, ['gentou', 'cross-arc'])
+      enumCheck(f, i.id, 'type', i.type, ['song_echo', 'literature', 'both'])
+      let crossRefs = 0
+      for (const r of i.references ?? []) {
+        if (r.timestampSec !== null && typeof r.timestampSec !== 'number') err(`[${f}] ${i.id} timestampSec 类型错误`)
+        if ('lyricVerified' in r && typeof r.lyricVerified !== 'boolean') err(`[${f}] ${i.id} lyricVerified 应为布尔值`)
+        const own = gSong.get(r.songId)
+        const other = songMap.get(r.songId) ?? p3Songs.get(r.songId)
+        if (own || other) {
+          if (!own) crossRefs++
+          if ((own ?? other).isInstrumental && r.lyricJa) warn(`[${f}] ${i.id}：纯音乐 ${r.songId} 却带有歌词切片`)
+        } else err(`[${f}] ${i.id}.references.songId → "${r.songId}" 在各篇章 songs.json 中都不存在（断链）`)
+      }
+      if (crossRefs && i.arc !== 'cross-arc') err(`[${f}] ${i.id} 引用了其他篇章曲目，但 arc 不是 "cross-arc"`)
+      if (!crossRefs && i.arc === 'cross-arc') warn(`[${f}] ${i.id} arc=cross-arc 却没有引用其他篇章的曲目`)
+      for (const id of i.motifIds ?? []) ref(f, i.id, 'motifIds', id, gMotif, F('motifs.json'))
+      if ((i.type === 'literature' || i.type === 'both') && !i.literature) err(`[${f}] ${i.id} type=${i.type} 但 literature 为 null`)
+      if (i.type === 'song_echo' && i.literature) warn(`[${f}] ${i.id} type=song_echo 却带有 literature`)
+      const lit = i.literature
+      if (lit?.literaryWorkId) {
+        ref(f, i.id, 'literature.literaryWorkId', lit.literaryWorkId, gWork, F('literaryWorks.json'))
+        const w = gWork.get(lit.literaryWorkId)
+        if (w) {
+          if (w.authorZh !== lit.author || w.workTitleZh !== lit.workTitle) warn(`[${f}] ${i.id} 的作者 / 书名与 ${w.id} 档案不一致`)
+          if (lit.originalQuote !== null && lit.originalQuote !== w.originalQuoteZh) warn(`[${f}] ${i.id} 的引文与 ${w.id} 档案不一致`)
+          if (!i.references.some((r) => w.relatedSongIds.includes(r.songId))) warn(`[${f}] ${i.id} 引用的曲目都不在 ${w.id}.relatedSongIds 中`)
+        }
+      } else if (lit) warn(`[${f}] ${i.id}.literature 缺少 literaryWorkId`)
+    }
+  }
+
+  {
+    const f = F('motifs.json')
+    for (const m of p4.motifs.nodes) enumCheck(f, m.id, 'category', m.category, ['season', 'color', 'object', 'concept', 'emotion'])
+    const gGraph = new Map([...gMotif, ...gSong])
+    const gKeys = new Set()
+    for (const [idx, k] of p4.motifs.links.entries()) {
+      for (const end of ['source', 'target']) if (!gGraph.has(k[end])) err(`[${f}] links[${idx}].${end} → "${k[end]}" 既不是意象节点也不是曲目（断链）`)
+      const key = [k.source, k.target].sort().join('|')
+      if (gKeys.has(key)) warn(`[${f}] 重复连线：${key}`)
+      gKeys.add(key)
+      const s = gSong.get(k.target) ?? gSong.get(k.source)
+      const m = gMotif.get(k.source) ?? gMotif.get(k.target)
+      if (s && m && !s.motifIds.includes(m.id)) warn(`[语义] ${f} 连线 ${m.id} → ${s.id}，但该曲 motifIds 不含 ${m.id}`)
+    }
+    const gLinked = new Set(p4.motifs.links.flatMap((k) => [k.source, k.target]))
+    for (const m of p4.motifs.nodes) if (!gLinked.has(m.id)) warn(`[${f}] 意象 ${m.id} 是孤立节点`)
+    const gUsed = new Set([...p4.songs, ...p4.works, ...p4.inters].flatMap((x) => x.motifIds ?? []))
+    for (const m of p4.motifs.nodes) if (!gUsed.has(m.id)) warn(`[覆盖] Part 4 意象 ${m.id} 未被任何曲目 / 原著 / 互文引用`)
+    // 共通意象：与 Part 2 / Part 3 同 id 时中文名应一致
+    const p3Motifs = new Map((p3.motifs?.nodes ?? []).map((m) => [m.id, m]))
+    for (const m of p4.motifs.nodes) {
+      for (const [part, other] of [['Part 2', motifMap.get(m.id)], ['Part 3', p3Motifs.get(m.id)]]) {
+        if (other && other.labelZh !== m.labelZh) warn(`[共通意象] ${m.id} 中文名不一致：${part}「${other.labelZh}」/ Part 4「${m.labelZh}」`)
+      }
+    }
+  }
+
+  // 覆盖：每首曲目、每部原著都应能在互文中反查到
+  const refd = new Set(p4.inters.flatMap((i) => i.references.map((r) => r.songId)))
+  for (const s of p4.songs) if (!refd.has(s.id)) warn(`[覆盖] Part 4 曲目 ${s.id} 未出现在任何互文条目中`)
+  const litCovered = new Set(p4.inters.map((i) => i.literature?.literaryWorkId).filter(Boolean))
+  for (const w of p4.works) if (!litCovered.has(w.id)) warn(`[覆盖] 原著 ${w.id} 未被任何互文条目引用`)
+
+  const vocalRefs = p4.inters.flatMap((i) => i.references).filter((r) => !(gSong.get(r.songId) ?? songMap.get(r.songId) ?? p3Songs.get(r.songId))?.isInstrumental)
+  infos.push(
+    `Part 4 人声曲目歌词切片待补录：${vocalRefs.filter((r) => !r.lyricJa).length}/${vocalRefs.length} 处（未逐字核实的拟句已清空）`,
+    `Part 4：songs ${p4.songs.length}（${CHAPTERS.map((c) => `${c} ${p4.songs.filter((s) => s.chapter === c).length}`).join(' / ')}）· literaryWorks ${p4.works.length} · intertextuality ${p4.inters.length} · motifs ${p4.motifs.nodes.length} nodes / ${p4.motifs.links.length} links`,
+    `Part 4 与 Part 2/3 共享意象：${p4.motifs.nodes.filter((m) => motifMap.has(m.id) || (p3.motifs?.nodes ?? []).some((n) => n.id === m.id)).length} 个`,
   )
 }
 

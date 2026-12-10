@@ -17,6 +17,11 @@ src/data/arcs/
 │   ├── intertextuality.json
 │   ├── motifs.json
 │   └── tourStops.ts     # 卡带自白导览（5 站）
+├── gentou/              # Part 4 · 幻燈画廊（数据就位，篇章未开放）
+│   ├── songs.json       # 25 曲：第 1 章「夏の肖像」15 + 第 2 章「踊る動物」10
+│   ├── literaryWorks.json # 14 部文学原著档案
+│   ├── intertextuality.json
+│   └── motifs.json
 └── <arcId>/
 ```
 
@@ -26,8 +31,8 @@ src/data/arcs/
 - **篇章专属数据**：载体特有的结构（如 Part 3 的卡带 A/B 面、小说章节）在 `src/types/` 下新增类型文件，JSON 放在本篇章目录内。
 - **ID 前缀**：建议 `<类型>-<arcId 缩写>-<序号>`，如 `song-tosaku-01`，避免与其他篇章冲突。
 - **静态资源**：图片放在 `public/images/arcs/<arcId>/`，通过 `${import.meta.env.BASE_URL}images/arcs/<arcId>/...` 引用，禁止外链。
-- **统一出口**：组件一律通过 `src/data/index.ts` 导入，不直接引用 JSON 路径。Part 2 沿用 v1.0 导出名（`songs` / `letters` …），Part 3 以 `plag*` 前缀导出（`plagSongs` / `plagChapters` …），跨篇章组件（全局播放器、氛围背景）使用 `allSongs` / `allSongById`。
+- **统一出口**：组件一律通过 `src/data/index.ts` 导入，不直接引用 JSON 路径。Part 2 沿用 v1.0 导出名（`songs` / `letters` …），Part 3 以 `plag*` 前缀导出（`plagSongs` / `plagChapters` …），Part 4 以 `gentou*` 前缀导出（`gentouSongs` / `gentouLiteraryWorks` …，开放前不并入 `allSongs`），跨篇章组件（全局播放器、氛围背景）使用 `allSongs` / `allSongById`。
 - **Part 2 导览脚本** `src/data/tourStops.ts` 仍在 `src/data/` 根目录；Part 3 的导览脚本放在本篇章目录内。
-- **数据体检**：`npm run validate`（`build` 前自动执行）同时覆盖 `amy-elma/` 与 `plagiarism/`。
+- **数据体检**：`npm run validate`（`build` 前自动执行）覆盖 `amy-elma/`、`plagiarism/` 与 `gentou/`。
 
 开放一个篇章：数据就位 → `arcs.ts` 中 `status: 'available'` 并填写 `route` → 在 `App.tsx` 的篇章路由表挂载视图。

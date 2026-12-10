@@ -1,0 +1,206 @@
+{
+  "nodes": [
+    {
+      "id": "motif-lantern",
+      "labelJa": "幻燈・光影",
+      "labelZh": "幻灯与光影",
+      "category": "object",
+      "descriptionZh": "透过玻璃画片投射在暗室墙面上的光影，是《幻燈》全本画集的视觉容器，隐喻记忆、画作与转瞬即逝的时空切片。",
+      "weight": 10
+    },
+    {
+      "id": "motif-animal",
+      "labelJa": "動物",
+      "labelZh": "动物",
+      "category": "object",
+      "descriptionZh": "贯穿《ブレーメン》《月に吠える》《さよならモルテン》《いさな》《アルジャーノン》与第2章「踊る動物」的核心寓言化身。",
+      "weight": 10
+    },
+    {
+      "id": "motif-dream",
+      "labelJa": "夢",
+      "labelZh": "梦境",
+      "category": "concept",
+      "descriptionZh": "支撑第 2 章《第一夜》至《第十夜》的超现实空间，在无言器乐与画作留白中延展夏目漱石式的幽微哲思。",
+      "weight": 10
+    },
+    {
+      "id": "motif-fire",
+      "labelJa": "火・花火",
+      "labelZh": "火焰与焚烧",
+      "category": "object",
+      "descriptionZh": "连接《451》中焚毁书页的炽烈抗争与《靴の花火》里夏夜绽放又熄灭的易碎光亮。",
+      "weight": 8
+    },
+    {
+      "id": "motif-book",
+      "labelJa": "本・文学",
+      "labelZh": "书页与阅读",
+      "category": "object",
+      "descriptionZh": "化用古今世界文学名著的显性线索，既是《チノカテ》中试图走出的书斋，也是《451》里拼命守护的记忆火种。",
+      "weight": 9
+    },
+    {
+      "id": "motif-forgetting",
+      "labelJa": "忘却・盲目",
+      "labelZh": "遗忘与盲目",
+      "category": "emotion",
+      "descriptionZh": "《左右盲》中如金箔剥落般的失序遗忘，以及《アルジャーノン》里直面退化与失去自我的温柔痛感。",
+      "weight": 9
+    },
+    {
+      "id": "motif-snow",
+      "labelJa": "雪・冬",
+      "labelZh": "雪与冬",
+      "category": "season",
+      "descriptionZh": "在夏日主导的夜鹿宇宙中骤然切入的洁白冷调，源自川端康成《雪国》的透明孤寂与徒劳之美。",
+      "weight": 7
+    },
+    {
+      "id": "motif-summer",
+      "labelJa": "夏",
+      "labelZh": "夏天",
+      "category": "season",
+      "descriptionZh": "第 1 章「夏の肖像」的底色容器，封存着蝉鸣、树影、狂风、远海与夏夜烟火的明亮记忆。",
+      "weight": 9
+    },
+    {
+      "id": "motif-blue",
+      "labelJa": "藍・青",
+      "labelZh": "蓝与青色",
+      "category": "color",
+      "descriptionZh": "从九月晴空、远海地平线到幽暗深海的宽广蓝色光谱，映照《又三郎》《老人と海》与《いさな》的澄澈视野。",
+      "weight": 8
+    },
+    {
+      "id": "motif-music",
+      "labelJa": "音楽",
+      "labelZh": "音乐",
+      "category": "concept",
+      "descriptionZh": "从不来梅乐手的自由合奏到第 2 章脱离歌词的九夜纯音乐，探索声音与绘画彼此映照的边界。",
+      "weight": 9
+    },
+    {
+      "id": "motif-art",
+      "labelJa": "芸術・絵画",
+      "labelZh": "艺术与创作",
+      "category": "concept",
+      "descriptionZh": "将「可聆听的画集」变为现实的核心理念，串联文学转译、芭蕾双人舞与《梦十夜》第六夜的雕刻寓言。",
+      "weight": 9
+    },
+    {
+      "id": "motif-loss",
+      "labelJa": "喪失",
+      "labelZh": "丧失与空洞",
+      "category": "emotion",
+      "descriptionZh": "跨越离乡别离、放飞旅伴与记忆剥落的深沉底色，在画集语境下沉淀为更克制而辽阔的接纳。",
+      "weight": 8
+    },
+    {
+      "id": "motif-moonlight",
+      "labelJa": "月明かり",
+      "labelZh": "月光",
+      "category": "object",
+      "descriptionZh": "贯通全站的经典冷光源，在 Part 4 中化作《月に吠える》的孤犬凝视与十夜梦境的静谧银辉。",
+      "weight": 8
+    },
+    {
+      "id": "motif-memory",
+      "labelJa": "記憶",
+      "labelZh": "记忆与遗忘",
+      "category": "emotion",
+      "descriptionZh": "与「遗忘与盲目」构成一体两面，在《夏の肖像》《左右盲》与《アルジャーノン》之间反复丈量留存的重量。",
+      "weight": 9
+    },
+    {
+      "id": "motif-sea",
+      "labelJa": "海・水",
+      "labelZh": "海与水",
+      "category": "object",
+      "descriptionZh": "既承载《老人と海》的远航尊严与《いさな》的深海潜行，也化作《第七夜》中驶向未知海域的梦境巨轮。",
+      "weight": 9
+    },
+    {
+      "id": "motif-journey",
+      "labelJa": "旅",
+      "labelZh": "旅途与逃亡",
+      "category": "concept",
+      "descriptionZh": "涵盖被迫远行的《都落ち》、随性出走的《ブレーメン》、穿过隧道的《雪国》以及骑鹅远行后挥手告别的尼尔斯。",
+      "weight": 9
+    },
+    {
+      "id": "motif-flower",
+      "labelJa": "花",
+      "labelZh": "花",
+      "category": "object",
+      "descriptionZh": "从《チノカテ》的瓶花、《アルジャーノン》坟前的花束，到《第一夜》百年等待后绽放的纯白百合。",
+      "weight": 8
+    },
+    {
+      "id": "motif-spring",
+      "labelJa": "春",
+      "labelZh": "春天",
+      "category": "season",
+      "descriptionZh": "在《チノカテ》中象征感官苏醒与日常微风的温和季节，悄然衔接起 Part 3《創作》中的《春泥棒》的余韵。",
+      "weight": 6
+    },
+    {
+      "id": "motif-night",
+      "labelJa": "夜",
+      "labelZh": "黑夜",
+      "category": "object",
+      "descriptionZh": "既是《月に吠える》《451》的都市暗影，也是整章「踊る動物」十个奇幻梦境赖以显影的暗室幕布。",
+      "weight": 9
+    },
+    {
+      "id": "motif-wind",
+      "labelJa": "風",
+      "labelZh": "风",
+      "category": "object",
+      "descriptionZh": "席卷沉闷日常的《又三郎》九月狂风，与托举骑鹅少年远行的辽阔长风——旅程终结后，少年与曾伴自己飞翔的旅伴挥手告别。",
+      "weight": 8
+    }
+  ],
+  "links": [
+    { "source": "motif-lantern", "target": "motif-art", "relationZh": "画集玻璃片投射出的视听艺术" },
+    { "source": "motif-lantern", "target": "motif-dream", "relationZh": "暗室光影引渡至十夜梦境" },
+    { "source": "motif-book", "target": "motif-art", "relationZh": "世界文学名著的音乐转译" },
+    { "source": "motif-book", "target": "motif-fire", "relationZh": "华氏451度下燃烧的书页与清醒火种" },
+    { "source": "motif-summer", "target": "motif-snow", "relationZh": "夏日画册中骤然切入的冬夜温差" },
+    { "source": "motif-summer", "target": "motif-wind", "relationZh": "吹散沉闷夏末的九月狂风" },
+    { "source": "motif-sea", "target": "motif-blue", "relationZh": "海平线远航与深海潜行的蓝色光谱" },
+    { "source": "motif-sea", "target": "motif-animal", "relationZh": "潜行于幽暗深海的孤独巨鲸" },
+    { "source": "motif-animal", "target": "motif-dream", "relationZh": "第2章「踊る動物」的十夜寓言梦境" },
+    { "source": "motif-animal", "target": "motif-journey", "relationZh": "不来梅乐手的出走与骑鹅旅伴的告别" },
+    { "source": "motif-forgetting", "target": "motif-memory", "relationZh": "记忆剥落与笨拙铭记的一体两面" },
+    { "source": "motif-forgetting", "target": "motif-loss", "relationZh": "金箔褪尽后依然残留的温柔轮廓" },
+    { "source": "motif-night", "target": "motif-moonlight", "relationZh": "月夜街巷里的孤犬凝视" },
+    { "source": "motif-night", "target": "motif-dream", "relationZh": "十个夜晚串联起的奇幻器乐长廊" },
+    { "source": "motif-flower", "target": "motif-spring", "relationZh": "地粮日常里换新的瓶花与微风" },
+    { "source": "motif-lantern", "target": "song-gentou-01", "relationZh": "画集开篇点亮的盛夏玻璃幻灯片" },
+    { "source": "motif-journey", "target": "song-gentou-02", "relationZh": "化用万叶集离别和歌的沦落他乡" },
+    { "source": "motif-animal", "target": "song-gentou-03", "relationZh": "不来梅动物乐手抛开烦恼的自由出走" },
+    { "source": "motif-book", "target": "song-gentou-04", "relationZh": "走出书斋品味日常微光的地粮" },
+    { "source": "motif-snow", "target": "song-gentou-05", "relationZh": "穿过隧道后映入眼帘的洁白雪国" },
+    { "source": "motif-moonlight", "target": "song-gentou-06", "relationZh": "月夜街巷中独自低吠的近代诗魂" },
+    { "source": "motif-fire", "target": "song-gentou-07", "relationZh": "纸张燃点与暗夜燃烧的反抗火光" },
+    { "source": "motif-art", "target": "song-gentou-08", "relationZh": "舞台追光下靠近又错身的双人舞" },
+    { "source": "motif-wind", "target": "song-gentou-09", "relationZh": "呼唤风之又三郎吹散沉闷日常" },
+    { "source": "motif-fire", "target": "song-gentou-10", "relationZh": "夏夜绽放又转瞬熄灭的鞋底烟火" },
+    { "source": "motif-sea", "target": "song-gentou-11", "relationZh": "迎着蔚蓝海平线孤身前行的尊严" },
+    { "source": "motif-wind", "target": "song-gentou-12", "relationZh": "旅程终结后，少年与曾伴自己飞翔的旅伴挥手告别的成长时刻" },
+    { "source": "motif-sea", "target": "song-gentou-13", "relationZh": "幽暗海底中无声游弋的孤独巨鲸" },
+    { "source": "motif-forgetting", "target": "song-gentou-14", "relationZh": "如王子金箔逐片剥落的左右盲遗忘" },
+    { "source": "motif-forgetting", "target": "song-gentou-15", "relationZh": "迷宫中直面改变与退化的阿尔吉侬" },
+    { "source": "motif-dream", "target": "song-gentou-16", "relationZh": "百年等待化作百合的第一夜梦境" },
+    { "source": "motif-dream", "target": "song-gentou-17", "relationZh": "脱离歌词步入暗室器乐的第二夜" },
+    { "source": "motif-memory", "target": "song-gentou-18", "relationZh": "幽暗林间低回缠绕的第三夜记忆" },
+    { "source": "motif-animal", "target": "song-gentou-19", "relationZh": "寓言般轻巧迷离的第四夜剪影" },
+    { "source": "motif-loss", "target": "song-gentou-20", "relationZh": "苍茫荒原黎明前的第五夜肃穆回响" },
+    { "source": "motif-art", "target": "song-gentou-21", "relationZh": "呼应木雕仁王寓言的第六夜雕塑律动" },
+    { "source": "motif-sea", "target": "song-gentou-22", "relationZh": "驶向未知夜海的第七夜漂泊巨轮" },
+    { "source": "motif-lantern", "target": "song-gentou-23", "relationZh": "镜面折射日常众生光影的第八夜" },
+    { "source": "motif-night", "target": "song-gentou-24", "relationZh": "幽暗回廊中无声守望的第九夜" },
+    { "source": "motif-lantern", "target": "song-gentou-25", "relationZh": "暗室光影淡去、梦醒道别的第十夜" }
+  ]
+}

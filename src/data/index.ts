@@ -2,11 +2,15 @@
 //
 //   · Part 2（amy-elma）沿用 v1.0 的导出名：songs / letters / locations / intertextualities / motifGraph …
 //   · Part 3（plagiarism）以 plag* 前缀导出：plagSongs / plagChapters / plagIntertexts / plagMotifGraph …
+//   · Part 4（gentou）以 gentou* 前缀导出：gentouSongs / gentouLiteraryWorks / gentouIntertexts / gentouMotifGraph …
 //   · 全局播放器、氛围背景等跨篇章组件使用 allSongs / allSongById / songArcId。
 import type {
   BaseSong,
+  GentouChapter,
+  GentouSong,
   Intertextuality,
   Letter,
+  LiteraryWork,
   Location,
   MotifGraph,
   MotifNode,
@@ -24,6 +28,10 @@ import plagSongsJson from './arcs/plagiarism/songs.json'
 import plagChaptersJson from './arcs/plagiarism/chapters.json'
 import plagIntertextJson from './arcs/plagiarism/intertextuality.json'
 import plagMotifsJson from './arcs/plagiarism/motifs.json'
+import gentouSongsJson from './arcs/gentou/songs.json'
+import gentouLiteraryJson from './arcs/gentou/literaryWorks.json'
+import gentouIntertextJson from './arcs/gentou/intertextuality.json'
+import gentouMotifsJson from './arcs/gentou/motifs.json'
 
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]))
 
@@ -77,6 +85,29 @@ export const sharedMotifIds: ReadonlySet<string> = new Set(
   plagMotifGraph.nodes.map((m) => m.id).filter((id) => motifById.has(id)),
 )
 
+// ———————— Part 4 · 幻燈画廊 ————————
+// 篇章尚未开放（arcs.ts 中 status = coming_soon），暂不并入 allSongs / 全局播放器。
+
+/** 按画集曲序排列：第 1 章 1–15，第 2 章 16–25 */
+export const gentouSongs = [...(gentouSongsJson as GentouSong[])].sort((a, b) => a.trackNumber - b.trackNumber)
+export const gentouLiteraryWorks = gentouLiteraryJson as LiteraryWork[]
+export const gentouIntertexts = gentouIntertextJson as Intertextuality[]
+export const gentouMotifGraph = gentouMotifsJson as MotifGraph
+
+export const gentouSongById = byId(gentouSongs)
+export const gentouLiteraryWorkById = byId(gentouLiteraryWorks)
+export const gentouIntertextById = byId(gentouIntertexts)
+export const gentouMotifById: Map<string, MotifNode> = byId(gentouMotifGraph.nodes)
+
+export const gentouSongsByChapter = (chapter: GentouChapter) => gentouSongs.filter((s) => s.chapter === chapter)
+/** 某曲目参与的互文条目（含跨篇章条目） */
+export const gentouIntertextsBySong = (songId: string) =>
+  gentouIntertexts.filter((i) => i.references.some((r) => r.songId === songId))
+export const gentouSongsByMotif = (motifId: string) => gentouSongs.filter((s) => s.motifIds.includes(motifId))
+/** 某曲目对应的文学原著档案 */
+export const gentouLiteraryWorksBySong = (songId: string) =>
+  gentouLiteraryWorks.filter((w) => w.relatedSongIds.includes(songId))
+
 // ———————— 跨篇章聚合（全局播放器） ————————
 
 export type AnySong = Song | PlagiarismSong
@@ -98,6 +129,7 @@ const ALBUM_LABEL_JA: Record<string, string> = {
   elma: '『エルマ』',
   plagiarism: '『盗作』',
   creation: '『創作』',
+  gentou: '『幻燈』',
 }
 /** 曲目所属专辑的日文书名号标签；Part 3 附带卡带面，如「『盗作』Side A」 */
 export const albumLabelJa = (s: AnySong) => {

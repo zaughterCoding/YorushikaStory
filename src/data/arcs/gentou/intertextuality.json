@@ -1,0 +1,471 @@
+[
+  {
+    "id": "inter-gentou-01",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《都落ち》×《万叶集》：从奈良朝的禁忌离别到现代克制转身",
+    "references": [
+      {
+        "songId": "song-gentou-02",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-01",
+      "author": "但马皇女等（编者未详）",
+      "workTitle": "《万叶集》（卷二·116番歌）",
+      "originalQuote": "只因流言蜚语太过繁密刺痛，我渡过了此生从未渡过的清晨之河。",
+      "connectionZh": "《都落ち》化用《万叶集》中但马皇女与穗积皇子因流言被迫分离的古典意象，将千年前的涉水远行转译为离开旧地与爱人的现代告别。"
+    },
+    "analysisZh": "不同于古和歌直白凄切的哀叹，n-buna 为《都落ち》铺上了轻快柔和的节奏与清透木吉他。越是轻盈的编曲，越反衬出被迫“离开都城、转身前行”时那份说不出口的隐痛，赋予古典离别诗极其克制的现代质感。",
+    "motifIds": ["motif-journey", "motif-loss", "motif-memory", "motif-book"]
+  },
+  {
+    "id": "inter-gentou-02",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《ブレーメン》×《不来梅的城市乐手》：拒绝思考的自由出走",
+    "references": [
+      {
+        "songId": "song-gentou-03",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-02",
+      "author": "格林兄弟",
+      "workTitle": "《不来梅的城市乐手》",
+      "originalQuote": "跟我一起去不来梅吧，无论到哪里去，总能找到比等死更好的东西。",
+      "connectionZh": "童话里四只年老动物从未真正抵达不来梅，却在出走与歌唱中找到了归宿；歌曲借此礼赞抛开焦虑、随性启程的轻盈姿态。"
+    },
+    "analysisZh": "歌词反复吟唱着“不再去思考了”，以跳跃的爵士鼓点与欢快铜管把现代人的精神内耗一扫而空。n-buna 精准捕捉到格林童话里荒诞又浪漫的底色——目的地是否存在并不重要，敢于甩开束缚、和同伴一路高歌本身就是不来梅。",
+    "motifIds": ["motif-animal", "motif-music", "motif-journey", "motif-art"]
+  },
+  {
+    "id": "inter-gentou-03",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《チノカテ》× 安德烈·纪德《地粮》：合上书本去触摸日常微光",
+    "references": [
+      {
+        "songId": "song-gentou-04",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-03",
+      "author": "安德烈·纪德",
+      "workTitle": "《地粮》",
+      "originalQuote": "纳塔纳埃尔，当你读完这本书，就请把它扔掉，走出门去。",
+      "connectionZh": "纪德鼓励青年挣脱书斋教条、用感官拥抱当下；《チノカテ》将这份热烈沉淀为温柔静谧的生活观察，细数日常缝隙里的微光。"
+    },
+    "analysisZh": "曲名“チノカテ”直译自“地之粮”。n-buna 没有复刻原著奔放的宣言口吻，而是将视角放低到枯萎又换新的瓶花、午后光线与季节更替之中，让“走出书本去生活”的哲学落回每个人伸手可及的寻常一日。",
+    "motifIds": ["motif-book", "motif-flower", "motif-spring", "motif-memory"]
+  },
+  {
+    "id": "inter-gentou-04",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《雪国》× 川端康成《雪国》：夏日画册中骤然切入的冬夜白雪",
+    "references": [
+      {
+        "songId": "song-gentou-05",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-04",
+      "author": "川端康成",
+      "workTitle": "《雪国》",
+      "originalQuote": "穿过县界长长的隧道，便是雪国。夜空下一片白茫茫。",
+      "connectionZh": "作品直接呼应川端康成笔下极具视觉冲击力的隧道与夜雪意象，将原著中清冷、徒劳却炽烈的情感美学浓缩进画集限定曲目。"
+    },
+    "analysisZh": "在以「夏の肖像」为题的第 1 章里，《雪国》是一枚刻意制造温差的透明切片。空灵疏离的声景宛如车窗玻璃上重叠的雪景与火光，把夏日的明朗瞬间拉入极致的洁白与静谧，映照出爱与时间注定徒劳却依然动人的物哀美感。",
+    "motifIds": ["motif-snow", "motif-journey", "motif-loss", "motif-lantern"]
+  },
+  {
+    "id": "inter-gentou-05",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《月に吠える》× 萩原朔太郎《吠月》：月夜街巷里的孤犬凝视",
+    "references": [
+      {
+        "songId": "song-gentou-06",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-05",
+      "author": "萩原朔太郎",
+      "workTitle": "《吠月》",
+      "originalQuote": "盗贼一样的狗，在腐烂的码头上对着苍白的月亮狂吠。",
+      "connectionZh": "曲名直接取自萩原朔太郎的同名诗集，继承了近代自由诗中神经质、阴郁且游离于人群之外的孤犬意象。"
+    },
+    "analysisZh": "低沉盘旋的贝斯线与悬疑电影般的克制编曲，为《月に吠える》染上冷峻的暗夜底色。n-buna 把诗集里对苍白月光的病态凝视，转化为现代都市人在喧嚣人群中格格不入的冷眼自白，让百年前的诗魂在摇滚律动中苏醒。",
+    "motifIds": ["motif-moonlight", "motif-night", "motif-animal", "motif-loss"]
+  },
+  {
+    "id": "inter-gentou-06",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《451》× 雷·布拉德伯里《华氏451》：纸页燃点与暗夜火光",
+    "references": [
+      {
+        "songId": "song-gentou-07",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-06",
+      "author": "雷·布拉德伯里",
+      "workTitle": "《华氏451》",
+      "originalQuote": "华氏451度——纸张着火并燃烧的温度。焚烧是一种快感。",
+      "connectionZh": "以纸张燃点作为曲名，并由 n-buna 罕见亲自担任主唱，将反乌托邦焚书寓言化作对抗信息麻木与情绪钝化的炽烈火光。"
+    },
+    "analysisZh": "燥热紧绷的吉他失真与粗粝人声，让《451》在以清透著称的夜鹿曲库中显得格外锋利。当焚烧书本的毁灭快感与守护思想的清醒冲动交织在同一段旋律里，听众仿佛能看见无数纸页在暗夜中化作火星升腾的画面。",
+    "motifIds": ["motif-fire", "motif-book", "motif-night", "motif-art"]
+  },
+  {
+    "id": "inter-gentou-07",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《又三郎》× 宫泽贤治《风之又三郎》：呼唤吹翻日常的九月狂风",
+    "references": [
+      {
+        "songId": "song-gentou-09",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-07",
+      "author": "宫泽贤治",
+      "workTitle": "《风之又三郎》",
+      "originalQuote": "咚咚咚，哗啦哗啦，吹散青涩的胡桃，吹散酸涩的榅桲（花梨）吧。",
+      "connectionZh": "歌词直接化用宫泽贤治原著极具节奏感的拟声词“どっどど どどうど”，借由神秘来去的风之少年呼唤打破沉闷日常的强风。"
+    },
+    "analysisZh": "极具爆发力的疾走摇滚与嘶喊式副歌，精准还原了山谷间狂风呼啸的动态感。在现代都市令人窒息的平庸与倦怠里，《又三郎》不再只是童话传说，而是每个渴望被一场大风连根拔起、带离原地的灵魂发出的呐喊。",
+    "motifIds": ["motif-wind", "motif-summer", "motif-blue", "motif-journey"]
+  },
+  {
+    "id": "inter-gentou-08",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《靴の花火》× 宫泽贤治《银河铁道之夜》：夏夜祭典与易碎的火光",
+    "references": [
+      {
+        "songId": "song-gentou-10",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-08",
+      "author": "宫泽贤治",
+      "workTitle": "《银河铁道之夜》",
+      "originalQuote": "无论多么痛苦的事，只要走正道，上坡也好下坡也好，都是在靠近真正的幸福。",
+      "connectionZh": "重新录制收入画集的《靴の花火》融入星祭夏夜与生离死别的透明哀伤，将短暂绽放又熄灭的烟火化作连接回忆与彼岸的信物。"
+    },
+    "analysisZh": "作为早期经典曲目的画集再录版，《靴の花火》在《幻燈》第 1 章中承接《又三郎》的狂风，把整章关于夏天的情绪推向最炽热也最易碎的顶点。鞋底绽放的烟火转瞬即逝，恰如星河列车驶过之后留在掌心的余温。",
+    "motifIds": ["motif-summer", "motif-fire", "motif-night", "motif-memory"]
+  },
+  {
+    "id": "inter-gentou-09",
+    "arc": "gentou",
+    "type": "both",
+    "titleZh": "《老人と海》×《いさな》：海明威与梅尔维尔的双重深海凝视",
+    "references": [
+      {
+        "songId": "song-gentou-11",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-13",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-09",
+      "author": "欧内斯特·海明威",
+      "workTitle": "《老人与海》",
+      "originalQuote": "一个人并不是生来要给打败的，你尽可以把他消灭掉，可就是打不败他。",
+      "connectionZh": "《老人と海》以辽阔释然的海岸远眺致意孤身前行的尊严，随后与《いさな》的深海巨鲸视角形成海面之上与海底之下的空间对望。"
+    },
+    "analysisZh": "两首海洋母题作品在画集后半段隔空呼应：《老人と海》用清朗的原声吉他描绘迎着海平线永不止步的步伐；《いさな》则潜入深蓝水面之下，以沉默巨鲸的孤独映衬人类渺小而倔强的远航意志。",
+    "motifIds": ["motif-sea", "motif-blue", "motif-journey", "motif-animal"]
+  },
+  {
+    "id": "inter-gentou-10",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《さよならモルテン》×《尼尔斯骑鹅旅行记》：成长必经的放手与告别",
+    "references": [
+      {
+        "songId": "song-gentou-12",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-10",
+      "author": "塞尔玛·拉格洛芙",
+      "workTitle": "《尼尔斯骑鹅旅行记》",
+      "originalQuote": "野鹅群高喊着向北方飞去，雄鹅莫顿拼尽全力拍打着从未远飞过的翅膀。",
+      "connectionZh": "歌曲定格了旅程终结后，少年与曾伴自己飞翔的旅伴挥手告别的瞬间，将童话冒险收束为成长中不得不放手的温柔酸涩。"
+    },
+    "analysisZh": "轻快清澈的旋律里藏着挥之不去的惆怅。n-buna 没有去复述骑鹅飞越瑞典山河的奇观，而是把镜头留给了旅程结束后的地面——当少年终于长大，他也终要向曾载着自己看过广阔世界的旅伴挥手告别。",
+    "motifIds": ["motif-animal", "motif-journey", "motif-wind", "motif-loss"]
+  },
+  {
+    "id": "inter-gentou-11",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《いさな》× 赫尔曼·梅尔维尔《白鲸》：从偏执复仇到静默潜行",
+    "references": [
+      {
+        "songId": "song-gentou-13",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-11",
+      "author": "赫尔曼·梅尔维尔",
+      "workTitle": "《白鲸》",
+      "originalQuote": "叫我以实玛利吧。每当灵魂里下起潮湿的十一月细雨，我就知道该出海了。",
+      "connectionZh": "借用鲸的日语古称“いさな（勇鱼）”，将《白鲸》中象征宿命与未知的海洋巨兽从复仇叙事中抽离，化作深海里孤独游弋的生命意象。"
+    },
+    "analysisZh": "与原著剑拔弩张的捕鲸悲剧不同，《いさな》把视线彻底沉入幽暗平静的海底。缓慢起伏的编曲如同深海暗流，让这头庞大而沉默的生灵不再是被猎杀的怪物，而是承载着人类敬畏与孤寂的蔚蓝化身。",
+    "motifIds": ["motif-sea", "motif-animal", "motif-blue", "motif-loss"]
+  },
+  {
+    "id": "inter-gentou-12",
+    "arc": "gentou",
+    "type": "literature",
+    "titleZh": "《左右盲》× 奥斯卡·王尔德《快乐王子》：金箔剥落般的遗忘痛感",
+    "references": [
+      {
+        "songId": "song-gentou-14",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-12",
+      "author": "奥斯卡·王尔德",
+      "workTitle": "《快乐王子》",
+      "originalQuote": "燕子，小燕子，你愿意再陪我多留一夜吗？把覆盖在我身上的金箔一片片啄下来吧。",
+      "connectionZh": "歌词将小燕子一片片啄去王子金箔的童话牺牲，巧妙转译为时间一点点剥落关于爱人记忆的失序与遗忘。"
+    },
+    "analysisZh": "这是《幻燈》中最具巧思的文学转译之一。当一个人对挚爱的记忆像雕像上的金箔一样逐日剥落，连左右方向和对方嘴角的小细节都开始模糊，剩下的斑驳与空白却反而成了爱意曾经无比耀眼的温柔铁证。",
+    "motifIds": ["motif-forgetting", "motif-loss", "motif-memory", "motif-animal"]
+  },
+  {
+    "id": "inter-gentou-13",
+    "arc": "gentou",
+    "type": "both",
+    "titleZh": "《アルジャーノン》×《左右盲》：迷宫退化与遗忘的双章收束",
+    "references": [
+      {
+        "songId": "song-gentou-15",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-14",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-13",
+      "author": "丹尼尔·凯斯",
+      "workTitle": "《献给阿尔吉侬的花束》",
+      "originalQuote": "附言：如果你有机会，请放一些花在后院阿尔吉侬的坟墓上。",
+      "connectionZh": "紧接在《左右盲》的遗忘之后，《アルジャーノン》借小白鼠穿越迷宫的意象温柔接纳了人类的变化、退化与失去。"
+    },
+    "analysisZh": "作为第 1 章「夏の肖像」的最后两首曲目，《左右盲》与《アルジャーノン》共同直面人类最害怕的命题——遗忘与失去自我。前者以剥落的金箔写尽哀伤，后者则用温和摇摆的旋律轻声安抚：即便迷宫漫长、终将改变，笨拙前行的每一步依然闪着微光。",
+    "motifIds": ["motif-animal", "motif-forgetting", "motif-memory", "motif-flower"]
+  },
+  {
+    "id": "inter-gentou-14",
+    "arc": "gentou",
+    "type": "both",
+    "titleZh": "《第一夜》~《第十夜》× 夏目漱石《梦十夜》：人声入梦与九夜纯音长廊",
+    "references": [
+      {
+        "songId": "song-gentou-16",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-17",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：第二夜，脱离歌词步入纯器乐梦境）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-18",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：第三夜）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-19",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：第四夜）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-20",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：第五夜）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-21",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：第六夜）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-22",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：第七夜）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-23",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：第八夜）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-24",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：第九夜）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-25",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：第十夜，暗室光影淡去的梦醒终章）",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "literaryWorkId": "lit-gentou-14",
+      "author": "夏目漱石",
+      "workTitle": "《梦十夜》",
+      "originalQuote": "我做了这样一个梦。“请您等一百年吧。我一定会再来看您的。”",
+      "connectionZh": "整章「踊る動物」以《梦十夜》为结构骨架，借《第一夜》的人声誓言引路，随后用九首纯音乐配合画作完成无言的十夜巡礼。"
+    },
+    "analysisZh": "n-buna 在第 2 章做出了极为大胆的留白设计：仅让《第一夜》保留歌词，将《第二夜》至《第十夜》全部交还给器乐与加藤隆的动物画卷。没有歌词替听众下定义，每一夜的声响都像暗室里缓缓切换的幻灯片，邀请观者用自己的梦境去填满空白。",
+    "motifIds": ["motif-dream", "motif-night", "motif-lantern", "motif-animal"]
+  },
+  {
+    "id": "inter-gentou-15",
+    "arc": "gentou",
+    "type": "song_echo",
+    "titleZh": "《夏の肖像》×《パドドゥ》×《第一夜》：幻灯光影与双章节转场",
+    "references": [
+      {
+        "songId": "song-gentou-01",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-08",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-16",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "这三首曲目构成了《幻燈》全本画集的视觉光影轴心：《夏の肖像》在白昼树影中点亮第一张玻璃画片，《パドドゥ》以舞台追光下的双人舞步衔接画集明暗中段，而《第一夜》则熄灭日光、点亮暗室提灯，将画廊从夏日肖像悄然引入奇幻的动物梦夜。",
+    "motifIds": ["motif-lantern", "motif-art", "motif-summer", "motif-dream"]
+  },
+  {
+    "id": "inter-gentou-16",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章彩蛋：《さよならモルテン》× Part 2 瑞典巡礼宇宙",
+    "references": [
+      {
+        "songId": "song-gentou-12",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-elma-01",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：車窓，穿越瑞典原野的追寻列车）",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "《さよならモルテン》致敬的《尼尔斯骑鹅旅行记》本就是一部以大雁视角俯瞰瑞典全境地理的国民童话，恰好与 Part 2 中艾米和艾尔玛跨越斯德哥尔摩、维斯比与隆德的北欧巡礼遥相呼应——从地面铁轨到北方长空，瑞典始终是夜鹿宇宙里承载告别与远行的精神原乡。",
+    "motifIds": ["motif-journey", "motif-wind", "motif-loss", "motif-animal"]
+  },
+  {
+    "id": "inter-gentou-17",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章谱系：《月に吠える》×《八月、某、月明かり》×《嘘月》的月光三重奏",
+    "references": [
+      {
+        "songId": "song-gentou-06",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-daka-03",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-sousaku-05",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "贯穿 Part 2、Part 3 与 Part 4 的“月光”意象在三段篇章里折射出截然不同的情绪光谱：在 Part 2 它是照见艾米虚无焦躁的八月冷月，在 Part 3 它是包裹音乐小偷迟来告别的温柔谎月，到了 Part 4 则在萩原朔太郎诗学底色下凝练为《月に吠える》里冷峻疏离的都市孤影。",
+    "motifIds": ["motif-moonlight", "motif-night", "motif-loss", "motif-art"]
+  }
+]

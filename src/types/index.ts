@@ -2,7 +2,7 @@
 // 所有核心实体都带 arc 字段，为扩展至夜鹿全专辑（多故事线）预留。
 
 /** 故事线标识：与 src/config/arcs.ts 的篇章 id 对齐；'cross-arc' 用于跨篇章互文条目 */
-export type ArcId = 'amy-elma' | 'plagiarism' | 'cross-arc' | (string & {})
+export type ArcId = 'amy-elma' | 'plagiarism' | 'gentou' | 'cross-arc' | (string & {})
 
 /** 叙事视角：艾米（暖金）/ 艾尔玛（透明青） */
 export type Perspective = 'amy' | 'elma'
@@ -12,8 +12,8 @@ export interface BaseSong {
   id: string
   arc: ArcId
   album: string
-  /** 篇章内的叙述视角，取值随篇章而定（Part 2：amy / elma；Part 3：thief / narrator） */
-  perspective: string
+  /** 篇章内的叙述视角，取值随篇章而定（Part 2：amy / elma；Part 3：thief / narrator；Part 4 画集无叙述视角，缺省） */
+  perspective?: string
   trackNumber: number
   titleJa: string
   titleZh: string
@@ -100,6 +100,8 @@ export interface SongReference {
 }
 
 export interface LiteratureSource {
+  /** Part 4 起：指向篇章内的文学原著档案（如 lit-gentou-01） */
+  literaryWorkId?: string
   author: string
   workTitle: string
   /** 原文引语；null = 无可直接引用的原句（界面不渲染引号块） */
@@ -152,6 +154,7 @@ export interface MotifGraph {
 }
 
 export * from './plagiarism'
+export * from './gentou'
 
 /** Part 2 顶部导航的四个视图 */
 export type ViewId = 'letters' | 'intertext' | 'pilgrimage' | 'archive'
