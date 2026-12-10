@@ -2,7 +2,7 @@
 // 所有核心实体都带 arc 字段，为扩展至夜鹿全专辑（多故事线）预留。
 
 /** 故事线标识：与 src/config/arcs.ts 的篇章 id 对齐；'cross-arc' 用于跨篇章互文条目 */
-export type ArcId = 'amy-elma' | 'plagiarism' | 'gentou' | 'cross-arc' | (string & {})
+export type ArcId = 'amy-elma' | 'plagiarism' | 'gentou' | 'nininshou' | 'cross-arc' | (string & {})
 
 /** 叙事视角：艾米（暖金）/ 艾尔玛（透明青） */
 export type Perspective = 'amy' | 'elma'
@@ -155,6 +155,7 @@ export interface MotifGraph {
 
 export * from './plagiarism'
 export * from './gentou'
+export * from './nininshou'
 
 /** Part 2 顶部导航的四个视图 */
 export type ViewId = 'letters' | 'intertext' | 'pilgrimage' | 'archive'

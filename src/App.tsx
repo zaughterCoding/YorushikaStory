@@ -18,8 +18,9 @@ import { selectActiveMotifIds, selectEffectivePerspective, useArchiveStore } fro
 import { canonicalHash, parseHash, selectArcId, useRouteStore } from './store/useRouteStore'
 import { usePlagiarismStore } from './store/usePlagiarismStore'
 import { useGentouStore } from './store/useGentouStore'
+import { useNininStore } from './store/useNininStore'
 import { usePlayerStore } from './store/usePlayerStore'
-import { gentouSongById, gentouSongs, letterById, plagChapterById, songArcId } from './data'
+import { gentouSongById, gentouSongs, letterById, nininLetterById, plagChapterById, songArcId } from './data'
 import { useTourStore } from './store/useTourStore'
 import { ArchiveView } from './views/ArchiveView'
 import { HomeView } from './views/HomeView'
@@ -28,18 +29,21 @@ import { LettersView } from './views/LettersView'
 import { PilgrimageView } from './views/PilgrimageView'
 import { PlagiarismArc } from './views/plagiarism/PlagiarismArc'
 import { GentouArc } from './views/gentou/GentouArc'
+import { NininArc } from './views/nininshou/NininArc'
 
 /** 把 hash 应用到路由 / 视图状态；非规范 hash（旧链接、未知路径）就地改写，不新增历史记录 */
 function applyHash() {
-  const { route, view, plagView, gentouView, previewArcId } = parseHash(window.location.hash)
+  const { route, view, plagView, gentouView, nininView, previewArcId } = parseHash(window.location.hash)
   useRouteStore.setState({ route, previewArcId: previewArcId ?? null })
   if (view) useArchiveStore.setState({ view })
   if (plagView) usePlagiarismStore.setState({ view: plagView })
   if (gentouView) useGentouStore.setState({ view: gentouView })
+  if (nininView) useNininStore.setState({ view: nininView })
   const canonical = canonicalHash(route, {
     view: useArchiveStore.getState().view,
     plagView: usePlagiarismStore.getState().view,
     gentouView: useGentouStore.getState().view,
+    nininView: useNininStore.getState().view,
   })
   if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical)
 }
@@ -53,14 +57,15 @@ function useHashRoute() {
   const view = useArchiveStore((s) => s.view)
   const plagView = usePlagiarismStore((s) => s.view)
   const gentouView = useGentouStore((s) => s.view)
+  const nininView = useNininStore((s) => s.view)
   useEffect(() => {
     window.addEventListener('hashchange', applyHash)
     return () => window.removeEventListener('hashchange', applyHash)
   }, [])
   useEffect(() => {
-    const next = canonicalHash(route, { view, plagView, gentouView })
+    const next = canonicalHash(route, { view, plagView, gentouView, nininView })
     if (window.location.hash !== next) window.history.pushState(null, '', next)
-  }, [route, view, plagView, gentouView])
+  }, [route, view, plagView, gentouView, nininView])
 }
 
 /**
@@ -89,6 +94,9 @@ function useArcLifecycle() {
       useArchiveStore.setState({ activeSongId: chapter?.relatedSongIds[0] ?? null })
     } else if (arcId === 'gentou') {
       useArchiveStore.setState({ activeSongId: gentouSongs[0].id })
+    } else if (arcId === 'nininshou') {
+      const letter = nininLetterById.get(useNininStore.getState().activeLetterId)
+      useArchiveStore.setState({ activeSongId: letter?.relatedSongIds[0] ?? null })
     }
   }, [arcId])
 }
@@ -138,6 +146,17 @@ export default function App() {
             transition={{ duration: 0.35 }}
           >
             <GentouArc />
+          </motion.div>
+        ) : arcId === 'nininshou' ? (
+          <motion.div
+            key="arc-nininshou"
+            className="flex min-h-full flex-1 flex-col max-md:min-h-dvh lg:h-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <NininArc />
           </motion.div>
         ) : (
           <motion.div

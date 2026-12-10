@@ -3,9 +3,11 @@
 //   · Part 2（amy-elma）沿用 v1.0 的导出名：songs / letters / locations / intertextualities / motifGraph …
 //   · Part 3（plagiarism）以 plag* 前缀导出：plagSongs / plagChapters / plagIntertexts / plagMotifGraph …
 //   · Part 4（gentou）以 gentou* 前缀导出：gentouSongs / gentouLiteraryWorks / gentouIntertexts / gentouMotifGraph …（曲目并入 allSongs）
+//   · Part 5（nininshou）以 ninin* 前缀导出：nininSongs / nininLetters / nininIntertexts / nininMotifGraph …（曲目并入 allSongs）
 //   · 全局播放器、氛围背景等跨篇章组件使用 allSongs / allSongById / songArcId。
 import type {
   BaseSong,
+  Correspondence,
   GentouChapter,
   GentouArtwork,
   GentouSong,
@@ -15,6 +17,8 @@ import type {
   Location,
   MotifGraph,
   MotifNode,
+  NininAct,
+  NininSong,
   PlagiarismChapter,
   PlagiarismSong,
   Song,
@@ -34,6 +38,10 @@ import gentouLiteraryJson from './arcs/gentou/literaryWorks.json'
 import gentouIntertextJson from './arcs/gentou/intertextuality.json'
 import gentouMotifsJson from './arcs/gentou/motifs.json'
 import gentouArtworksJson from './arcs/gentou/artworks.json'
+import nininSongsJson from './arcs/nininshou/songs.json'
+import nininLettersJson from './arcs/nininshou/correspondences.json'
+import nininIntertextJson from './arcs/nininshou/intertextuality.json'
+import nininMotifsJson from './arcs/nininshou/motifs.json'
 
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]))
 
@@ -130,12 +138,60 @@ export const artworkSrc = (a: GentouArtwork) => (a.image ? `${import.meta.env.BA
 export const gentouLiteraryWorksBySong = (songId: string) =>
   gentouLiteraryWorks.filter((w) => w.relatedSongIds.includes(songId))
 
+// ———————— Part 5 · 二人称 ————————
+
+/** 按曲序排列：第一幕 1–5 / 第二幕 6–12 / 第三幕 13–18 / 第四幕 19–22 */
+export const nininSongs = [...(nininSongsJson as NininSong[])].sort((a, b) => a.trackNumber - b.trackNumber)
+/** 已按 order 排序：书简队列直接使用 */
+export const nininLetters = [...(nininLettersJson as Correspondence[])].sort((a, b) => a.order - b.order)
+export const nininIntertexts = nininIntertextJson as Intertextuality[]
+export const nininMotifGraph = nininMotifsJson as MotifGraph
+
+export const nininSongById = byId(nininSongs)
+export const nininLetterById = byId(nininLetters)
+export const nininIntertextById = byId(nininIntertexts)
+export const nininMotifById: Map<string, MotifNode> = byId(nininMotifGraph.nodes)
+
+export const NININ_ACTS: NininAct[] = ['act-1', 'act-2', 'act-3', 'act-4']
+/** 四幕标签（取自曲目的 actLabelZh） */
+export const NININ_ACT_LABEL: Record<NininAct, { no: number; zh: string }> = {
+  'act-1': { no: 1, zh: '序章与初识' },
+  'act-2': { no: 2, zh: '诗稿与引用' },
+  'act-3': { no: 3, zh: '裂痕与悬疑' },
+  'act-4': { no: 4, zh: '终章与回响' },
+}
+export const nininSongsByAct = (act: NininAct) => nininSongs.filter((s) => s.act === act)
+export const nininLettersByAct = (act: NininAct) => nininLetters.filter((l) => l.act === act)
+/** 某曲目参与的互文条目（含跨篇章条目） */
+export const nininIntertextsBySong = (songId: string) =>
+  nininIntertexts.filter((i) => i.references.some((r) => r.songId === songId))
+/** 某封书简关联曲目所涉及的全部互文条目（去重，保持原顺序） */
+export const nininIntertextsByLetter = (letterId: string) => {
+  const songIds = new Set(nininLetterById.get(letterId)?.relatedSongIds ?? [])
+  return nininIntertexts.filter((i) => i.references.some((r) => songIds.has(r.songId)))
+}
+export const nininSongsByMotif = (motifId: string) => nininSongs.filter((s) => s.motifIds.includes(motifId))
+/** 某曲目所属的第一封书简 */
+export const nininLetterBySong = (songId: string) => nininLetterById.get(nininSongById.get(songId)?.correspondenceIds[0] ?? '') ?? null
+/** Part 5 与 Part 2 / 3 / 4 共享的意象 id → 出现的篇章 */
+export const nininSharedMotifParts: ReadonlyMap<string, string[]> = new Map(
+  nininMotifGraph.nodes
+    .map(
+      (m) =>
+        [
+          m.id,
+          [motifById.has(m.id) && 'Part 2', plagMotifById.has(m.id) && 'Part 3', gentouMotifById.has(m.id) && 'Part 4'].filter(Boolean) as string[],
+        ] as const,
+    )
+    .filter(([, parts]) => parts.length > 0),
+)
+
 // ———————— 跨篇章聚合（全局播放器） ————————
 
-export type AnySong = Song | PlagiarismSong | GentouSong
+export type AnySong = Song | PlagiarismSong | GentouSong | NininSong
 
-/** 全部已开放篇章的曲目，按篇章顺序（Part 2 → Part 3 → Part 4）与曲序排列；播放器续播也按此顺序 */
-export const allSongs: AnySong[] = [...songs, ...plagSongs, ...gentouSongs]
+/** 全部已开放篇章的曲目，按篇章顺序（Part 2 → Part 5）与曲序排列；播放器续播也按此顺序 */
+export const allSongs: AnySong[] = [...songs, ...plagSongs, ...gentouSongs, ...nininSongs]
 export const allSongById = byId<AnySong>(allSongs)
 
 /** 曲目所属篇章 id（未知曲目为 null） */
@@ -146,6 +202,7 @@ export const songsInArc = (arcId: string): AnySong[] => allSongs.filter((s) => s
 
 export const isPlagiarismSong = (s: BaseSong | null | undefined): s is PlagiarismSong => s?.arc === 'plagiarism'
 export const isGentouSong = (s: BaseSong | null | undefined): s is GentouSong => s?.arc === 'gentou'
+export const isNininSong = (s: BaseSong | null | undefined): s is NininSong => s?.arc === 'nininshou'
 
 /** Part 4 两章的日文章名 */
 export const GENTOU_CHAPTER_LABEL: Record<GentouChapter, { ja: string; zh: string; no: number }> = {
@@ -159,6 +216,7 @@ const ALBUM_LABEL_JA: Record<string, string> = {
   plagiarism: '『盗作』',
   creation: '『創作』',
   gentou: '『幻燈』',
+  nininshou: '『二人称』',
 }
 /** 曲目所属专辑的日文书名号标签；Part 3 附带卡带面，如「『盗作』Side A」；Part 4 附带章名，如「『幻燈』夏の肖像」 */
 export const albumLabelJa = (s: AnySong) => {
