@@ -177,6 +177,8 @@
     { "source": "motif-night", "target": "motif-moonlight", "relationZh": "月夜街巷里的孤犬凝视" },
     { "source": "motif-night", "target": "motif-dream", "relationZh": "十个夜晚串联起的奇幻器乐长廊" },
     { "source": "motif-flower", "target": "motif-spring", "relationZh": "地粮日常里换新的瓶花与微风" },
+    { "source": "motif-music", "target": "motif-art", "relationZh": "声音与绘画彼此映照的「可聆听画集」" },
+    { "source": "motif-music", "target": "motif-dream", "relationZh": "脱离歌词后以纯器乐编织的九夜梦境" },
     { "source": "motif-lantern", "target": "song-gentou-01", "relationZh": "画集开篇点亮的盛夏玻璃幻灯片" },
     { "source": "motif-journey", "target": "song-gentou-02", "relationZh": "化用万叶集离别和歌的沦落他乡" },
     { "source": "motif-animal", "target": "song-gentou-03", "relationZh": "不来梅动物乐手抛开烦恼的自由出走" },
