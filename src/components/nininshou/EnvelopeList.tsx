@@ -8,7 +8,7 @@ import type { Correspondence } from '../../types'
 import { PERSPECTIVE_META } from './meta'
 
 /** 邮戳上的发行字样 */
-export const POSTMARK_ISSUER = '講談社 2026'
+export const POSTMARK_ISSUER = '書簡郵便 2026'
 
 const KANJI_DIGIT = '〇一二三四五六七八九'
 /** 01 → 〇一，14 → 一四 */

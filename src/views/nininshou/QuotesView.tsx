@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion'
 import { BookOpen, Link2, Music2, Quote } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { IntertextCard } from '../../components/nininshou/IntertextCard'
+import { CitationCard } from '../../components/nininshou/CitationCard'
 import { nininIntertexts } from '../../data'
 import { useNininStore, type NininQuoteFilter } from '../../store/useNininStore'
 import type { Intertextuality } from '../../types'
@@ -62,11 +62,11 @@ export function QuotesView() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="mt-5 columns-1 gap-4 md:columns-2 2xl:columns-3"
+        className="mt-3 columns-1 gap-5 md:columns-2 2xl:columns-3"
       >
-        {list.map((i) => (
-          <div key={i.id} className="mb-4 break-inside-avoid">
-            <IntertextCard inter={i} />
+        {list.map((i, n) => (
+          <div key={i.id} className="break-inside-avoid pb-3 pt-1">
+            <CitationCard inter={i} index={n} />
           </div>
         ))}
       </motion.div>
