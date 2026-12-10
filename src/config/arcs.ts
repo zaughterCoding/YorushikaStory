@@ -1,0 +1,190 @@
+// 篇章注册表：夜鹿宇宙的 6 大主题展厅。Home 总大厅、顶栏篇章切换胶囊、路由与氛围背景都只读这里。
+//
+// 新增 / 开放一个篇章：
+//   1. 在 src/data/arcs/<id>/ 放入该篇章的 JSON（契约见 src/data/arcs/README.md）；
+//   2. 把下方对应条目的 status 改为 'available' 并填写 route；
+//   3. 在 App 的篇章路由表里挂载该篇章的视图组件。
+// Part 2（amy-elma）为 v1.0 既有篇章，数据暂留在 src/data/ 根目录，保持零破坏。
+
+export type ArcStatus = 'available' | 'in_progress' | 'coming_soon'
+
+export interface ArcAlbum {
+  titleJa: string
+  titleZh: string
+  year: number
+  /** 'album' | 'ep' | 'single' 等 */
+  kind?: string
+}
+
+export interface ArcMood {
+  /** 氛围背景的三团光晕（亮色 / 深色各一套） */
+  light: [string, string, string]
+  dark: [string, string, string]
+}
+
+export interface ArcMeta {
+  /** 与数据中的 ArcId 对齐，同时用于路由 #/arc/<id> 与数据目录 src/data/arcs/<id>/ */
+  id: string
+  partNumber: number
+  titleJa: string
+  titleZh: string
+  subtitleZh: string
+  albums: ArcAlbum[]
+  /** 展示用年份，如 "2017–2018" / "持续更新" */
+  years: string
+  status: ArcStatus
+  /** 可进入的篇章才有路由；未开放为 null */
+  route: string | null
+  accentColorLight: string
+  accentColorDark: string
+  moodGradient: ArcMood
+  /** 展厅载体，如「2.5D 瑞典地图与木箱书信」 */
+  carrierLabelZh: string
+  /** 卡片 / 胶囊上的短载体标签，如「木箱书信」 */
+  carrierShortZh: string
+  /** 一句话展厅导语 */
+  introZh: string
+  /** 规划中的互动形式（预告浮层展示） */
+  plannedFeaturesZh: string[]
+  /** 数据目录（相对 src/data/） */
+  dataDir: string
+}
+
+export const ARCS: ArcMeta[] = [
+  {
+    id: 'natsukusa',
+    partNumber: 1,
+    titleJa: '夏草と負け犬',
+    titleZh: '夏草与败犬',
+    subtitleZh: '被夏草挡住的视线，与不需要安可的败犬',
+    albums: [
+      { titleJa: '夏草が邪魔をする', titleZh: '夏草碍事', year: 2017, kind: 'mini album' },
+      { titleJa: '負け犬にアンコールはいらない', titleZh: '败犬不需要安可', year: 2018, kind: 'mini album' },
+    ],
+    years: '2017–2018',
+    status: 'coming_soon',
+    route: null,
+    accentColorLight: '#4f8a5b',
+    accentColorDark: '#9fd39a',
+    moodGradient: { light: ['#bfe3b4', '#f4e2a6', '#a9d6e6'], dark: ['#1f4a37', '#3d4a24', '#1d3b52'] },
+    carrierLabelZh: '夏日胶片放映室',
+    carrierShortZh: '胶片放映室',
+    introZh: '两张迷你专辑里反复出现的夏天、少年与告别，被剪成一卷卷褪色的夏日胶片。',
+    plannedFeaturesZh: ['胶片帧逐格翻看歌词意象', '「夏」相关意象的放映时间轴', '与后续篇章的意象回声索引'],
+    dataDir: 'arcs/natsukusa',
+  },
+  {
+    id: 'amy-elma',
+    partNumber: 2,
+    titleJa: '時空の書信',
+    titleZh: '时空书信',
+    subtitleZh: '艾米寄出的木箱，与艾尔玛循迹而来的夏天',
+    albums: [
+      { titleJa: 'だから僕は音楽を辞めた', titleZh: '所以我放弃了音乐', year: 2019, kind: 'album' },
+      { titleJa: 'エルマ', titleZh: '艾尔玛', year: 2019, kind: 'album' },
+    ],
+    years: '2019',
+    status: 'available',
+    route: '#/arc/amy-elma',
+    accentColorLight: '#2e6f95',
+    accentColorDark: '#6bc5d2',
+    moodGradient: { light: ['#a9d3ee', '#f6dfb0', '#a8dcd5'], dark: ['#1f3b63', '#22405e', '#2a3558'] },
+    carrierLabelZh: '2.5D 瑞典地图与木箱书信',
+    carrierShortZh: '木箱书信',
+    introZh: '跟随双视角的书信与日记走过瑞典的夏天，在地图、互文与圣地实景之间往返。',
+    plannedFeaturesZh: ['7 站故事导览', '时空书信与双视角时间轴', '文学互文索引', '圣地巡礼与实景明信片', '逐轨考证图鉴'],
+    dataDir: '.',
+  },
+  {
+    id: 'plagiarism',
+    partNumber: 3,
+    titleJa: '盗作と創作',
+    titleZh: '盗作与创作',
+    subtitleZh: '一个盗作者的独白，与它留在磁带背面的回声',
+    albums: [
+      { titleJa: '盗作', titleZh: '盗作', year: 2020, kind: 'album' },
+      { titleJa: '創作', titleZh: '创作', year: 2021, kind: 'ep' },
+    ],
+    years: '2020–2021',
+    status: 'in_progress',
+    route: null,
+    accentColorLight: '#9a5a3c',
+    accentColorDark: '#d08a5e',
+    moodGradient: { light: ['#e8c7a6', '#d9a6a0', '#f1e1c4'], dark: ['#4a2a22', '#5a2630', '#3b3024'] },
+    carrierLabelZh: '双面旧卡带与小说档案',
+    carrierShortZh: '双面旧卡带',
+    introZh: 'A 面是盗作者的自白，B 面是被借来的旋律与文本——翻面重听，追查每一处「盗作」的出处。',
+    plannedFeaturesZh: ['A / B 双面卡带翻面播放', '附属小说的章节档案与批注', '旋律与文本「引用出处」追查表'],
+    dataDir: 'arcs/plagiarism',
+  },
+  {
+    id: 'gentou',
+    partNumber: 4,
+    titleJa: '幻燈',
+    titleZh: '幻燈画廊',
+    subtitleZh: '每一首歌，都是一幅被投在墙上的画',
+    albums: [{ titleJa: '幻燈', titleZh: '幻灯', year: 2023, kind: 'album' }],
+    years: '2023',
+    status: 'coming_soon',
+    route: null,
+    accentColorLight: '#a8823a',
+    accentColorDark: '#e3c27a',
+    moodGradient: { light: ['#f3e6c4', '#e9d9b8', '#d8e0e6'], dark: ['#3d3423', '#2e2a20', '#2a3140'] },
+    carrierLabelZh: '沉浸式线上美术馆',
+    carrierShortZh: '线上美术馆',
+    introZh: '把画集与音乐并置成一座可以漫步的展厅，在画框之间听见歌。',
+    plannedFeaturesZh: ['逐幅画作的展签与歌曲对照', '可漫步的展厅动线', '画面意象与歌词的细读批注'],
+    dataDir: 'arcs/gentou',
+  },
+  {
+    id: 'nininshou',
+    partNumber: 5,
+    titleJa: '二人称',
+    titleZh: '二人称',
+    subtitleZh: '写给「你」的信，尚未拆封',
+    albums: [{ titleJa: '二人称', titleZh: '二人称', year: 2026, kind: 'album' }],
+    years: '2026',
+    status: 'coming_soon',
+    route: null,
+    accentColorLight: '#b5453a',
+    accentColorDark: '#e07a6c',
+    moodGradient: { light: ['#f2cfc6', '#f5e8d6', '#e6d3d0'], dark: ['#4a2023', '#3a2a26', '#30242e'] },
+    carrierLabelZh: '可拆封邮筒与原稿纸批注',
+    carrierShortZh: '邮筒与原稿纸',
+    introZh: '一只红色邮筒和一叠原稿纸：拆开信封，读到写给「你」的那一行字。',
+    plannedFeaturesZh: ['可拆封的信件交互', '原稿纸格子上的逐句批注', '与前作书信体叙事的对照'],
+    dataDir: 'arcs/nininshou',
+  },
+  {
+    id: 'singles',
+    partNumber: 6,
+    titleJa: '拾遺館',
+    titleZh: '拾遗馆',
+    subtitleZh: '没有收进专辑的歌，和与影像相遇的那些瞬间',
+    albums: [],
+    years: '持续更新',
+    status: 'coming_soon',
+    route: null,
+    accentColorLight: '#3f4a5a',
+    accentColorDark: '#b9c4d4',
+    moodGradient: { light: ['#d9dee6', '#ece9e2', '#cfd8e2'], dark: ['#1c222c', '#262a33', '#1a2430'] },
+    carrierLabelZh: '极简黑胶单曲架',
+    carrierShortZh: '黑胶单曲架',
+    introZh: '未收录单曲与影视联动作品，一张张插在单曲架上，随时补充。',
+    plannedFeaturesZh: ['按发行时间排列的单曲架', '影视联动作品的出处卡片', '与各篇章的意象交叉索引'],
+    dataDir: 'arcs/singles',
+  },
+]
+
+export const arcById = new Map(ARCS.map((a) => [a.id, a]))
+
+/** 当前唯一可进入的既有篇章 */
+export const DEFAULT_ARC_ID = 'amy-elma'
+
+export const partLabel = (a: ArcMeta) => `PART ${String(a.partNumber).padStart(2, '0')}`
+
+export const STATUS_LABEL_ZH: Record<ArcStatus, string> = {
+  available: '可探索',
+  in_progress: '策展制作中',
+  coming_soon: '敬请期待',
+}

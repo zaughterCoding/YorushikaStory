@@ -7,12 +7,13 @@ import { MiniBars } from './Visualizer'
 
 export const MINI_PLAYER_H = 52
 
-export function MobileMiniPlayer() {
+/** withTabBar=false（Home 大厅无底部导航）时贴底悬浮 */
+export function MobileMiniPlayer({ withTabBar = true }: { withTabBar?: boolean }) {
   const { song, hasLocal, progress, playing, isPlaying, playerOpen, setPlayerOpen, onPlay } = useNowPlaying()
   return (
     <div
       className="glass-panel fixed inset-x-2 z-40 flex items-center gap-1 overflow-hidden !rounded-xl px-1.5 md:hidden"
-      style={{ bottom: `calc(${TAB_BAR_H + 6}px + env(safe-area-inset-bottom))`, height: MINI_PLAYER_H }}
+      style={{ bottom: `calc(${withTabBar ? TAB_BAR_H + 6 : 10}px + env(safe-area-inset-bottom))`, height: MINI_PLAYER_H }}
     >
       {/* 进度细线 */}
       <span className="absolute inset-x-0 bottom-0 h-0.5 bg-veil/5">

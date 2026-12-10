@@ -5,62 +5,120 @@ import { AmbientBackdrop } from './components/AmbientBackdrop'
 import { Footer } from './components/layout/Footer'
 import { MobileTabBar, TAB_BAR_H } from './components/layout/MobileTabBar'
 import { TopNav } from './components/layout/TopNav'
+import { PhotoLightbox } from './components/photo/PhotoLightbox'
 import { MINI_PLAYER_H, MobileMiniPlayer } from './components/player/MobileMiniPlayer'
 import { PlayerPopover } from './components/player/PlayerPopover'
 import { usePlayerFollow } from './components/player/usePlayerFollow'
-import { PhotoLightbox } from './components/photo/PhotoLightbox'
 import { TourView } from './components/tour/TourView'
 import { WelcomeOverlay } from './components/tour/WelcomeOverlay'
+import { DEFAULT_ARC_ID } from './config/arcs'
 import { selectActiveMotifIds, selectEffectivePerspective, useArchiveStore } from './store/useArchiveStore'
+import { canonicalHash, parseHash, selectArcId, useRouteStore } from './store/useRouteStore'
 import { useTourStore } from './store/useTourStore'
-import type { ViewId } from './types'
 import { ArchiveView } from './views/ArchiveView'
+import { HomeView } from './views/HomeView'
 import { IntertextView } from './views/IntertextView'
 import { LettersView } from './views/LettersView'
 import { PilgrimageView } from './views/PilgrimageView'
 
-const VIEWS: ViewId[] = ['letters', 'intertext', 'pilgrimage', 'archive']
-const viewFromHash = (): ViewId | null => {
-  const v = window.location.hash.replace(/^#\/?/, '') as ViewId
-  return VIEWS.includes(v) ? v : null
+/** 把 hash 应用到路由 / 视图状态；非规范 hash（旧链接、未知路径）就地改写，不新增历史记录 */
+function applyHash() {
+  const { route, view, previewArcId } = parseHash(window.location.hash)
+  useRouteStore.setState({ route, previewArcId: previewArcId ?? null })
+  if (view) useArchiveStore.setState({ view })
+  const canonical = canonicalHash(route, view ?? useArchiveStore.getState().view)
+  if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical)
 }
 
-// 首屏直接按 hash 初始化视图（在首次渲染之前），避免先写回默认视图
-const initialView = viewFromHash()
-if (initialView) useArchiveStore.setState({ view: initialView })
+// 首屏直接按 hash 初始化（在首次渲染之前），避免先渲染大厅再跳转
+applyHash()
 
-/** 视图 ↔ URL hash 同步：GitHub Pages 上无需服务端路由即可分享 / 前进后退 */
-function useHashView() {
+/** 路由 ↔ URL hash 同步：前进后退、旧链接重定向、分享链接 */
+function useHashRoute() {
+  const route = useRouteStore((s) => s.route)
   const view = useArchiveStore((s) => s.view)
-  const setView = useArchiveStore((s) => s.setView)
   useEffect(() => {
-    const onHash = () => {
-      const v = viewFromHash()
-      if (v) setView(v)
-    }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
-  }, [setView])
+    window.addEventListener('hashchange', applyHash)
+    return () => window.removeEventListener('hashchange', applyHash)
+  }, [])
   useEffect(() => {
-    if (viewFromHash() !== view) window.history.pushState(null, '', `#/${view}`)
-  }, [view])
+    const next = canonicalHash(route, view)
+    if (window.location.hash !== next) window.history.pushState(null, '', next)
+  }, [route, view])
+}
+
+/** 篇章切换时的附带行为：进入 Part 2 首次弹序章；回大厅收起导览、滚回顶部 */
+function useArcLifecycle() {
+  const arcId = useRouteStore(selectArcId)
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+    if (arcId === DEFAULT_ARC_ID) useTourStore.getState().autoWelcome()
+    else useTourStore.getState().leave()
+  }, [arcId])
 }
 
 export default function App() {
-  const view = useArchiveStore((s) => s.view)
-  const activeSongId = useArchiveStore((s) => s.activeSongId)
-  const activeMotifIds = useArchiveStore(useShallow(selectActiveMotifIds))
-  const perspective = useArchiveStore(selectEffectivePerspective)
-  const touring = useTourStore((s) => s.active)
-  useHashView()
+  const arcId = useRouteStore(selectArcId)
+  useHashRoute()
+  useArcLifecycle()
   usePlayerFollow()
 
   return (
     <div className="flex min-h-full flex-col max-md:min-h-dvh max-md:overflow-x-clip lg:h-full">
-      <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
+      <Backdrop inArc={!!arcId} />
+      {/* 全局层：播放器（跨大厅 / 篇章持续播放）与实景大图 */}
       <PlayerPopover />
-      <WelcomeOverlay />
       <PhotoLightbox />
+      <AnimatePresence mode="wait">
+        {arcId === DEFAULT_ARC_ID ? (
+          <motion.div
+            key="arc-amy-elma"
+            className="flex min-h-full flex-1 flex-col max-md:min-h-dvh lg:h-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <AmyElmaArc />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="home"
+            className="flex min-h-full flex-1 flex-col max-md:min-h-dvh"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <HomeView />
+            <MobileMiniPlayer withTabBar={false} />
+            <div aria-hidden className="shrink-0 md:hidden" style={{ height: `calc(${MINI_PLAYER_H + 18}px + env(safe-area-inset-bottom))` }} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+/** 氛围背景：篇章内随叙事焦点联动；大厅使用中性默认氛围 */
+function Backdrop({ inArc }: { inArc: boolean }) {
+  const activeSongId = useArchiveStore((s) => s.activeSongId)
+  const activeMotifIds = useArchiveStore(useShallow(selectActiveMotifIds))
+  const perspective = useArchiveStore(selectEffectivePerspective)
+  return inArc ? (
+    <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
+  ) : (
+    <AmbientBackdrop activeSongId={null} activeMotifIds={[]} perspective="amy" />
+  )
+}
+
+/** Part 2 · 时空书信：v1.0 全部功能原样挂载 */
+function AmyElmaArc() {
+  const view = useArchiveStore((s) => s.view)
+  const touring = useTourStore((s) => s.active)
+  return (
+    <>
+      <WelcomeOverlay />
       {/* 导览模式：全屏地图舞台，卸载工作台（避免同时存在两个地图实例） */}
       <AnimatePresence>{touring && <TourView />}</AnimatePresence>
       {!touring && (
@@ -94,6 +152,6 @@ export default function App() {
           />
         </>
       )}
-    </div>
+    </>
   )
 }

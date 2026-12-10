@@ -38,7 +38,7 @@ npm run preview    # 预览生产构建
 
 ## 部署（GitHub Pages）
 
-仓库已包含 `.github/workflows/deploy.yml`。首次使用：在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，之后每次推送到 `main` 都会自动构建并部署。`vite.config.ts` 使用 `base: './'`，部署在任意子路径下都无需修改配置；视图通过 URL hash（如 `#/pilgrimage`）切换，可直接分享。
+仓库已包含 `.github/workflows/deploy.yml`。首次使用：在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，之后每次推送到 `main` 都会自动构建并部署。`vite.config.ts` 使用 `base: './'`，部署在任意子路径下都无需修改配置；视图通过 URL hash 切换，可直接分享：`#/` 为 Home 档案总大厅，Part 2 位于 `#/arc/amy-elma/<view>`（如 `#/arc/amy-elma/pilgrimage`）；v1.0 旧链接 `#/letters`、`#/pilgrimage` 等会自动重定向，未知路径回到大厅。篇章注册表见 `src/config/arcs.ts`，篇章数据目录规范见 `src/data/arcs/README.md`。
 
 ## 数据
 

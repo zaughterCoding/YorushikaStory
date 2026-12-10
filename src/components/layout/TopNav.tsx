@@ -1,9 +1,11 @@
 import { Compass, Moon, Sun } from 'lucide-react'
 import { useArchiveStore } from '../../store/useArchiveStore'
+import { useRouteStore } from '../../store/useRouteStore'
 import { useTourStore } from '../../store/useTourStore'
 import { useThemeStore } from '../../theme'
 import type { ViewId } from '../../types'
 import { PlayerCapsule } from '../player/PlayerCapsule'
+import { ArcSwitcher } from './ArcSwitcher'
 
 const TABS: { id: ViewId; ja: string; en: string }[] = [
   { id: 'letters', ja: '時空の書信', en: 'Time & Letters' },
@@ -93,18 +95,35 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
   )
 }
 
+/** 点击 Logo 返回 Home 档案总大厅；标题下方一行是篇章切换胶囊（如「Part 2 · 时空书信 ▾」） */
 function Logo() {
+  const goHome = useRouteStore((s) => s.goHome)
   return (
-    <div className="flex items-center gap-3">
-      <svg viewBox="0 0 40 28" className="h-7 w-10 text-foam max-md:h-6 max-md:w-8" aria-hidden>
+    <div className="flex items-center gap-3 max-md:gap-2">
+      <button type="button" onClick={goHome} title="返回档案总大厅" aria-label="返回档案总大厅" className="shrink-0 rounded-md transition hover:opacity-75">
+        <LogoMark />
+      </button>
+      <div className="leading-tight">
+        <h1 className="whitespace-nowrap font-display text-xl max-md:text-[16px] font-semibold tracking-wide text-foam xl:text-2xl">
+          <button type="button" onClick={goHome} title="返回档案总大厅" className="transition hover:opacity-75">
+            YORUSHIKA ARCHIVE
+          </button>
+        </h1>
+        {/* 篇章切换胶囊：占据原副标题行，不挤占视图导航的宽度 */}
+        <div className="-mt-0.5 md:mt-0">
+          <ArcSwitcher compact />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function LogoMark({ className = 'h-7 w-10 max-md:h-6 max-md:w-8' }: { className?: string }) {
+  return (
+      <svg viewBox="0 0 40 28" className={`text-foam ${className}`} aria-hidden>
         <circle cx="20" cy="14" r="6" fill="none" stroke="currentColor" strokeWidth="1.6" />
         <path d="M12 14a8 8 0 0 1 3.5-6.6M28 14a8 8 0 0 1-3.5 6.6M12 14a8 8 0 0 0 3.5 6.6M28 14a8 8 0 0 0-3.5-6.6" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" />
         <path d="M4 14l4-4M4 14l4 4M36 14l-4-4M36 14l-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
-      <div className="leading-tight">
-        <h1 className="whitespace-nowrap font-display text-xl max-md:text-[17px] font-semibold tracking-wide text-foam xl:text-2xl">YORUSHIKA ARCHIVE</h1>
-        <p className="whitespace-nowrap font-serif text-xs text-foam/70 max-md:hidden xl:text-sm">ヨルシカ文学・時空書信宇宙</p>
-      </div>
-    </div>
   )
 }

@@ -1,4 +1,4 @@
-// 序章弹窗：首次访问时出现（localStorage 记录），顶栏「开启导览」可随时重看。
+// 序章弹窗：首次进入 Part 2 展厅时出现（localStorage 记录），顶栏「开启导览」可随时重看。
 import { AnimatePresence, motion } from 'framer-motion'
 import { Compass } from 'lucide-react'
 import { useEffect, useRef } from 'react'

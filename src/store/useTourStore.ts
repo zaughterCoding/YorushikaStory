@@ -1,4 +1,5 @@
-// 故事导览状态：序章弹窗、导览开关与当前站次。
+// 故事导览状态（Part 2 专属）：序章弹窗、导览开关与当前站次。
+// v2.0：序章不再在打开网站时弹出，而是在首次进入 Part 2 展厅时触发（见 autoWelcome），不挡住 Home 大厅。
 // 切站时把这一站的书信 / 地点 / 曲目写进 useArchiveStore，地图 flyTo、氛围背景、播放器都随之联动。
 import { create } from 'zustand'
 import { tourStops, type TourStop } from '../data/tourStops'
@@ -41,6 +42,10 @@ interface TourState {
   active: boolean
   index: number
   openWelcome: () => void
+  /** 首次进入 Part 2 时自动弹出序章（看过一次后不再自动弹出） */
+  autoWelcome: () => void
+  /** 离开 Part 2（回大厅）：收起序章与导览 */
+  leave: () => void
   /** 关闭序章（跳过，直接自由探索） */
   dismissWelcome: () => void
   start: (index?: number) => void
@@ -52,11 +57,15 @@ interface TourState {
 }
 
 export const useTourStore = create<TourState>()((set, get) => ({
-  welcomeOpen: !readSeen(),
+  welcomeOpen: false,
   active: false,
   index: 0,
 
   openWelcome: () => set({ welcomeOpen: true }),
+  autoWelcome: () => {
+    if (!readSeen() && !get().active) set({ welcomeOpen: true })
+  },
+  leave: () => set({ welcomeOpen: false, active: false }),
   dismissWelcome: () => {
     markSeen()
     set({ welcomeOpen: false })
