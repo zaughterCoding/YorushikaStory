@@ -145,6 +145,7 @@ function GalleryStrip() {
   // 键盘 ← / →：在输入框外切换展品
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (useGentouStore.getState().tourIndex !== null) return
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
       const t = e.target as HTMLElement | null
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.getAttribute('role') === 'slider')) return

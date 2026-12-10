@@ -484,6 +484,38 @@ if (Object.values(p4).every(Boolean)) {
   const litCovered = new Set(p4.inters.map((i) => i.literature?.literaryWorkId).filter(Boolean))
   for (const w of p4.works) if (!litCovered.has(w.id)) warn(`[覆盖] 原著 ${w.id} 未被任何互文条目引用`)
 
+  // Part 4 策展人导览（存在时才检查）
+  const gTourFile = join(P4_DIR, 'tourStops.ts')
+  if (existsSync(gTourFile)) {
+    const src = readFileSync(gTourFile, 'utf8')
+    const gInter = new Map(p4.inters.map((i) => [i.id, i]))
+    const blocks = src.split(/\bid:\s*'(tour-[\w-]+)'/).slice(1)
+    const T = 'gentou/tourStops.ts'
+    if (!blocks.length) err(`[${T}] 未解析到任何导览站`)
+    for (let i = 0; i < blocks.length; i += 2) {
+      const id = blocks[i]
+      const body = blocks[i + 1]
+      const field = (key) => body.match(new RegExp(`\\b${key}:\\s*'([^']+)'`))?.[1]
+      const songId = field('songId')
+      const workId = field('literaryWorkId')
+      const intertextId = field('intertextId')
+      const also = [...(body.match(/\balsoSongIds:\s*\[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1])
+      if (!songId) {
+        err(`[${T}] ${id} 缺少 songId`)
+        continue
+      }
+      ref(T, id, 'songId', songId, gSong, F('songs.json'))
+      for (const s of also) ref(T, id, 'alsoSongIds', s, gSong, F('songs.json'))
+      if (workId) ref(T, id, 'literaryWorkId', workId, gWork, F('literaryWorks.json'))
+      if (intertextId) ref(T, id, 'intertextId', intertextId, gInter, F('intertextuality.json'))
+      const inter = intertextId && gInter.get(intertextId)
+      if (inter && !inter.references.some((r) => r.songId === songId || also.includes(r.songId))) warn(`[${T}] ${id}：互文 ${intertextId} 未引用本站曲目`)
+      const w = workId && gWork.get(workId)
+      if (w && !w.relatedSongIds.some((s) => s === songId || also.includes(s))) warn(`[${T}] ${id}：原著 ${workId} 与本站曲目无关联`)
+    }
+    infos.push(`Part 4 策展人导览：${blocks.length / 2} 站`)
+  }
+
   const vocalRefs = p4.inters.flatMap((i) => i.references).filter((r) => !(gSong.get(r.songId) ?? songMap.get(r.songId) ?? p3Songs.get(r.songId))?.isInstrumental)
   infos.push(
     `Part 4 人声曲目歌词切片待补录：${vocalRefs.filter((r) => !r.lyricJa).length}/${vocalRefs.length} 处（未逐字核实的拟句已清空）`,

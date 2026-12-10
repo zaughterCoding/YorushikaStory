@@ -3,6 +3,7 @@
 import { create } from 'zustand'
 import { useMemo } from 'react'
 import { gentouSongById, gentouSongs } from '../data'
+import { gentouTourStops } from '../data/arcs/gentou/tourStops'
 import type { GentouChapter, GentouViewId } from '../types'
 import { useArchiveStore } from './useArchiveStore'
 import { usePlayerStore } from './usePlayerStore'
@@ -23,6 +24,8 @@ interface GentouState {
   hoveredMotifId: string | null
   /** 画廊漫游右侧的意象星图抽屉 */
   motifDrawerOpen: boolean
+  /** 策展人导览：当前站序号；null = 未在导览 */
+  tourIndex: number | null
 
   setView: (view: GentouViewId) => void
   setChapterFilter: (f: GentouChapterFilter) => void
@@ -32,15 +35,21 @@ interface GentouState {
   selectMotif: (id: string | null) => void
   hoverMotif: (id: string | null) => void
   setMotifDrawerOpen: (open: boolean) => void
+  /** 从书架 / 图鉴跳回画廊并聚焦某幅画（清除会把它筛掉的条件） */
+  showInGallery: (id: string) => void
+  startTour: () => void
+  goTourStop: (index: number) => void
+  endTour: () => void
 }
 
-export const useGentouStore = create<GentouState>()((set) => ({
+export const useGentouStore = create<GentouState>()((set, get) => ({
   view: 'gallery',
   chapterFilter: 'all',
   digitalOnly: false,
   selectedMotifId: null,
   hoveredMotifId: null,
   motifDrawerOpen: false,
+  tourIndex: null,
 
   setView: (view) => set({ view }),
   setChapterFilter: (chapterFilter) => set({ chapterFilter }),
@@ -52,6 +61,25 @@ export const useGentouStore = create<GentouState>()((set) => ({
   selectMotif: (id) => set((s) => ({ selectedMotifId: id && s.selectedMotifId === id ? null : id })),
   hoverMotif: (hoveredMotifId) => set({ hoveredMotifId }),
   setMotifDrawerOpen: (motifDrawerOpen) => set({ motifDrawerOpen }),
+  showInGallery: (id) => {
+    const song = gentouSongById.get(id)
+    if (!song) return
+    const { chapterFilter, digitalOnly } = get()
+    set({
+      view: 'gallery',
+      chapterFilter: chapterFilter === 'all' || chapterFilter === song.chapter ? chapterFilter : 'all',
+      digitalOnly: digitalOnly && song.releaseType !== 'digital' ? false : digitalOnly,
+      selectedMotifId: null,
+    })
+    get().focusSong(id)
+  },
+  startTour: () => get().goTourStop(0),
+  goTourStop: (index) => {
+    const i = Math.max(0, Math.min(gentouTourStops.length - 1, index))
+    set({ tourIndex: i, hoveredMotifId: null })
+    get().showInGallery(gentouTourStops[i].songId)
+  },
+  endTour: () => set({ tourIndex: null }),
 }))
 
 /** 展墙上按章节 / 版本筛选后的展品 */
