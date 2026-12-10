@@ -1,0 +1,395 @@
+[
+  {
+    "id": "inter-nininshou-01",
+    "arc": "nininshou",
+    "type": "song_echo",
+    "titleZh": "《早朝、郵便受け》×《海へ》：清晨信箱与想象力之海的首尾闭环",
+    "references": [
+      {
+        "songId": "song-nininshou-01",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：早朝、郵便受け）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-22",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：海へ）",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "全专仅有的两首纯音乐精准镇守第 1 轨与第 22 轨。开篇以清晨打开信箱的寂静微光开启师徒文通，终章则随最后一封信合上而荡开辽阔海面——从狭小的日常信箱到无垠的想象力之海，两段无言器乐完成了少年内心疆域的彻底舒展。",
+    "motifIds": ["motif-letter", "motif-sea", "motif-blue", "motif-music"]
+  },
+  {
+    "id": "inter-nininshou-02",
+    "arc": "nininshou",
+    "type": "song_echo",
+    "titleZh": "《雲になる》×《晴る》：从仰望流云到拨云见日的天空诗稿",
+    "references": [
+      {
+        "songId": "song-nininshou-02",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-08",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "两首仰望天空的曲目串联起少年前期的情绪递进。《雲になる》是初投诗稿时借流云寄托的轻盈试探；到了《晴る》，这份抬头望天的视线化作穿过连绵阴雨、热切祈愿云散天晴的明朗呐喊，呈现出少年时代最清澈的生命力。",
+    "motifIds": ["motif-wind", "motif-blue", "motif-sun", "motif-rain"]
+  },
+  {
+    "id": "inter-nininshou-03",
+    "arc": "nininshou",
+    "type": "song_echo",
+    "titleZh": "《花も騒めく》×《ポスト春》：春去夏来之际的季节温差与邮筒双关",
+    "references": [
+      {
+        "songId": "song-nininshou-03",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-06",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "《花も騒めく》里少年写下春花喧嚣却被先生读出夏意，暗藏两人最初的时空温差；《ポスト春》则以“ポスト”一语双关“后春日”与“邮筒”，把季节流转与密集投递信件的日常叠合，正式推开第二幕的创作切磋。",
+    "motifIds": ["motif-flower", "motif-spring", "motif-summer", "motif-letter"]
+  },
+  {
+    "id": "inter-nininshou-04",
+    "arc": "nininshou",
+    "type": "song_echo",
+    "titleZh": "《魔性》×《プレイシック》：文字的危险引力与装病逃避的暗影",
+    "references": [
+      {
+        "songId": "song-nininshou-04",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-05",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "在第一幕后半段，两首带着微妙阴郁与慵懒张力的曲目撕开了青春诗稿温润的表层。《魔性》吐露少年对文字既沉迷又畏惧的隐秘战栗，《プレイシック》则坦白借装病躲进房间逃避现实的疏离，为后文悬疑裂痕提前埋下心理伏笔。",
+    "motifIds": ["motif-art", "motif-lie", "motif-night", "motif-loss"]
+  },
+  {
+    "id": "inter-nininshou-05",
+    "arc": "nininshou",
+    "type": "song_echo",
+    "titleZh": "《太陽》×《晴る》：砂海寻琥珀与耀眼晴空的日光双章",
+    "references": [
+      {
+        "songId": "song-nininshou-07",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-08",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "紧邻排布在第 7、8 轨的两首日光主题曲构成了第二幕最明亮的能量核心。《太陽》呼应先生“从无垠砂海寻找一粒琥珀”的创作启迪，在灼热光芒中审视求索的渺小；《晴る》则紧随其后将这份渴望化为拨开阴霾的清透晴空。",
+    "motifIds": ["motif-sun", "motif-summer", "motif-mentor", "motif-art"]
+  },
+  {
+    "id": "inter-nininshou-06",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章回响：《忘れてください》× Part 2《パレード》的遗忘悖论",
+    "references": [
+      {
+        "songId": "song-nininshou-09",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-daka-11",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "两首作品从相反的切面触碰了夜鹿宇宙最温柔的痛点——“遗忘”。Part 2《パレード》里艾米卑微地害怕终将被对方遗忘；而《忘れてください》中少年却在虚构的枇杷树小屋里早熟地祈愿“离别后请忘记我”。主流考据推测认为，这种跨篇章的口是心非隐约串联起同一脉络的告别情结。",
+    "motifIds": ["motif-forgetting", "motif-memory", "motif-loss", "motif-sea"]
+  },
+  {
+    "id": "inter-nininshou-07",
+    "arc": "nininshou",
+    "type": "literature",
+    "titleZh": "《修羅》× 宫泽贤治《春与修罗》：借近代诗魂显影内心焦躁",
+    "references": [
+      {
+        "songId": "song-nininshou-10",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "宫泽贤治",
+      "workTitle": "《春与修罗》",
+      "originalQuote": "所谓“我”这一现象，不过是假定的有机交流电灯的一盏青色照明。",
+      "connectionZh": "《修羅》化用宫泽贤治心象素描集《春与修罗》的核心意象，将佛经中焦躁挣扎的“修罗”心境转化为少年在诗稿中直面自我阴暗面的炽烈摇滚。"
+    },
+    "analysisZh": "这是少年在先生红笔指导下主动运用文学“引用”的关键节点。借用宫泽贤治在明媚春色与内在修罗场之间剧烈撕扯的诗学框架，少年终于为自己无处安放的焦躁与自我审视找到了极具爆发力的语言容器。",
+    "motifIds": ["motif-quotation", "motif-book", "motif-fire", "motif-spring"]
+  },
+  {
+    "id": "inter-nininshou-08",
+    "arc": "nininshou",
+    "type": "literature",
+    "titleZh": "《火星人》× 萩原朔太郎近代诗学：逃离地球庸常的异星奇想",
+    "references": [
+      {
+        "songId": "song-nininshou-11",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "萩原朔太郎",
+      "workTitle": "《青猫》与近代抒情诗脉络",
+      "originalQuote": null,
+      "connectionZh": "曲中对异星与逃逸日常的奇想承接了萩原朔太郎诗作中疏离人群、向往虚幻远方的忧郁底色，展现少年借文学引用构筑避世外壳的心理。"
+    },
+    "analysisZh": "与《修羅》紧邻排布的《火星人》用俏皮却暗藏孤寂的律动，描绘少年幻想奔赴火星以逃离现实乏味的念头。先生在红笔批注中点破：躲进前人诗句搭建的异星固然安全，却终究无法替代自己双脚踩在地面上的真实生活。",
+    "motifIds": ["motif-space", "motif-quotation", "motif-journey", "motif-dream"]
+  },
+  {
+    "id": "inter-nininshou-09",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章创作论：《ルバート》× Part 3《盗作》× Part 2《歩く》",
+    "references": [
+      {
+        "songId": "song-nininshou-12",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-tousaku-09",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-elma-08",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "三首曲目共同拼合出 n-buna 贯穿多张大专的“模仿—盗作—引用”创作论光谱：Part 2 艾尔玛在《歩く》中从模仿足迹走出自己的步幅，Part 3 音乐小偷在《盗作》中陷入窃取名曲的虚无，而 Part 5 少年则在《ルバート（自由速度）》里学会挣脱他人节拍，找到属于自己心跳的呼吸。",
+    "motifIds": ["motif-music", "motif-imitation", "motif-art", "motif-ink"]
+  },
+  {
+    "id": "inter-nininshou-10",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章意象变奏：《火葬》× Part 4《451》的火焰与灰烬",
+    "references": [
+      {
+        "songId": "song-nininshou-13",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-07",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "同以“火”为核心意象，Part 4《451》中燃烧纸页的火光带着反抗麻木的炽烈锋芒；而进入 Part 5 第三幕开篇的《火葬》，火焰骤然冷却为直面消逝、灰烬与肉体终结的沉重阴影，标志着书简物语正式从温润的文学切磋坠入悬疑裂痕。",
+    "motifIds": ["motif-fire", "motif-loss", "motif-ghost", "motif-memory"]
+  },
+  {
+    "id": "inter-nininshou-11",
+    "arc": "nininshou",
+    "type": "literature",
+    "titleZh": "《アポリア》× 古希腊哲学“疑难（Aporia）”：无解困境与未知追寻",
+    "references": [
+      {
+        "songId": "song-nininshou-14",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "柏拉图 / 古希腊哲学传统",
+      "workTitle": "《美诺篇》与“アポリア（Aporia）”概念",
+      "originalQuote": null,
+      "connectionZh": "“Aporia”在古希腊语中意为“无路可走的困惑与哲学疑难”，既指向人类仰望星空探索未知的知性宿命，也精准映射少年察觉回信矛盾后无从回避的焦灼。"
+    },
+    "analysisZh": "空灵悠远却带着知性寒意的编曲，让《アポリア》在第三幕承担起“理性觉醒”的枢纽作用。当少年不再满足于先生温和的修辞掩饰，那些细微的违和感便汇聚成一道无法绕开的哲学疑难，推动他迈向揭开真相的临界点。",
+    "motifIds": ["motif-space", "motif-book", "motif-mentor", "motif-night"]
+  },
+  {
+    "id": "inter-nininshou-12",
+    "arc": "nininshou",
+    "type": "both",
+    "titleZh": "《へび》×《うめき》：知识之蛇的蜕皮寓言与暗夜低鸣",
+    "references": [
+      {
+        "songId": "song-nininshou-15",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-16",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "古典神话与文学原型",
+      "workTitle": "“知识之蛇”与蜕皮意象",
+      "originalQuote": null,
+      "connectionZh": "“蛇”在文学传统中往往同时象征触碰禁忌真相的智慧与褪去旧壳的剧痛，对应少年发现书信背后隐瞒痕迹时的清醒与战栗。"
+    },
+    "analysisZh": "《へび》以沉静蜿蜒的旋律描绘天真信任寸寸剥落的瞬间，紧随其后的《うめき》则将那份难以宣之于口的震惊与窒息压缩成暗夜里的压抑低鸣。两首曲目连缀起第三幕最令人屏息的悬疑裂口。",
+    "motifIds": ["motif-animal", "motif-lie", "motif-voice", "motif-night"]
+  },
+  {
+    "id": "inter-nininshou-13",
+    "arc": "nininshou",
+    "type": "both",
+    "titleZh": "《啄木鳥》×《ヒッチコック》× 夏目漱石《心》：书简悬疑与向先生的终极质问",
+    "references": [
+      {
+        "songId": "song-nininshou-17",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-18",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "夏目漱石",
+      "workTitle": "《心》（こころ）",
+      "originalQuote": "我总是称那个人为“先生”。因此在这里我也只写“先生”，而不写出他的真名。",
+      "connectionZh": "《二人称》中青年向神秘“先生”求教并借书信逐步揭开其隐秘过往的结构，常被考据者拿来与夏目漱石经典书简结构小说《心》进行互文对照。"
+    },
+    "analysisZh": "《啄木鳥》以清脆克制的吉他声模拟一次次叩击空心树干的执拗追问，蓄满势能后由早期名曲《ヒッチコック》彻底引爆——那些连环抛向“先生”的质问在《二人称》语境下获得了震撼人心的叙事核爆力，让全作的“二人称”悬疑在此刻彻底撕开伪装。",
+    "motifIds": ["motif-bird", "motif-mentor", "motif-voice", "motif-quotation"]
+  },
+  {
+    "id": "inter-nininshou-14",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章月光谱系：《月光浴》× Part 2《海底、月明かり》× Part 3《嘘月》",
+    "references": [
+      {
+        "songId": "song-nininshou-19",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-elma-13",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：海底、月明かり）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-sousaku-05",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "在夜鹿横跨数年的概念专辑里，月光总是承担着风暴过后抚平伤痕的静谧角色：Part 2 终章前沉入深海仰望《海底、月明かり》，Part 3 尾声在《嘘月》下献上迟来的告别，而 Part 5《月光浴》则在真相揭晓后让先生与少年隔着时空共浴银辉，在寂静中消化所有遗憾。",
+    "motifIds": ["motif-moonlight", "motif-night", "motif-memory", "motif-loss"]
+  },
+  {
+    "id": "inter-nininshou-15",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章前传考据：《千鳥》× Part 2《エルマ》（主流考据推测）",
+    "references": [
+      {
+        "songId": "song-nininshou-20",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-daka-12",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "在《千鳥》中，历经漫长通信与红笔添削的少年终于领悟文字的真意、准备破茧前行。粉丝圈的主流考据推测指出，《千鳥》官方 MV 中独自在海边栈桥弹奏吉他的少年身影及其关于“引用与音乐”的成长弧光，疑似与 Part 2 中年少时期的艾米形成跨篇章前传呼应（注：属考据解读，非官方明文定论）。",
+    "motifIds": ["motif-bird", "motif-sea", "motif-quotation", "motif-music"]
+  },
+  {
+    "id": "inter-nininshou-16",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章深海终章：《櫂》×《海へ》× Part 2《ノーチラス》",
+    "references": [
+      {
+        "songId": "song-nininshou-21",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-22",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：海へ）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-elma-14",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "《櫂》是少年告别单纯“引用”、真正以自己之声写下的终曲，随后的《海へ》将他送往辽阔蔚蓝的“想象力之海”。在主流考据解读中，这份握紧船桨驶向远海的启程，与 Part 2 终曲《ノーチラス》沉睡在夏日深海的归宿遥遥相望，构筑起夜鹿宇宙中跨越时空的海洋母题回响。",
+    "motifIds": ["motif-sea", "motif-voice", "motif-ink", "motif-journey"]
+  }
+]

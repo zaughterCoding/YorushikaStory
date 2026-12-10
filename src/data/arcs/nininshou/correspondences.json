@@ -1,0 +1,412 @@
+[
+  {
+    "id": "env-nininshou-01",
+    "arc": "nininshou",
+    "order": 1,
+    "act": "act-1",
+    "envelopeLabel": "封筒 01 · 初次投递",
+    "postmarkLabel": "春初 / 第 1 封",
+    "titleJa": "早朝の郵便受けと最初の詩稿",
+    "titleZh": "清晨信箱与少年的第一封诗稿",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "故事从清晨打开信箱的寂静时刻启程。热爱文学却总觉得与周遭格格不入的少年，鼓起勇气向素未谋面的“先生”寄出了第一份诗稿。他在稿纸上借仰望天空、化作流云的想象试探着倾诉心声，既忐忑于文字的稚嫩，又隐隐期盼着屏幕与日常之外能有一双真正读懂自己的眼睛。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "先生很快寄回了第一封回信。他的字迹沉稳温和，没有居高临下地挑剔少年的生涩，反而认真肯定了诗句中轻盈的想象力，并顺手用红笔圈出了几处值得打磨的意象，悄然约定以后可以继续通过信箱往来切磋。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "化作流云的想象",
+          "commentZh": "视线抬得很高，是很清澈的起笔。不过与其急着飞向高空，不妨先看看云影落在地面上的样子。"
+        },
+        {
+          "targetPhrase": "最初的称呼",
+          "commentZh": "写信给看不见脸的人，其实就像把句子投进安静的湖面——不必拘谨，只管把想说的话寄过来吧。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-01", "song-nininshou-02"],
+    "echoEnvelopeIds": ["env-nininshou-14"],
+    "crossArcRef": null
+  },
+  {
+    "id": "env-nininshou-02",
+    "arc": "nininshou",
+    "order": 2,
+    "act": "act-1",
+    "envelopeLabel": "封筒 02 · 季节的温差",
+    "postmarkLabel": "春中 / 第 2 封",
+    "titleJa": "花も騒めく、季節のずれ",
+    "titleZh": "喧嚣的花影与奇妙的季节温差",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "收到回信后，少年欣喜地写下第二份充满明快律动的诗稿。他描绘眼下春风拂过、花瓣喧嚣摇曳的鲜活景象，试图用轻盈的词句留住春天初至的悸动，也好奇先生窗外的风景是否同样开满了花。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "先生在回信中赞赏了这首诗的节奏感，却出人意料地将其解读为“迎接夏天的喜悦”。这种看似不经意的季节错位，像是漫不经心的小疏忽，却在两人最初的默契里埋下了第一道不易察觉的时空裂隙。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "喧嚣摇曳的花影",
+          "commentZh": "读起来像是已经听见夏天走近的脚步声了呢。这份明快的热度很好，请保留住这种摇摆的呼吸。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-03"],
+    "echoEnvelopeIds": ["env-nininshou-12"],
+    "crossArcRef": null
+  },
+  {
+    "id": "env-nininshou-03",
+    "arc": "nininshou",
+    "order": 3,
+    "act": "act-1",
+    "envelopeLabel": "封筒 03 · 装病与暗影",
+    "postmarkLabel": "晚春 / 第 3 封",
+    "titleJa": "プレイシックと魔性の気配",
+    "titleZh": "躲进房间的装病与文字的魔性",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "随着信任加深，少年开始向先生袒露自己脆弱而阴郁的一面。他坦白自己时常借“装病”逃离令人疲惫的日常，躲在昏暗房间里与稿纸为伴，同时也对文字本身那种既迷人又危险的“魔性”感到莫名战栗。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "先生没有责备少年的逃避，反而以过来人的平静口吻安抚了他。他指出，敏感者借文字躲避世界并非罪过，但红笔字里行间却隐约流露出一种仿佛早已深陷其中、难以抽身的疲惫与告诫。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "装病逃避日常",
+          "commentZh": "偶尔向世界请假并不是坏事。只是别把假装生病当成了真正的住处，房间待久了会分不清窗外的天色。"
+        },
+        {
+          "targetPhrase": "文字的魔性",
+          "commentZh": "写诗有时确实像凝视深渊，越是诚实地往下看，越容易被自己的影子反过来吸引。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-04", "song-nininshou-05"],
+    "echoEnvelopeIds": ["env-nininshou-10"],
+    "crossArcRef": null
+  },
+  {
+    "id": "env-nininshou-04",
+    "arc": "nininshou",
+    "order": 4,
+    "act": "act-2",
+    "envelopeLabel": "封筒 04 · 邮筒与日光",
+    "postmarkLabel": "初夏 / 第 4 封",
+    "titleJa": "ポスト春、砂海から琥珀を探す",
+    "titleZh": "春去夏来的邮筒与寻找琥珀的太阳",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "春意褪去、初夏将至，往邮筒投递信件成了少年生活中最笃定的仪式。他写下告别春日、步入烈日季节的新稿，向先生请教如何才能从平庸繁杂的日常里提炼出真正发光的句子，而不是一直原地打转。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "先生正式将通信引向更深层的创作指导。他以“在无垠砂海里寻找一粒琥珀”作喻，告诉少年写作不必强求宏大，而要学会在耀眼却灼人的现实日光下，敏锐地拾起属于自己的微光。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "从日常中提炼词句",
+          "commentZh": "写诗就像在辽阔的砂海里弯腰寻找一粒琥珀——大多数时候手里只有细沙，但千万别因此停下弯腰。"
+        },
+        {
+          "targetPhrase": "ポスト（邮筒与后春）",
+          "commentZh": "一语双关用得很巧，季节与书信在同一个词里重合了。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-06", "song-nininshou-07"],
+    "echoEnvelopeIds": ["env-nininshou-08"],
+    "crossArcRef": null
+  },
+  {
+    "id": "env-nininshou-05",
+    "arc": "nininshou",
+    "order": 5,
+    "act": "act-2",
+    "envelopeLabel": "封筒 05 · 放晴的祈愿",
+    "postmarkLabel": "梅雨 / 第 5 封",
+    "titleJa": "晴る、雲の向こうへの手紙",
+    "titleZh": "连绵阴雨中寄往晴空的诗稿",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "面对连绵阴郁的天气与心头挥之不去的沉闷，少年写下全篇最热切明朗的诗作。他在字里行间反复呼唤风与光芒拨开厚重云层，把对远方、自由与放晴长空的全部憧憬都装进信封寄给了先生。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "这封充满生命力的来信显然触动了先生。他的红笔批注比以往更加温柔，赞叹少年笔下难得的清澈力量，却也在信末轻描淡写地感叹：能如此坦率地祈愿天晴，本身就是少年时代最耀眼的特权。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "祈愿云散天晴",
+          "commentZh": "这一段极具穿透力。不要害怕直白地渴望光明，阴雨连绵的日子里，正需要这样能吹开云层的句子。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-08"],
+    "echoEnvelopeIds": ["env-nininshou-13"],
+    "crossArcRef": null
+  },
+  {
+    "id": "env-nininshou-06",
+    "arc": "nininshou",
+    "order": 6,
+    "act": "act-2",
+    "envelopeLabel": "封筒 06 · 枇杷树下的告别",
+    "postmarkLabel": "盛夏前 / 第 6 封",
+    "titleJa": "忘れてください、枇杷の木の家",
+    "titleZh": "山丘下的枇杷树与温柔的遗忘之约",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "少年在这封信里构建了一个带着淡愁的未来虚构：山丘下种着枇杷树的小屋、与某人共同度过的平凡幸福，以及终将到来的肉体别离。他以近乎早熟的温柔写下“届时请忘记我吧”，向先生询问这样的告别是否显得太过软弱。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "先生读完后陷入了少见的沉默与凝重。他在回信里肯定了这份克制之美，认为真正的告别往往并非撕心裂肺，而是希望留下来的人能轻装前行；只是他刻意避开了少年关于“为何如此害怕留下遗憾”的隐性追问。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "请忘记我",
+          "commentZh": "嘴上说着希望被遗忘，笔尖却把枇杷树和光影记得那么清楚——这种口是心非，恰恰是诗最动人的地方。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-09"],
+    "echoEnvelopeIds": ["env-nininshou-09"],
+    "crossArcRef": {
+      "targetArc": "amy-elma",
+      "targetSongId": "song-daka-11",
+      "noteZh": "主流考据推测认为，少年笔下“祈愿对方忘记自己”的告别意识，与 Part 2《游行》中艾米对遗忘与告别的执念形成了跨时空呼应。"
+    }
+  },
+  {
+    "id": "env-nininshou-07",
+    "arc": "nininshou",
+    "order": 7,
+    "act": "act-2",
+    "envelopeLabel": "封筒 07 · 引用的技艺",
+    "postmarkLabel": "盛夏 / 第 7 封",
+    "titleJa": "修羅と火星人、引用という鏡",
+    "titleZh": "修罗与火星人：借文学“引用”照见自我",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "为了更准确地表达内心翻涌的焦躁与疏离，少年开始大量借用近代文学名作的意象——从宫泽贤治《春与修罗》的炽烈自省，到萩原朔太郎笔下逃往火星的孤寂奇想。他欣喜于“引用”带来的表达力量，却也渐渐分不清哪些是前人的话、哪些才是自己。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "先生在这封信里系统阐述了贯穿全书的核心命题——“引用”。他用红笔逐一标出少年化用的诗学出处，耐心引导他理解：借他人之语并非羞耻的抄袭，而是人类学习开口说话的必经之路，但终有一天必须走出这面镜子。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "引用（修罗 / 火星）",
+          "commentZh": "借用前人的词句来安放自己的心绪，这就是“引用”的力量。但别忘了，镜子里的脸终究要由你自己来认领。"
+        },
+        {
+          "targetPhrase": "逃离地球的奇想",
+          "commentZh": "躲进文学搭建的异星很安全，可你的脚步依然踩在当下的地面上。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-10", "song-nininshou-11"],
+    "echoEnvelopeIds": ["env-nininshou-11"],
+    "crossArcRef": {
+      "targetArc": "plagiarism",
+      "targetSongId": "song-tousaku-09",
+      "noteZh": "“引用”与“模仿/盗作”构成夜鹿跨篇章的核心创作论对照：Part 3 探讨窃取与空洞，Part 5 则追问借他人之语如何长出自己的声音。"
+    }
+  },
+  {
+    "id": "env-nininshou-08",
+    "arc": "nininshou",
+    "order": 8,
+    "act": "act-2",
+    "envelopeLabel": "封筒 08 · 自由速度",
+    "postmarkLabel": "盛夏中 / 第 8 封",
+    "titleJa": "ルバート、自分の拍子を探して",
+    "titleZh": "脱离节拍器：寻找属于自己的自由速度",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "历经数轮密集的红笔添削后，少年试着暂时放下工整的引用框架，交出一份节奏自由摇曳的新稿。他开始意识到，真正动人的表达不在于严丝合缝地踩准他人设定的节拍，而在于顺应自己心跳的快慢起伏。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "先生对少年迈出的这一步给予了极高评价，称赞稿纸上终于出现了只属于少年自己的“Rubato（自由速度）”。然而，在这份欣慰的字迹背后，回信的邮戳与措辞却开始透出一丝难以言说的疏离与迟滞。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "弹性摇曳的节奏",
+          "commentZh": "很好，你已经不再处处照着我的红笔走步子了。就像乐曲里的自由速度，呼吸本身就是最好的节拍。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-12"],
+    "echoEnvelopeIds": ["env-nininshou-04"],
+    "crossArcRef": null
+  },
+  {
+    "id": "env-nininshou-09",
+    "arc": "nininshou",
+    "order": 9,
+    "act": "act-3",
+    "envelopeLabel": "封筒 09 · 灰烬与疑难",
+    "postmarkLabel": "夏末 / 第 9 封",
+    "titleJa": "火葬とアポリア、拭えない違和感",
+    "titleZh": "火葬与疑难：挥之不去的违和与死亡阴影",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "进入第三幕，书信往来的基调骤然沉重。少年在稿纸上写下关于消逝、灰烬与肉体终结的《火葬》，同时也把盘桓心头许久的疑惑摆上台面——先生回信中反复出现的细节矛盾，让他陷入了如同哲学“アポリア（无解疑难）”般的焦灼。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "面对少年越来越敏锐的察觉，先生的回信明显变得简短而闪烁其词。他试图把话题重新拉回纯粹的文学与哲学讨论，却无法再像从前那样从容掩饰信纸背后潜藏的巨大空白。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "无解的疑难",
+          "commentZh": "有些谜题在揭晓之前，往往比答案本身更温柔。你真的做好准备推开那扇门了吗？"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-13", "song-nininshou-14"],
+    "echoEnvelopeIds": ["env-nininshou-06"],
+    "crossArcRef": null
+  },
+  {
+    "id": "env-nininshou-10",
+    "arc": "nininshou",
+    "order": 10,
+    "act": "act-3",
+    "envelopeLabel": "封筒 10 · 蜕皮与低鸣",
+    "postmarkLabel": "夏末夜 / 第 10 封",
+    "titleJa": "へびとうめき、細工の痕跡",
+    "titleZh": "蛇与呻吟：窥见封筒背后被篡改的痕迹",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "像触碰禁忌智慧的“蛇”一般，少年终于注意到了往来信件中令人战栗的异样——寄出地址、时间错位以及疑似经过第三方暗中动过手脚的痕迹。天真的师徒滤镜寸寸剥落，无法宣之于口的震惊与窒息感化作暗夜里压抑的低鸣。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "这一次，回信的红笔失去了往日的从容，显得格外稀疏而沉重。谎言与善意隐瞒的边界彻底松动，先生不再试图修补裂痕，而是沉默地等待少年自己将所有拼图拼合完整。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "暗中细工的痕迹",
+          "commentZh": "……你终究还是注意到了。有些隐瞒并非出于恶意，只是不知道该如何向你开口。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-15", "song-nininshou-16"],
+    "echoEnvelopeIds": ["env-nininshou-03"],
+    "crossArcRef": null
+  },
+  {
+    "id": "env-nininshou-11",
+    "arc": "nininshou",
+    "order": 11,
+    "act": "act-3",
+    "envelopeLabel": "封筒 11 · 叩击树干",
+    "postmarkLabel": "初秋 / 第 11 封",
+    "titleJa": "啄木鳥、殻を叩き続ける問い",
+    "titleZh": "啄木鸟：一次次敲开外壳的执拗追问",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "少年没有在震惊中退缩，反而如反复叩击空心树干的啄木鸟一样，用一封接一封克制却毫不退让的信件敲击着先生层层包裹的外壳。他不再只满足于谈论修辞与文学引用，而是执意要听见信封背后那个真实的人开口。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "先生在回信中终于卸下了所有客套与修辞防线。面对少年近乎固执的坦诚，他意识到这场文通已经走到了无法回避真相的临界点，红笔在纸页边缘微微停顿，流露出前所未有的脆弱。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "反复叩击的追问",
+          "commentZh": "你比我以为的要勇敢得多。既然敲开了这层壳，接下来要听的话，或许会让你失望。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-17"],
+    "echoEnvelopeIds": ["env-nininshou-07"],
+    "crossArcRef": null
+  },
+  {
+    "id": "env-nininshou-12",
+    "arc": "nininshou",
+    "order": 12,
+    "act": "act-3",
+    "envelopeLabel": "封筒 12 · 终极质问",
+    "postmarkLabel": "秋 / 第 12 封",
+    "titleJa": "ヒッチコック、先生とは何者か",
+    "titleZh": "希区柯克：先生，你究竟是怎样的人？",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "整场书简悬疑迎来最高潮的正面质问。少年抛开所有委婉与引经据典，直接向信封彼端抛出贯穿全作的核心拷问——“先生，先生究竟是怎样的人呢？”早期名曲《希区柯克》的连环发问在此刻与少年心境完全重合，撕开了所有伪装。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "面对这记直抵灵魂的“二人称”质问，先生终于坦陈了隐瞒许久的身世与通信真相（注：关于先生与少年的具体身份对应，粉丝圈存在多重视角解读，主流考据推测认为此处揭示了两人跨越身份与处境的残酷现实落差）。红笔不再批改诗句，而是化作了坦诚相见的告白。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "先生究竟是怎样的人",
+          "commentZh": "我并不是你想象中站在高处的完美引路人，只是同样曾被世界困住、借你的来信才得以喘息的普通人罢了。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-18"],
+    "echoEnvelopeIds": ["env-nininshou-02"],
+    "crossArcRef": null
+  },
+  {
+    "id": "env-nininshou-13",
+    "arc": "nininshou",
+    "order": 13,
+    "act": "act-4",
+    "envelopeLabel": "封筒 13 · 月光浴与千鸟",
+    "postmarkLabel": "深秋夜 / 第 13 封",
+    "titleJa": "月光浴と千鳥、言葉の意味を知る",
+    "titleZh": "共浴月光与千鸟振翅：破茧前的静谧领悟",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "风暴平息后，少年在清冷的夜色里重新提笔。他不再愤怒于曾经的隐瞒，而是在静谧月色中消化了所有遗憾与善意，并如飞越海面的千鸟般领悟了“引用”背后的真正含义——文字不是用来逃避现实的壳，而是连接彼此灵魂的桥。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "先生寄来了倒数第二封、也是最为温柔释然的回信。他像共浴同一片银白月色般静静凝望少年的成长，知道那个曾经怯生生投递第一封信的孩子，如今已经拥有了独自面对辽阔世界的羽翼。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "领悟文字的真意",
+          "commentZh": "读到这里，我的红笔已经没有什么可添削的了。你已经真正听懂了话语里的温度，去唱属于你自己的歌吧。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-19", "song-nininshou-20"],
+    "echoEnvelopeIds": ["env-nininshou-05"],
+    "crossArcRef": {
+      "targetArc": "amy-elma",
+      "targetSongId": "song-daka-12",
+      "noteZh": "主流考据推测指出，《千鳥》MV 中在海边栈桥弹奏吉他的少年身影与成长弧光，疑似与 Part 2 中年少时期的艾米形成跨篇章前传呼应。"
+    }
+  },
+  {
+    "id": "env-nininshou-14",
+    "arc": "nininshou",
+    "order": 14,
+    "act": "act-4",
+    "envelopeLabel": "封筒 14 · 船桨与向海而去",
+    "postmarkLabel": "终章 / 第 14 封",
+    "titleJa": "櫂、そして海へ",
+    "titleZh": "握紧自己的船桨，划向想象力之海",
+    "boySubmission": {
+      "excerptJa": "",
+      "excerptZh": "",
+      "summaryZh": "少年寄出了这场文通的最后一封信。这一次，稿纸上不再有借来遮掩自我的他人诗句，而是完全以自己声音写就的《船桨》。他郑重向先生道谢与作别，宣布自己将带着这一路收获的目光，独自划向广阔未知的未来之海。"
+    },
+    "senseiCorrection": {
+      "replySummaryZh": "最后一只信封合上，没有了密密麻麻的红笔批改，只留下一句简短却足以照亮漫长人生的送别。清晨信箱开启的故事，最终在辽阔蔚蓝的《海へ》余韵里圆满落幕，也把接力棒交向了更遥远的夜鹿宇宙。",
+      "redPenNotes": [
+        {
+          "targetPhrase": "用自己的语言写下的终章",
+          "commentZh": "一路顺风。握紧你自己的船桨，向着那片无垠的想象力之海划去吧——谢谢你曾写信给我。"
+        }
+      ]
+    },
+    "relatedSongIds": ["song-nininshou-21", "song-nininshou-22"],
+    "echoEnvelopeIds": ["env-nininshou-01"],
+    "crossArcRef": {
+      "targetArc": "amy-elma",
+      "targetSongId": "song-elma-14",
+      "noteZh": "主流考据推测将终曲《海へ》的“想象力之海”与 Part 2 终章《ノーチラス》的深海归宿视作夜鹿宇宙中首尾相接的海洋母题回响。"
+    }
+  }
+]

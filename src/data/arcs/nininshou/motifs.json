@@ -1,0 +1,284 @@
+{
+  "nodes": [
+    {
+      "id": "motif-quotation",
+      "labelJa": "引用",
+      "labelZh": "引用与转述",
+      "category": "concept",
+      "descriptionZh": "贯穿《二人称》的核心创作命题：借前人之语安放自我心绪，在反复引用与红笔添削中最终长出真正属于自己的声音。",
+      "weight": 10
+    },
+    {
+      "id": "motif-mentor",
+      "labelJa": "先生",
+      "labelZh": "先生与师徒",
+      "category": "concept",
+      "descriptionZh": "驱动整部书简悬疑的“二人称”对象，既是温和执红笔批注诗稿的引路人，也是背负隐秘过往的悬疑核心。",
+      "weight": 10
+    },
+    {
+      "id": "motif-sun",
+      "labelJa": "太陽・晴れ",
+      "labelZh": "晴空与太阳",
+      "category": "object",
+      "descriptionZh": "从《太陽》的砂海寻琥珀到《晴る》拨开阴霾的透明长空，象征少年时代最热切明朗的理想与生命力。",
+      "weight": 8
+    },
+    {
+      "id": "motif-bird",
+      "labelJa": "鳥・千鳥",
+      "labelZh": "飞鸟与千鸟",
+      "category": "object",
+      "descriptionZh": "串联起反复叩击真相外壳的《啄木鳥》与振翅掠过海面、宣告破茧成长的《千鳥》。",
+      "weight": 8
+    },
+    {
+      "id": "motif-space",
+      "labelJa": "宇宙・火星",
+      "labelZh": "宇宙与火星",
+      "category": "concept",
+      "descriptionZh": "承载少年逃离地球庸常的异星奇想（《火星人》）以及仰望未知时的哲学困顿（《アポリア》）。",
+      "weight": 7
+    },
+    {
+      "id": "motif-ink",
+      "labelJa": "原稿・赤ペン",
+      "labelZh": "墨水与稿纸",
+      "category": "object",
+      "descriptionZh": "少年工整落笔的日式原稿纸与先生凌厉又温柔的红笔添削，是两人思维碰撞最直接的物质见证。",
+      "weight": 9
+    },
+    {
+      "id": "motif-letter",
+      "labelJa": "手紙・封筒",
+      "labelZh": "书信与日记",
+      "category": "object",
+      "descriptionZh": "从清晨信箱里的第一只牛皮纸封筒到最后一封告别信，与 Part 2 木箱书信共同编织起夜鹿的书简宇宙。",
+      "weight": 10
+    },
+    {
+      "id": "motif-journey",
+      "labelJa": "旅",
+      "labelZh": "旅途与逃亡",
+      "category": "concept",
+      "descriptionZh": "从清晨启程、幻想奔赴火星，到最终握紧《船桨》独自划向未知远方的精神远航。",
+      "weight": 8
+    },
+    {
+      "id": "motif-wind",
+      "labelJa": "風",
+      "labelZh": "风",
+      "category": "object",
+      "descriptionZh": "托举流云、拂过春末邮筒并吹散连绵阴雨的自然气流，带来少年诗稿里轻盈流动的呼吸感。",
+      "weight": 7
+    },
+    {
+      "id": "motif-blue",
+      "labelJa": "藍・青",
+      "labelZh": "蓝与青色",
+      "category": "color",
+      "descriptionZh": "从《雲になる》《晴る》的澄澈晴空延展至终曲《海へ》的蔚蓝海面，构成全专最清透的视觉底色。",
+      "weight": 8
+    },
+    {
+      "id": "motif-flower",
+      "labelJa": "花",
+      "labelZh": "花",
+      "category": "object",
+      "descriptionZh": "在《花も騒めく》中随风喧嚣摇曳的鲜活花影，悄然折射出少年与先生之间微妙的季节温差。",
+      "weight": 6
+    },
+    {
+      "id": "motif-spring",
+      "labelJa": "春",
+      "labelZh": "春天",
+      "category": "season",
+      "descriptionZh": "文通开启与密集切磋的起始季节，贯穿《花も騒めく》《ポスト春》与化用《春与修罗》的《修羅》。",
+      "weight": 7
+    },
+    {
+      "id": "motif-summer",
+      "labelJa": "夏",
+      "labelZh": "夏天",
+      "category": "season",
+      "descriptionZh": "伴随烈日求索与剧烈冲突升温的炽热季节，在《太陽》与《ヒッチコック》的质问中达到情感沸点。",
+      "weight": 8
+    },
+    {
+      "id": "motif-art",
+      "labelJa": "芸術・創作",
+      "labelZh": "艺术与创作",
+      "category": "concept",
+      "descriptionZh": "围绕文字的魔性、砂海寻琥珀与自由速度展开的创作思辨，贯通全站四大篇章的核心主轴。",
+      "weight": 9
+    },
+    {
+      "id": "motif-night",
+      "labelJa": "夜",
+      "labelZh": "黑夜",
+      "category": "object",
+      "descriptionZh": "包裹着第三幕悬疑裂痕、暗夜低鸣与真相揭晓后月光独处的深沉时间幕布。",
+      "weight": 9
+    },
+    {
+      "id": "motif-dream",
+      "labelJa": "夢",
+      "labelZh": "梦境",
+      "category": "concept",
+      "descriptionZh": "少年在《魔性》与《火星人》中借文字编织的脱离现实的奇幻梦境与精神避难所。",
+      "weight": 6
+    },
+    {
+      "id": "motif-lie",
+      "labelJa": "嘘",
+      "labelZh": "谎言与伪装",
+      "category": "concept",
+      "descriptionZh": "从少年借《プレイシック》装病逃避日常，到先生信封背后暗藏的善意隐瞒与篡改痕迹。",
+      "weight": 8
+    },
+    {
+      "id": "motif-loss",
+      "labelJa": "喪失",
+      "labelZh": "丧失与空洞",
+      "category": "emotion",
+      "descriptionZh": "隐藏在枇杷树告别、火葬灰烬与信任剥落背后的隐痛，推动少年直面成长的残酷重量。",
+      "weight": 8
+    },
+    {
+      "id": "motif-rain",
+      "labelJa": "雨",
+      "labelZh": "雨与晴",
+      "category": "object",
+      "descriptionZh": "在《晴る》中作为等待被晴空拨开的阴郁前奏，象征少年渴望冲破沉闷现实的情绪转折。",
+      "weight": 6
+    },
+    {
+      "id": "motif-forgetting",
+      "labelJa": "忘却",
+      "labelZh": "遗忘与盲目",
+      "category": "emotion",
+      "descriptionZh": "在《忘れてください》中化作早熟而温柔的告别祈愿，与 Part 4 的遗忘母题隔空呼应。",
+      "weight": 7
+    },
+    {
+      "id": "motif-memory",
+      "labelJa": "記憶",
+      "labelZh": "记忆与遗忘",
+      "category": "emotion",
+      "descriptionZh": "在祈愿被遗忘、直面灰烬与月光沉淀之间反复回响的情感锚点。",
+      "weight": 8
+    },
+    {
+      "id": "motif-sea",
+      "labelJa": "海・水",
+      "labelZh": "海与水",
+      "category": "object",
+      "descriptionZh": "全专终章最辽阔的归宿，从《千鳥》的海滨、《櫂》的水面延展至《海へ》的无垠想象力之海。",
+      "weight": 9
+    },
+    {
+      "id": "motif-book",
+      "labelJa": "本・文学",
+      "labelZh": "书页与阅读",
+      "category": "object",
+      "descriptionZh": "支撑“引用”技艺的文学土壤，串联起宫泽贤治、哲学疑难与少年在书本中寻找答案的漫长阅读。",
+      "weight": 8
+    },
+    {
+      "id": "motif-fire",
+      "labelJa": "火",
+      "labelZh": "火焰与焚烧",
+      "category": "object",
+      "descriptionZh": "既在《修羅》中化作灼热焦躁的内心战火，又在《火葬》里冷却为直面消逝的沉重灰烬。",
+      "weight": 7
+    },
+    {
+      "id": "motif-music",
+      "labelJa": "音楽",
+      "labelZh": "音乐",
+      "category": "concept",
+      "descriptionZh": "从《ルバート》的弹性节拍到《千鳥》与《海へ》的器乐余韵，见证少年将文字转化为自己旋律的过程。",
+      "weight": 8
+    },
+    {
+      "id": "motif-imitation",
+      "labelJa": "模倣",
+      "labelZh": "模仿与复制",
+      "category": "concept",
+      "descriptionZh": "与“引用”紧密相连的共享母题，在《ルバート》中被转化为打破机械临摹、确立个人呼吸的契机。",
+      "weight": 7
+    },
+    {
+      "id": "motif-ghost",
+      "labelJa": "亡霊",
+      "labelZh": "亡灵与幻影",
+      "category": "concept",
+      "descriptionZh": "伴随《火葬》悄然浮现的死亡阴影，在书信字里行间投下挥之不去的幽微寒意。",
+      "weight": 6
+    },
+    {
+      "id": "motif-animal",
+      "labelJa": "動物",
+      "labelZh": "动物",
+      "category": "object",
+      "descriptionZh": "以《へび》的清醒蜕皮与《啄木鳥》的执拗叩击，具象化少年在第三幕直面真相的心理蜕变。",
+      "weight": 7
+    },
+    {
+      "id": "motif-voice",
+      "labelJa": "声",
+      "labelZh": "声音",
+      "category": "concept",
+      "descriptionZh": "从暗夜压抑的《うめき》、向先生发出的正面质问，最终蜕变为《櫂》中真正属于自己的歌声。",
+      "weight": 9
+    },
+    {
+      "id": "motif-moonlight",
+      "labelJa": "月明かり",
+      "labelZh": "月光",
+      "category": "object",
+      "descriptionZh": "贯通全站的经典冷光源，在《月光浴》中化作风暴平息后温柔包裹先生与少年的银白夜色。",
+      "weight": 8
+    }
+  ],
+  "links": [
+    { "source": "motif-letter", "target": "motif-ink", "relationZh": "牛皮纸信封、日式原稿纸与先生的红笔批注" },
+    { "source": "motif-mentor", "target": "motif-letter", "relationZh": "跨越信箱往来构筑的二人称师徒文通" },
+    { "source": "motif-quotation", "target": "motif-book", "relationZh": "借文学经典之语照见并安放自我心绪" },
+    { "source": "motif-quotation", "target": "motif-imitation", "relationZh": "从模仿与引用中摸索个人自由节奏" },
+    { "source": "motif-quotation", "target": "motif-voice", "relationZh": "告别他人词句、真正长出自己的声音" },
+    { "source": "motif-sun", "target": "motif-rain", "relationZh": "拨开连绵阴雨迎来透明放晴的长空" },
+    { "source": "motif-sun", "target": "motif-summer", "relationZh": "烈日日光与砂海寻琥珀的夏日意象" },
+    { "source": "motif-blue", "target": "motif-sea", "relationZh": "从澄澈晴空延展至无垠的想象力之海" },
+    { "source": "motif-sea", "target": "motif-journey", "relationZh": "握紧船桨独自划向未知远方的精神远航" },
+    { "source": "motif-bird", "target": "motif-animal", "relationZh": "啄木鸟、千鸟与蛇的寓言心理化身" },
+    { "source": "motif-space", "target": "motif-dream", "relationZh": "逃离地球庸常的异星避世奇想" },
+    { "source": "motif-night", "target": "motif-moonlight", "relationZh": "真相揭晓后共浴的静谧银白月色" },
+    { "source": "motif-night", "target": "motif-lie", "relationZh": "暗夜里浮现的善意隐瞒与悬疑裂痕" },
+    { "source": "motif-forgetting", "target": "motif-memory", "relationZh": "祈愿被遗忘却又铭记细节的温柔悖论" },
+    { "source": "motif-fire", "target": "motif-ghost", "relationZh": "火葬灰烬与书信背后的死亡阴影" },
+    { "source": "motif-loss", "target": "motif-memory", "relationZh": "面对离别与信任剥落时的克制回望" },
+    { "source": "motif-letter", "target": "song-nininshou-01", "relationZh": "清晨打开信箱开启全篇书简序幕" },
+    { "source": "motif-wind", "target": "song-nininshou-02", "relationZh": "仰望天空、化作流云的初次诗稿试探" },
+    { "source": "motif-flower", "target": "song-nininshou-03", "relationZh": "随风喧嚣的花影与暗藏的季节温差" },
+    { "source": "motif-art", "target": "song-nininshou-04", "relationZh": "对文字危险引力与魔性的隐秘悸动" },
+    { "source": "motif-lie", "target": "song-nininshou-05", "relationZh": "借装病躲进房间逃避庸常的疏离感" },
+    { "source": "motif-spring", "target": "song-nininshou-06", "relationZh": "一语双关后春日与邮筒的密集投递" },
+    { "source": "motif-sun", "target": "song-nininshou-07", "relationZh": "耀眼日光下从砂海寻找琥珀的求索" },
+    { "source": "motif-rain", "target": "song-nininshou-08", "relationZh": "穿过阴雨热切祈愿云散天晴的明朗诗稿" },
+    { "source": "motif-forgetting", "target": "song-nininshou-09", "relationZh": "枇杷树小屋下早熟而温柔的遗忘之约" },
+    { "source": "motif-quotation", "target": "song-nininshou-10", "relationZh": "借《春与修罗》意象剖白内心焦躁" },
+    { "source": "motif-space", "target": "song-nininshou-11", "relationZh": "幻想奔赴火星的异星逃逸诗稿" },
+    { "source": "motif-imitation", "target": "song-nininshou-12", "relationZh": "在自由速度中挣脱机械模仿、寻找个人节拍" },
+    { "source": "motif-fire", "target": "song-nininshou-13", "relationZh": "直面灰烬与肉体终结的第三幕沉重转折" },
+    { "source": "motif-book", "target": "song-nininshou-14", "relationZh": "借古希腊哲学“疑难”映照回信违和感" },
+    { "source": "motif-animal", "target": "song-nininshou-15", "relationZh": "如蛇蜕皮般触碰禁忌真相后的清醒战栗" },
+    { "source": "motif-voice", "target": "song-nininshou-16", "relationZh": "窥见隐瞒痕迹后压抑在暗夜里的低鸣" },
+    { "source": "motif-bird", "target": "song-nininshou-17", "relationZh": "如啄木鸟反复叩击空心树干的执拗追问" },
+    { "source": "motif-mentor", "target": "song-nininshou-18", "relationZh": "向先生抛出“究竟是何许人”的终极质问" },
+    { "source": "motif-moonlight", "target": "song-nininshou-19", "relationZh": "风暴平息后共浴银白月光的静谧沉淀" },
+    { "source": "motif-music", "target": "song-nininshou-20", "relationZh": "领悟文字真意、准备破茧远行的千鸟之歌" },
+    { "source": "motif-ink", "target": "song-nininshou-21", "relationZh": "彻底告别引用、以自己之笔写下的终曲船桨" },
+    { "source": "motif-sea", "target": "song-nininshou-22", "relationZh": "合上最后封筒后驶向无垠想象力之海" }
+  ]
+}
