@@ -17,6 +17,8 @@ import { useTheme } from './theme'
 import { selectActiveMotifIds, selectEffectivePerspective, useArchiveStore } from './store/useArchiveStore'
 import { canonicalHash, parseHash, selectArcId, useRouteStore } from './store/useRouteStore'
 import { usePlagiarismStore } from './store/usePlagiarismStore'
+import { usePlayerStore } from './store/usePlayerStore'
+import { letterById, plagChapterById, songArcId } from './data'
 import { useTourStore } from './store/useTourStore'
 import { ArchiveView } from './views/ArchiveView'
 import { HomeView } from './views/HomeView'
@@ -53,13 +55,31 @@ function useHashRoute() {
   }, [route, view, plagView])
 }
 
-/** 篇章切换时的附带行为：进入 Part 2 首次弹序章；回大厅收起导览、滚回顶部 */
+/**
+ * 篇章切换时的附带行为：进入 Part 2 首次弹序章；回大厅收起导览、滚回顶部；
+ * <html data-arc> 切换篇章专属主题令牌；
+ * 「当前曲目」对齐到新篇章——但只在没有播放时对齐，正在播放的曲目跨展厅继续播放，不被打断。
+ */
 function useArcLifecycle() {
   const arcId = useRouteStore(selectArcId)
   useEffect(() => {
     window.scrollTo({ top: 0 })
+    const root = document.documentElement
+    if (arcId) root.dataset.arc = arcId
+    else delete root.dataset.arc
     if (arcId === DEFAULT_ARC_ID) useTourStore.getState().autoWelcome()
     else useTourStore.getState().leave()
+
+    if (!arcId || usePlayerStore.getState().playing) return
+    const archive = useArchiveStore.getState()
+    if (songArcId(archive.activeSongId) === arcId) return
+    if (arcId === DEFAULT_ARC_ID) {
+      const letter = letterById.get(archive.activeLetterId)
+      useArchiveStore.setState({ activeSongId: letter?.relatedSongIds[0] ?? null })
+    } else if (arcId === 'plagiarism') {
+      const chapter = plagChapterById.get(usePlagiarismStore.getState().activeChapterId)
+      useArchiveStore.setState({ activeSongId: chapter?.relatedSongIds[0] ?? null })
+    }
   }, [arcId])
 }
 
@@ -119,12 +139,31 @@ export default function App() {
 }
 
 /** 氛围背景：篇章内随叙事焦点联动；大厅随悬停的展厅（或打开的预告）切换为该篇章的专属色调 */
+/** Part 3 氛围：随卡带面切换为暖棕暗红（A 面）或琥珀光晕（B 面）；卡带转动时更亮 */
+const TAPE_MOOD: Record<'light' | 'dark', Record<'A' | 'B', [string, string, string, string]>> = {
+  light: { A: ['#c97a6c', '#e3c3a4', '#d9a6a0', '#efe2c8'], B: ['#c9a46e', '#ead6b0', '#a9c2b2', '#efe2c8'] },
+  dark: { A: ['#d1524a', '#4a1f22', '#4a3520', '#2e2224'], B: ['#d4a36a', '#4a3520', '#26372f', '#2e2224'] },
+}
+
 function Backdrop({ inArc }: { inArc: boolean }) {
+  const arcId = useRouteStore(selectArcId)
   const activeSongId = useArchiveStore((s) => s.activeSongId)
   const activeMotifIds = useArchiveStore(useShallow(selectActiveMotifIds))
   const perspective = useArchiveStore(selectEffectivePerspective)
   const hallArcId = useRouteStore((s) => s.previewArcId ?? s.ambientArcId)
+  const side = usePlagiarismStore((s) => s.side)
+  const rolling = usePlayerStore((s) => s.playing && songArcId(s.loadedSongId) === 'plagiarism')
   const theme = useTheme()
+  if (arcId === 'plagiarism')
+    return (
+      <AmbientBackdrop
+        activeSongId={activeSongId}
+        activeMotifIds={[]}
+        perspective="amy"
+        tone="tape"
+        mood={{ colors: TAPE_MOOD[theme][side], intensity: (theme === 'light' ? 1.35 : 1.25) * (rolling ? 1.15 : 1), transition: 1.6 }}
+      />
+    )
   if (inArc) return <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
   const arc = hallArcId ? arcById.get(hallArcId) : null
   const mood = arc

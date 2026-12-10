@@ -96,7 +96,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
 }
 
 /** 点击 Logo 返回 Home 档案总大厅；标题下方一行是篇章切换胶囊（如「Part 2 · 时空书信 ▾」） */
-function Logo() {
+export function Logo() {
   const goHome = useRouteStore((s) => s.goHome)
   return (
     <div className="flex items-center gap-3 max-md:gap-2">

@@ -22,6 +22,11 @@ export interface AmbientBackdropProps {
    * colors = [主色, a, b, c]；intensity 为整体强度倍率；transition 为过渡秒数。
    */
   mood?: { colors: [string, string, string, string]; intensity?: number; transition?: number } | null
+  /**
+   * 底色基调：'summer'（Part 2 / 大厅：晴空白昼 + 水波 / 深海暗角）；
+   * 'tape'（Part 3：泛黄旧书纸 + 横向磁带纹 / 黑胶夜色暗角）
+   */
+  tone?: 'summer' | 'tape'
 }
 
 const PERSPECTIVE_TINT: Record<Theme, Record<Perspective, string>> = {
@@ -55,7 +60,10 @@ const FALLBACK: Record<Theme, string[]> = {
 const LIGHT_SCALE = 0.85
 const EASE = { duration: 2.4, ease: [0.22, 1, 0.36, 1] as const }
 
-export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, renderer = 'gradient', mood = null }: AmbientBackdropProps) {
+const PAPER_GRADIENT = 'linear-gradient(170deg, #f6f2ea 0%, #f3ede2 55%, #efe7d8 100%)'
+
+export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, renderer = 'gradient', mood = null, tone = 'summer' }: AmbientBackdropProps) {
+  const tape = tone === 'tape'
   const theme = useTheme()
   const light = theme === 'light'
   const palette = useMemo(() => {
@@ -75,7 +83,7 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-abyss"
-      style={light ? { backgroundImage: 'linear-gradient(170deg, #f4f7fa 0%, #f6f7f4 55%, #f8f6f0 100%)' } : undefined}
+      style={light ? { backgroundImage: tape ? PAPER_GRADIENT : 'linear-gradient(170deg, #f4f7fa 0%, #f6f7f4 55%, #f8f6f0 100%)' } : undefined}
     >
       {renderer === 'gradient' && (
         <>
@@ -88,7 +96,14 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
       {/* v2.0：Canvas / WebGL 生成式风景挂载点 */}
       {renderer !== 'gradient' && <SceneSlot />}
       {/* 深色：暗角压暗保证可读性；亮色：顶部一层淡淡天光 + 底部水波反光 */}
-      {light ? (
+      {tape ? (
+        // 磁带纹：极淡的横向细线（亮色）/ 黑胶夜色暗角（深色）
+        light ? (
+          <div className="absolute inset-0 bg-[repeating-linear-gradient(180deg,rgba(90,60,35,0.035)_0px,rgba(90,60,35,0.035)_1px,transparent_1px,transparent_6px)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+        ) : (
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(10,6,7,0.88)_100%)]" />
+        )
+      ) : light ? (
         <>
           <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/70 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[repeating-linear-gradient(180deg,rgba(120,170,200,0.05)_0px,rgba(120,170,200,0.05)_2px,transparent_2px,transparent_14px)] [mask-image:linear-gradient(to_top,black,transparent)]" />

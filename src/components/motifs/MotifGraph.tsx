@@ -1,5 +1,6 @@
 // 意象星图：d3-force 计算布局，React 渲染 SVG。
-// 异构图：意象节点（标签胶囊，按 weight 缩放）+ 曲目节点（视角色光点，高亮时显示曲名）。
+// 异构图：意象节点（标签胶囊，按 weight 缩放）+ 曲目节点（篇章色光点，高亮时显示曲名）。
+// MotifGraphCanvas 与篇章无关（数据与交互全部经 props 传入）；MotifGraph 是 Part 2 的外壳。
 import {
   forceCollide,
   forceLink,
@@ -15,7 +16,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { motifGraph, songById } from '../../data'
 import { selectActiveMotifIds, selectFocusedMotifId, useArchiveStore } from '../../store/useArchiveStore'
-import type { Perspective } from '../../types'
+import type { MotifGraph as MotifGraphData } from '../../types'
 import { PERSPECTIVE_COLOR } from '../map/geo'
 import { alpha } from '../../theme'
 
@@ -24,7 +25,7 @@ interface GNode extends SimulationNodeDatum {
   kind: 'motif' | 'song'
   label: string
   weight: number
-  perspective?: Perspective
+  color?: string
   w: number // 渲染宽度（意象胶囊）
 }
 interface GLink extends SimulationLinkDatum<GNode> {
@@ -36,8 +37,10 @@ interface GLink extends SimulationLinkDatum<GNode> {
 const PAD = 18
 const motifFont = (weight: number) => 11.5 + (weight - 6) * 0.45
 
-function buildGraph() {
-  const nodes: GNode[] = motifGraph.nodes.map((m) => ({
+type SongOf = (id: string) => { titleJa: string; color: string } | undefined
+
+function buildGraph(data: MotifGraphData, songOf: SongOf) {
+  const nodes: GNode[] = data.nodes.map((m) => ({
     id: m.id,
     kind: 'motif',
     label: m.labelJa,
@@ -45,17 +48,17 @@ function buildGraph() {
     w: m.labelJa.length * motifFont(m.weight) + 18,
   }))
   const ids = new Set(nodes.map((n) => n.id))
-  for (const l of motifGraph.links) {
+  for (const l of data.links) {
     for (const end of [l.source, l.target]) {
-      const s = songById.get(end)
+      const s = songOf(end)
       if (s && !ids.has(end)) {
         ids.add(end)
-        nodes.push({ id: s.id, kind: 'song', label: s.titleJa, weight: 1, perspective: s.perspective, w: 0 })
+        nodes.push({ id: end, kind: 'song', label: s.titleJa, weight: 1, color: s.color, w: 0 })
       }
     }
   }
   const byId = new Map(nodes.map((n) => [n.id, n]))
-  const links: GLink[] = motifGraph.links.map((l) => ({ source: byId.get(l.source)!, target: byId.get(l.target)!, relationZh: l.relationZh }))
+  const links: GLink[] = data.links.map((l) => ({ source: byId.get(l.source)!, target: byId.get(l.target)!, relationZh: l.relationZh }))
   return { nodes, links, byId }
 }
 
@@ -74,7 +77,64 @@ function neighborMap(links: GLink[]) {
   return m
 }
 
+const p2SongOf: SongOf = (id) => {
+  const s = songById.get(id)
+  return s && { titleJa: s.titleJa, color: PERSPECTIVE_COLOR[s.perspective] }
+}
+
+/** Part 2 · 时空书信的意象星图 */
 export function MotifGraph() {
+  const focused = useArchiveStore(selectFocusedMotifId)
+  const selectedMotifId = useArchiveStore((s) => s.selectedMotifId)
+  const activeMotifIds = useArchiveStore(useShallow(selectActiveMotifIds))
+  const activeSongId = useArchiveStore((s) => s.activeSongId)
+  const selectMotif = useArchiveStore((s) => s.selectMotif)
+  const hoverMotif = useArchiveStore((s) => s.hoverMotif)
+  const focusSong = useArchiveStore((s) => s.focusSong)
+  return (
+    <MotifGraphCanvas
+      data={motifGraph}
+      songOf={p2SongOf}
+      focused={focused}
+      selectedMotifId={selectedMotifId}
+      activeMotifIds={activeMotifIds}
+      activeSongId={activeSongId}
+      onSelectMotif={selectMotif}
+      onHoverMotif={hoverMotif}
+      onSongClick={focusSong}
+    />
+  )
+}
+
+export interface MotifGraphCanvasProps {
+  data: MotifGraphData
+  songOf: SongOf
+  /** 悬停或选中的意象（优先于 activeMotifIds） */
+  focused: string | null
+  selectedMotifId: string | null
+  activeMotifIds: string[]
+  activeSongId: string | null
+  onSelectMotif: (id: string) => void
+  onHoverMotif: (id: string | null) => void
+  onSongClick: (id: string) => void
+  /** 在意象胶囊右上角加一个小圆点（如「跨篇章共通意象」） */
+  markedMotifIds?: ReadonlySet<string>
+  markTitle?: string
+}
+
+export function MotifGraphCanvas({
+  data,
+  songOf,
+  focused,
+  selectedMotifId,
+  activeMotifIds,
+  activeSongId,
+  onSelectMotif: selectMotif,
+  onHoverMotif: hoverMotif,
+  onSongClick: focusSong,
+  markedMotifIds,
+  markTitle,
+}: MotifGraphCanvasProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
   const simRef = useRef<Simulation<GNode, GLink> | null>(null)
@@ -83,16 +143,10 @@ export function MotifGraph() {
   sizeRef.current = size
   const [, setFrame] = useState(0)
   const [hoverSong, setHoverSong] = useState<string | null>(null)
-  const graph = useMemo(buildGraph, [])
+  // 数据与曲目解析在外壳中是模块级常量，只在挂载时建图
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const graph = useMemo(() => buildGraph(data, songOf), [data])
   const neighbors = useMemo(() => neighborMap(graph.links), [graph])
-
-  const focused = useArchiveStore(selectFocusedMotifId)
-  const selectedMotifId = useArchiveStore((s) => s.selectedMotifId)
-  const activeMotifIds = useArchiveStore(useShallow(selectActiveMotifIds))
-  const activeSongId = useArchiveStore((s) => s.activeSongId)
-  const selectMotif = useArchiveStore((s) => s.selectMotif)
-  const hoverMotif = useArchiveStore((s) => s.hoverMotif)
-  const focusSong = useArchiveStore((s) => s.focusSong)
 
   // —— 尺寸跟随容器 ——
   useEffect(() => {
@@ -250,7 +304,7 @@ export function MotifGraph() {
             .map((n) => {
               const lit = litNodes.has(n.id)
               const active = n.id === activeSongId
-              const c = PERSPECTIVE_COLOR[n.perspective!]
+              const c = n.color ?? 'var(--color-both)'
               const showLabel = lit || hoverSong === n.id
               return (
                 <g
@@ -322,6 +376,11 @@ export function MotifGraph() {
                   <text lang="ja" textAnchor="middle" dy="0.36em" fontSize={fs} style={{ fill: lit ? 'var(--color-accent)' : 'var(--color-foam)' }} className="pointer-events-none font-serif">
                     {n.label}
                   </text>
+                  {markedMotifIds?.has(n.id) && (
+                    <circle cx={n.w / 2 - 3} cy={-11} r={3.2} style={{ fill: 'var(--color-accent)', stroke: 'var(--color-deep)' }} strokeWidth={1.2}>
+                      {markTitle && <title>{markTitle}</title>}
+                    </circle>
+                  )}
                 </g>
               )
             })}

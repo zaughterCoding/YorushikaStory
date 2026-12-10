@@ -76,6 +76,58 @@
   --postcard-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 16px 34px -14px rgb(0 0 0 / 0.7), 0 2px 6px -2px rgb(0 0 0 / 0.4);
 }
 
+/* ===== Part 3 · 盗作与创作：进入展厅时 <html data-arc="plagiarism">，整站令牌换成文库本纸 / 黑胶夜色 =====
+ * 亮色：泛黄旧书纸 × 深墨；A 面砖红（elma 位）、B 面古铜（accent / amy 位）
+ * 深色：黑胶夜色 × 暖白字；A 面暗绯红、B 面琥珀金
+ * 全局播放器等共享组件读的是同一套令牌，因此在展厅内自动换装。
+ */
+:root[data-arc='plagiarism'] {
+  --color-abyss: #f6f2ea;
+  --color-deep: #fbf8f2;
+  --color-tide: #efe9dd;
+  --color-mist: #7a6e63;
+  --color-foam: #23201e;
+  --color-veil: #23201e;
+  --color-parchment: #f8f1e1;
+  --color-parchment-ink: #23201e;
+  --color-amy: #a67c52;
+  --color-elma: #9e3a33;
+  --color-both: #8a7a6a;
+  --color-accent: #a67c52;
+  --color-on-accent: #fbf8f2;
+  --graph-link: #bfae9a;
+  --graph-pill: rgb(251 248 242 / 0.94);
+  --graph-pill-stroke: rgb(122 110 99 / 0.35);
+  --tape-shell: #2b2624;
+  --tape-shell-edge: #46403c;
+  --tape-label: #f3ead8;
+  --tape-window: #1a1615;
+  --paper-rule: rgb(35 32 30 / 0.08);
+}
+:root[data-theme='dark'][data-arc='plagiarism'] {
+  --color-abyss: #141112;
+  --color-deep: #1d181a;
+  --color-tide: #2a2225;
+  --color-mist: #a8968a;
+  --color-foam: #ece2d6;
+  --color-veil: #ffffff;
+  --color-parchment: #e9dcc4;
+  --color-parchment-ink: #2a2018;
+  --color-amy: #d4a36a;
+  --color-elma: #d1524a;
+  --color-both: #c9b8a6;
+  --color-accent: #d4a36a;
+  --color-on-accent: #141112;
+  --graph-link: #7a4a40;
+  --graph-pill: rgb(29 24 26 / 0.9);
+  --graph-pill-stroke: rgb(212 163 106 / 0.4);
+  --tape-shell: #0d0b0c;
+  --tape-shell-edge: #3a3134;
+  --tape-label: #e9dcc4;
+  --tape-window: #050404;
+  --paper-rule: rgb(255 255 255 / 0.05);
+}
+
 /* 主题切换时颜色平滑过渡（不影响布局动画） */
 :root.theme-transition *,
 :root.theme-transition *::before {
@@ -116,6 +168,43 @@
     content: '';
     @apply pointer-events-none absolute inset-0 rounded-2xl;
     background: linear-gradient(160deg, rgb(255 255 255 / 0.06), transparent 40%);
+  }
+  /* Part 3：亮色面板换成微暖旧书纸（不再是冷白磨砂），深色换成黑胶夜色 */
+  [data-arc='plagiarism'] .glass-panel {
+    @apply border-[#e2d8c6] bg-[#fbf8f2]/85 shadow-[0_10px_40px_-18px_rgba(60,40,25,0.28)];
+  }
+  [data-theme='dark'][data-arc='plagiarism'] .glass-panel {
+    @apply border-white/10 bg-[#1d181a]/70 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.7)];
+  }
+  /* 文库本内页：米黄纸、细格线、版心留白 */
+  .bunko-page {
+    @apply rounded-md text-parchment-ink;
+    background:
+      radial-gradient(ellipse at 15% 0%, rgb(255 255 255 / 0.5), transparent 50%),
+      radial-gradient(ellipse at 90% 100%, rgb(150 110 60 / 0.12), transparent 60%),
+      var(--color-parchment);
+    box-shadow:
+      inset 14px 0 18px -14px rgb(90 60 30 / 0.25),
+      0 1px 0 rgb(255 255 255 / 0.7) inset,
+      0 14px 34px -18px rgb(40 25 15 / 0.45);
+    border: 1px solid rgb(170 140 100 / 0.22);
+  }
+  [data-theme='dark'] .bunko-page {
+    border-color: transparent;
+    box-shadow:
+      inset 14px 0 18px -14px rgb(60 30 10 / 0.5),
+      0 14px 34px -14px rgb(0 0 0 / 0.75);
+  }
+  /* 乐谱五线谱底纹（古典乐致敬卡片） */
+  .score-staff {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0 9px,
+      color-mix(in oklab, var(--color-foam) 9%, transparent) 9px 10px,
+      transparent 10px 12px
+    );
+    background-size: 100% 60px;
+    background-repeat: repeat-x;
   }
   .panel-title {
     @apply px-6 pb-2 pt-5 font-serif text-[15px] font-medium tracking-wide text-foam/90;
@@ -363,4 +452,28 @@
 }
 .narrative-map--plain .maplibregl-ctrl-bottom-right {
   bottom: 0;
+}
+
+/* ===== Part 3 卡带卷轴：CSS 动画保持角度，暂停时停在当前位置 ===== */
+.tape-reel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tape-reel-spin 2.6s linear infinite;
+  animation-play-state: paused;
+}
+.tape-reel.is-rolling {
+  animation-play-state: running;
+}
+.tape-reel--right {
+  animation-duration: 3.4s;
+}
+@keyframes tape-reel-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tape-reel {
+    animation: none;
+  }
 }
