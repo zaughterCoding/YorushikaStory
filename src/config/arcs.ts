@@ -4,7 +4,7 @@
 //   1. 在 src/data/arcs/<id>/ 放入该篇章的 JSON（契约见 src/data/arcs/README.md）；
 //   2. 把下方对应条目的 status 改为 'available' 并填写 route；
 //   3. 在 App 的篇章路由表里挂载该篇章的视图组件。
-// Part 2（amy-elma）为 v1.0 既有篇章，数据暂留在 src/data/ 根目录，保持零破坏。
+// Part 2（amy-elma）的数据位于 src/data/arcs/amy-elma/，由 src/data/index.ts 统一导出给组件。
 
 export type ArcStatus = 'available' | 'in_progress' | 'coming_soon'
 
@@ -93,7 +93,7 @@ export const ARCS: ArcMeta[] = [
     carrierShortZh: '木箱书信',
     introZh: '跟随双视角的书信与日记走过瑞典的夏天，在地图、互文与圣地实景之间往返。',
     plannedFeaturesZh: ['7 站故事导览', '时空书信与双视角时间轴', '文学互文索引', '圣地巡礼与实景明信片', '逐轨考证图鉴'],
-    dataDir: '.',
+    dataDir: 'arcs/amy-elma',
   },
   {
     id: 'plagiarism',

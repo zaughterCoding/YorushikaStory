@@ -42,7 +42,7 @@ npm run preview    # 预览生产构建
 
 ## 数据
 
-`src/data/` 下 5 个 JSON 是唯一数据源，类型契约见 `src/types/index.ts`：
+Part 2 的 5 个 JSON 位于 `src/data/arcs/amy-elma/`，是唯一数据源（统一经 `src/data/index.ts` 导出），类型契约见 `src/types/index.ts`：
 
 | 文件 | 内容 |
 |---|---|

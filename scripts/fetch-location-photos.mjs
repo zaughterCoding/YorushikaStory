@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const DATA_FILE = join(ROOT, 'src', 'data', 'locations.json')
+const DATA_FILE = join(ROOT, 'src', 'data', 'arcs', 'amy-elma', 'locations.json')
 const OUT_DIR = join(ROOT, 'public', 'images', 'locations')
 const TMP_DIR = join(ROOT, 'node_modules', '.cache', 'location-photos')
 const API = 'https://commons.wikimedia.org/w/api.php'
@@ -388,5 +388,5 @@ if (!DRY) {
   console.log('\n📍 结果')
   for (const [id, msg] of summary) console.log(`  ${id.padEnd(30)} ${msg}`)
   const n = locations.filter((l) => l.photo).length
-  console.log(`\n共 ${n}/${locations.length} 个地点有实景图，已回写 src/data/locations.json`)
+  console.log(`\n共 ${n}/${locations.length} 个地点有实景图，已回写 src/data/arcs/amy-elma/locations.json`)
 }

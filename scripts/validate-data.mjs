@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// 数据体检脚本：检查 src/data 下 5 个 JSON 的语法、ID 唯一性、跨文件引用与双向一致性。
+// 数据体检脚本：检查 src/data/arcs/amy-elma 下 5 个 JSON 的语法、ID 唯一性、跨文件引用与双向一致性。
 // 用法：node scripts/validate-data.mjs   （有 error 时以退出码 1 结束，可接入 CI）
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
-const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data')
+const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'arcs', 'amy-elma')
 const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public')
 const errors = []
 const warnings = []
@@ -169,7 +169,7 @@ for (const m of motifs.nodes) if (!linked.has(m.id)) warn(`[motifs.json] 意象 
 
 // ---------- tourStops.ts（导览脚本，TS 源文件中以正则抽取引用） ----------
 {
-  const src = readFileSync(join(DATA_DIR, 'tourStops.ts'), 'utf8')
+  const src = readFileSync(join(DATA_DIR, '..', '..', 'tourStops.ts'), 'utf8')
   const blocks = src.split(/\bid:\s*'(tour-[\w-]+)'/).slice(1)
   const F = 'tourStops.ts'
   const field = (body, key) => body.match(new RegExp(`\\b${key}:\\s*'([^']+)'`))?.[1]

@@ -1,10 +1,10 @@
 // 数据访问层：统一导入 JSON 并建立 id 索引，组件只从这里取数据。
 import type { Intertextuality, Letter, Location, MotifGraph, MotifNode, Song } from '../types'
-import songsJson from './songs.json'
-import locationsJson from './locations.json'
-import lettersJson from './letters.json'
-import intertextJson from './intertextuality.json'
-import motifsJson from './motifs.json'
+import songsJson from './arcs/amy-elma/songs.json'
+import locationsJson from './arcs/amy-elma/locations.json'
+import lettersJson from './arcs/amy-elma/letters.json'
+import intertextJson from './arcs/amy-elma/intertextuality.json'
+import motifsJson from './arcs/amy-elma/motifs.json'
 
 export const songs = songsJson as Song[]
 export const locations = locationsJson as Location[]
