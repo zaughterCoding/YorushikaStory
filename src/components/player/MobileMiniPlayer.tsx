@@ -1,6 +1,6 @@
 // 手机端（< md）吸底迷你播放条：悬浮在底部导航上方。点击整条展开播放器抽屉，右侧按钮播放 / 暂停。
 import { Pause, Play } from 'lucide-react'
-import { PERSPECTIVE_COLOR } from '../map/geo'
+import { songColor } from '../map/geo'
 import { TAB_BAR_H } from '../layout/MobileTabBar'
 import { useNowPlaying } from './PlayerCapsule'
 import { MiniBars } from './Visualizer'
@@ -31,7 +31,7 @@ export function MobileMiniPlayer({ withTabBar = true }: { withTabBar?: boolean }
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5">
-            {song && <span className="size-1.5 shrink-0 rounded-full" style={{ background: PERSPECTIVE_COLOR[song.perspective] }} />}
+            {song && <span className="size-1.5 shrink-0 rounded-full" style={{ background: songColor(song) }} />}
             <span lang="ja" className="truncate font-serif text-sm text-foam">{song?.titleJa ?? '—'}</span>
           </span>
           <span className="block truncate text-[11px] text-mist">

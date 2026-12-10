@@ -2,12 +2,11 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ExternalLink, FileAudio, Pause, Play, Search, ShieldCheck, SkipBack, SkipForward, Trash2, Upload, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { songById, songs } from '../../data'
+import { albumLabelJa, allSongById, allSongs, songsInArc, type AnySong } from '../../data'
 import { useIsMobile } from '../../hooks/useMediaQuery'
 import { useArchiveStore } from '../../store/useArchiveStore'
 import { formatTime, usePlayerStore } from '../../store/usePlayerStore'
-import type { Song } from '../../types'
-import { PERSPECTIVE_COLOR } from '../map/geo'
+import { songColor } from '../map/geo'
 import { Visualizer } from './Visualizer'
 import { alpha } from '../../theme'
 
@@ -17,14 +16,15 @@ export function PlayerPopover() {
   const mode = useArchiveStore((s) => s.playerMode)
   const setMode = useArchiveStore((s) => s.setPlayerMode)
   const activeSongId = useArchiveStore((s) => s.activeSongId)
-  const song = activeSongId ? songById.get(activeSongId) : null
+  const song = activeSongId ? allSongById.get(activeSongId) : null
   const ref = useRef<HTMLDivElement>(null)
   const isMobile = useIsMobile()
   const selectSong = useArchiveStore((s) => s.selectSong)
-  // 手机抽屉里的上一首 / 下一首：按两张专辑的曲序循环
+  // 手机抽屉里的上一首 / 下一首：在当前曲目所属篇章内按曲序循环
   const step = (d: number) => {
-    const i = songs.findIndex((s) => s.id === activeSongId)
-    selectSong(songs[(i + d + songs.length) % songs.length].id)
+    const list = songsInArc(song?.arc ?? 'amy-elma')
+    const i = list.findIndex((s) => s.id === activeSongId)
+    selectSong(list[(i + d + list.length) % list.length].id)
   }
 
   // Esc 关闭；点击浮窗与胶囊以外区域关闭
@@ -70,11 +70,11 @@ export function PlayerPopover() {
         >
           <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-veil/20 md:hidden" aria-hidden />
           <header className="flex items-start gap-3 border-b border-veil/10 px-4 py-3">
-            <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: song ? PERSPECTIVE_COLOR[song.perspective] : '#888' }} />
+            <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: song ? songColor(song) : '#888' }} />
             <div className="min-w-0 flex-1">
               <p lang="ja" className="truncate font-serif text-base font-semibold text-foam">{song?.titleJa ?? '未选择曲目'}</p>
               <p className="truncate text-xs text-mist">
-                {song ? `${song.titleZh} · ${song.album === 'elma' ? '『エルマ』' : '『だから僕は音楽を辞めた』'} #${song.trackNumber}` : ''}
+                {song ? `${song.titleZh} · ${albumLabelJa(song)} #${song.trackNumber}` : ''}
               </p>
             </div>
             <div className="flex items-center gap-1 md:hidden">
@@ -116,7 +116,7 @@ export function PlayerPopover() {
   )
 }
 
-function BilibiliPane({ song }: { song: Song }) {
+function BilibiliPane({ song }: { song: AnySong }) {
   const keyword = encodeURIComponent(`ヨルシカ ${song.titleJa}`)
   const page = song.bilibiliPage ?? 1
   return (
@@ -164,14 +164,14 @@ function BilibiliPane({ song }: { song: Song }) {
   )
 }
 
-function LocalPane({ song }: { song: Song }) {
+function LocalPane({ song }: { song: AnySong }) {
   const { tracks, loadedSongId, playing, time, duration, error, mountFiles, unmount, playSong, toggle, seek } = usePlayerStore()
   const inputRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<string | null>(null)
   const [dragOver, setDragOver] = useState(false)
   const track = tracks[song.id]
   const isLoaded = loadedSongId === song.id
-  const mountedIds = songs.filter((s) => tracks[s.id]).map((s) => s.id)
+  const mountedIds = allSongs.filter((s) => tracks[s.id]).map((s) => s.id)
 
   const handleFiles = (list: FileList | null) => {
     const files = [...(list ?? [])].filter((f) => f.type.startsWith('audio/') || /\.(mp3|flac|m4a|aac|wav|ogg|opus)$/i.test(f.name))
@@ -265,8 +265,8 @@ function LocalPane({ song }: { song: Song }) {
           </div>
           <div lang="ja" className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto">
             {mountedIds.map((id) => {
-              const s = songById.get(id)!
-              const c = PERSPECTIVE_COLOR[s.perspective]
+              const s = allSongById.get(id)!
+              const c = songColor(s)
               const now = id === loadedSongId && playing
               return (
                 <button

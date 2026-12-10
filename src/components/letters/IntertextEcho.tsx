@@ -5,11 +5,11 @@ import { useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { intertextualities, letterById, motifById, songById } from '../../data'
 import { selectActiveMotifIds, selectFocusedMotifId, useArchiveStore } from '../../store/useArchiveStore'
-import type { Intertextuality, SongReference } from '../../types'
+import type { Intertextuality, IntertextType, SongReference } from '../../types'
 import { PERSPECTIVE_COLOR } from '../map/geo'
 import { alpha } from '../../theme'
 
-const TYPE_LABEL = { song_echo: '曲目互文', literature: '文学互文', both: '曲目 × 文学' } as const
+const TYPE_LABEL: Record<IntertextType, string> = { song_echo: '曲目互文', literature: '文学互文', both: '曲目 × 文学', classical_homage: '古典乐致敬' }
 
 /** 候选互文：引用当前曲目者优先，其次引用当前书信任一曲目者 */
 function useCandidates() {

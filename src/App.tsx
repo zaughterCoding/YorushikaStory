@@ -16,19 +16,22 @@ import { ArcPreviewOverlay } from './components/home/ArcPreviewOverlay'
 import { useTheme } from './theme'
 import { selectActiveMotifIds, selectEffectivePerspective, useArchiveStore } from './store/useArchiveStore'
 import { canonicalHash, parseHash, selectArcId, useRouteStore } from './store/useRouteStore'
+import { usePlagiarismStore } from './store/usePlagiarismStore'
 import { useTourStore } from './store/useTourStore'
 import { ArchiveView } from './views/ArchiveView'
 import { HomeView } from './views/HomeView'
 import { IntertextView } from './views/IntertextView'
 import { LettersView } from './views/LettersView'
 import { PilgrimageView } from './views/PilgrimageView'
+import { PlagiarismArc } from './views/plagiarism/PlagiarismArc'
 
 /** 把 hash 应用到路由 / 视图状态；非规范 hash（旧链接、未知路径）就地改写，不新增历史记录 */
 function applyHash() {
-  const { route, view, previewArcId } = parseHash(window.location.hash)
+  const { route, view, plagView, previewArcId } = parseHash(window.location.hash)
   useRouteStore.setState({ route, previewArcId: previewArcId ?? null })
   if (view) useArchiveStore.setState({ view })
-  const canonical = canonicalHash(route, view ?? useArchiveStore.getState().view)
+  if (plagView) usePlagiarismStore.setState({ view: plagView })
+  const canonical = canonicalHash(route, { view: useArchiveStore.getState().view, plagView: usePlagiarismStore.getState().view })
   if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical)
 }
 
@@ -39,14 +42,15 @@ applyHash()
 function useHashRoute() {
   const route = useRouteStore((s) => s.route)
   const view = useArchiveStore((s) => s.view)
+  const plagView = usePlagiarismStore((s) => s.view)
   useEffect(() => {
     window.addEventListener('hashchange', applyHash)
     return () => window.removeEventListener('hashchange', applyHash)
   }, [])
   useEffect(() => {
-    const next = canonicalHash(route, view)
+    const next = canonicalHash(route, { view, plagView })
     if (window.location.hash !== next) window.history.pushState(null, '', next)
-  }, [route, view])
+  }, [route, view, plagView])
 }
 
 /** 篇章切换时的附带行为：进入 Part 2 首次弹序章；回大厅收起导览、滚回顶部 */
@@ -82,6 +86,17 @@ export default function App() {
             transition={{ duration: 0.35 }}
           >
             <AmyElmaArc />
+          </motion.div>
+        ) : arcId === 'plagiarism' ? (
+          <motion.div
+            key="arc-plagiarism"
+            className="flex min-h-full flex-1 flex-col max-md:min-h-dvh lg:h-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <PlagiarismArc />
           </motion.div>
         ) : (
           <motion.div

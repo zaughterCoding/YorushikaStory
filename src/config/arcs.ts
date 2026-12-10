@@ -4,7 +4,7 @@
 //   1. 在 src/data/arcs/<id>/ 放入该篇章的 JSON（契约见 src/data/arcs/README.md）；
 //   2. 把下方对应条目的 status 改为 'available' 并填写 route；
 //   3. 在 App 的篇章路由表里挂载该篇章的视图组件。
-// Part 2（amy-elma）的数据位于 src/data/arcs/amy-elma/，由 src/data/index.ts 统一导出给组件。
+// 各篇章数据位于 src/data/arcs/<id>/，由 src/data/index.ts 统一导出给组件（Part 3 以 plag* 前缀导出）。
 
 export type ArcStatus = 'available' | 'in_progress' | 'coming_soon'
 
@@ -106,15 +106,15 @@ export const ARCS: ArcMeta[] = [
       { titleJa: '創作', titleZh: '创作', year: 2021, kind: 'ep' },
     ],
     years: '2020–2021',
-    status: 'in_progress',
-    route: null,
-    accentColorLight: '#9a5a3c',
-    accentColorDark: '#d08a5e',
-    moodGradient: { light: ['#e8c7a6', '#d9a6a0', '#f1e1c4'], dark: ['#4a2a22', '#5a2630', '#3b3024'] },
+    status: 'available',
+    route: '#/arc/plagiarism',
+    accentColorLight: '#9e3a33',
+    accentColorDark: '#d1524a',
+    moodGradient: { light: ['#e3c3a4', '#d9a6a0', '#efe2c8'], dark: ['#4a1f22', '#4a3520', '#2e2224'] },
     carrierLabelZh: '双面旧卡带与小说档案',
     carrierShortZh: '双面旧卡带',
     introZh: 'A 面是盗作者的自白，B 面是被借来的旋律与文本——翻面重听，追查每一处「盗作」的出处。',
-    plannedFeaturesZh: ['A / B 双面卡带翻面播放', '附属小说的章节档案与批注', '旋律与文本「引用出处」追查表'],
+    plannedFeaturesZh: ['A / B 双面卡带翻面与时代刻度', '文库本小说章节档案', '古典乐致敬与文学原型证物', '卡带自白 5 站导览'],
     dataDir: 'arcs/plagiarism',
   },
   {
@@ -178,7 +178,7 @@ export const ARCS: ArcMeta[] = [
 
 export const arcById = new Map(ARCS.map((a) => [a.id, a]))
 
-/** 当前唯一可进入的既有篇章 */
+/** 默认篇章：v1.0 旧链接（#/letters 等）重定向到这里 */
 export const DEFAULT_ARC_ID = 'amy-elma'
 
 export const partLabel = (a: ArcMeta) => `PART ${String(a.partNumber).padStart(2, '0')}`

@@ -19,6 +19,9 @@
   --color-both: #6b7f94;
   --color-accent: #b8862f;
   --color-on-accent: #ffffff;
+  /* Part 3 · 盗作与创作：卡带 A 面（盗作）砖红 / B 面（創作）古铜 */
+  --color-side-a: #9e3a33;
+  --color-side-b: #a67c52;
   /* 非 Tailwind 色：意象星图与信笺邮戳 */
   --graph-link: #94a3b8;
   --graph-pill: rgb(255 255 255 / 0.92);
@@ -61,6 +64,8 @@
   --color-both: #d7e6ef;
   --color-accent: #e5b869;
   --color-on-accent: #0b1320;
+  --color-side-a: #d1524a;
+  --color-side-b: #d4a36a;
   --graph-link: #6bc5d2;
   --graph-pill: rgb(11 19 32 / 0.85);
   --graph-pill-stroke: rgb(107 197 210 / 0.45);

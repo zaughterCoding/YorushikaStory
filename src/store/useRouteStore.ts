@@ -1,15 +1,18 @@
-// 顶层路由：Home 档案总大厅 ↔ 各篇章展厅。篇章内的四个视图仍由 useArchiveStore.view 管理。
+// 顶层路由：Home 档案总大厅 ↔ 各篇章展厅。篇章内的子视图由各篇章自己的 store 管理：
+//   Part 2 → useArchiveStore.view；Part 3 → usePlagiarismStore.view。
 //
 // Hash 路由表（GitHub Pages 无需服务端路由）：
 //   #/                          Home 总大厅
 //   #/arc/amy-elma/<view>       Part 2 · 时空书信（view = letters | intertext | pilgrimage | archive）
 //   #/arc/amy-elma              同上，沿用当前视图
+//   #/arc/plagiarism/<view>     Part 3 · 盗作与创作（view = tape | sources | tracks）
 //   #/letters 等 v1.0 旧链接     自动重定向到 #/arc/amy-elma/<view>
 //   #/arc/<未开放篇章>           回到大厅并打开该篇章的预告浮层
 //   其他任意 hash               回到大厅（绝不 404）
 import { create } from 'zustand'
 import { arcById, DEFAULT_ARC_ID } from '../config/arcs'
-import type { ViewId } from '../types'
+import type { PlagiarismViewId, ViewId } from '../types'
+import { isPlagView } from './usePlagiarismStore'
 
 export type Route = { name: 'home' } | { name: 'arc'; arcId: string }
 
@@ -18,8 +21,10 @@ const isView = (v: string | undefined): v is ViewId => !!v && (VIEWS as string[]
 
 export interface ParsedHash {
   route: Route
-  /** 篇章内视图；undefined 表示沿用当前视图 */
+  /** Part 2 篇章内视图；undefined 表示沿用当前视图 */
   view?: ViewId
+  /** Part 3 篇章内视图；undefined 表示沿用当前视图 */
+  plagView?: PlagiarismViewId
   /** 未开放篇章：在大厅上打开预告浮层 */
   previewArcId?: string
 }
@@ -31,14 +36,19 @@ export function parseHash(hash: string): ParsedHash {
   if (parts.length === 1 && isView(parts[0])) return { route: { name: 'arc', arcId: DEFAULT_ARC_ID }, view: parts[0] }
   if (parts[0] === 'arc' && parts[1]) {
     const arc = arcById.get(parts[1])
-    if (arc?.status === 'available') return { route: { name: 'arc', arcId: arc.id }, view: isView(parts[2]) ? parts[2] : undefined }
+    if (arc?.status === 'available') {
+      const route: Route = { name: 'arc', arcId: arc.id }
+      if (arc.id === 'plagiarism') return { route, plagView: isPlagView(parts[2]) ? parts[2] : undefined }
+      return { route, view: isView(parts[2]) ? parts[2] : undefined }
+    }
     if (arc) return { route: { name: 'home' }, previewArcId: arc.id }
   }
   return { route: { name: 'home' } }
 }
 
-/** 规范化 hash：大厅为 #/，篇章为 #/arc/<id>/<view> */
-export const canonicalHash = (route: Route, view: ViewId) => (route.name === 'home' ? '#/' : `#/arc/${route.arcId}/${view}`)
+/** 规范化 hash：大厅为 #/，篇章为 #/arc/<id>/<该篇章的当前子视图> */
+export const canonicalHash = (route: Route, views: { view: ViewId; plagView: PlagiarismViewId }) =>
+  route.name === 'home' ? '#/' : `#/arc/${route.arcId}/${route.arcId === 'plagiarism' ? views.plagView : views.view}`
 
 interface RouteState {
   route: Route

@@ -1,10 +1,33 @@
-// 数据访问层：统一导入 JSON 并建立 id 索引，组件只从这里取数据。
-import type { Intertextuality, Letter, Location, MotifGraph, MotifNode, Song } from '../types'
+// 数据访问层：统一导入各篇章 JSON 并建立 id 索引，组件只从这里取数据。
+//
+//   · Part 2（amy-elma）沿用 v1.0 的导出名：songs / letters / locations / intertextualities / motifGraph …
+//   · Part 3（plagiarism）以 plag* 前缀导出：plagSongs / plagChapters / plagIntertexts / plagMotifGraph …
+//   · 全局播放器、氛围背景等跨篇章组件使用 allSongs / allSongById / songArcId。
+import type {
+  BaseSong,
+  Intertextuality,
+  Letter,
+  Location,
+  MotifGraph,
+  MotifNode,
+  PlagiarismChapter,
+  PlagiarismSong,
+  Song,
+  TapeSide,
+} from '../types'
 import songsJson from './arcs/amy-elma/songs.json'
 import locationsJson from './arcs/amy-elma/locations.json'
 import lettersJson from './arcs/amy-elma/letters.json'
 import intertextJson from './arcs/amy-elma/intertextuality.json'
 import motifsJson from './arcs/amy-elma/motifs.json'
+import plagSongsJson from './arcs/plagiarism/songs.json'
+import plagChaptersJson from './arcs/plagiarism/chapters.json'
+import plagIntertextJson from './arcs/plagiarism/intertextuality.json'
+import plagMotifsJson from './arcs/plagiarism/motifs.json'
+
+const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]))
+
+// ———————— Part 2 · 时空书信 ————————
 
 export const songs = songsJson as Song[]
 export const locations = locationsJson as Location[]
@@ -12,8 +35,6 @@ export const locations = locationsJson as Location[]
 export const letters = [...(lettersJson as Letter[])].sort((a, b) => a.order - b.order)
 export const intertextualities = intertextJson as Intertextuality[]
 export const motifGraph = motifsJson as MotifGraph
-
-const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]))
 
 export const songById = byId(songs)
 export const locationById = byId(locations)
@@ -27,3 +48,59 @@ export const intertextsBySong = (songId: string) =>
 
 /** 某意象关联的曲目 */
 export const songsByMotif = (motifId: string) => songs.filter((s) => s.motifIds.includes(motifId))
+
+// ———————— Part 3 · 盗作与创作 ————————
+
+/** 按卡带面 + 曲序排列：A1…A14、B1…B5 */
+export const plagSongs = [...(plagSongsJson as PlagiarismSong[])].sort(
+  (a, b) => a.side.localeCompare(b.side) || a.trackNumber - b.trackNumber,
+)
+/** 已按 order 排序，时代轴直接使用 */
+export const plagChapters = [...(plagChaptersJson as PlagiarismChapter[])].sort((a, b) => a.order - b.order)
+export const plagIntertexts = plagIntertextJson as Intertextuality[]
+export const plagMotifGraph = plagMotifsJson as MotifGraph
+
+export const plagSongById = byId(plagSongs)
+export const plagChapterById = byId(plagChapters)
+export const plagIntertextById = byId(plagIntertexts)
+export const plagMotifById: Map<string, MotifNode> = byId(plagMotifGraph.nodes)
+
+export const plagSongsBySide = (side: TapeSide) => plagSongs.filter((s) => s.side === side)
+export const plagChaptersBySide = (side: TapeSide) => plagChapters.filter((c) => c.side === side)
+/** 某曲目参与的互文条目（含跨篇章条目） */
+export const plagIntertextsBySong = (songId: string) =>
+  plagIntertexts.filter((i) => i.references.some((r) => r.songId === songId))
+export const plagSongsByMotif = (motifId: string) => plagSongs.filter((s) => s.motifIds.includes(motifId))
+
+/** Part 3 与 Part 2 共享的意象 id（如 motif-summer / motif-moonlight / motif-music） */
+export const sharedMotifIds: ReadonlySet<string> = new Set(
+  plagMotifGraph.nodes.map((m) => m.id).filter((id) => motifById.has(id)),
+)
+
+// ———————— 跨篇章聚合（全局播放器） ————————
+
+export type AnySong = Song | PlagiarismSong
+
+/** 全部已开放篇章的曲目，按篇章顺序（Part 2 → Part 3）与曲序排列；播放器续播也按此顺序 */
+export const allSongs: AnySong[] = [...songs, ...plagSongs]
+export const allSongById = byId<AnySong>(allSongs)
+
+/** 曲目所属篇章 id（未知曲目为 null） */
+export const songArcId = (songId: string | null | undefined) => (songId ? (allSongById.get(songId)?.arc ?? null) : null)
+
+/** 同一篇章内的曲目列表（播放器「上一首 / 下一首」在篇章内循环） */
+export const songsInArc = (arcId: string): AnySong[] => allSongs.filter((s) => s.arc === arcId)
+
+export const isPlagiarismSong = (s: BaseSong | null | undefined): s is PlagiarismSong => s?.arc === 'plagiarism'
+
+const ALBUM_LABEL_JA: Record<string, string> = {
+  dakaboku: '『だから僕は音楽を辞めた』',
+  elma: '『エルマ』',
+  plagiarism: '『盗作』',
+  creation: '『創作』',
+}
+/** 曲目所属专辑的日文书名号标签；Part 3 附带卡带面，如「『盗作』Side A」 */
+export const albumLabelJa = (s: AnySong) => {
+  const label = ALBUM_LABEL_JA[s.album] ?? s.album
+  return isPlagiarismSong(s) ? `${label} Side ${s.side}` : label
+}

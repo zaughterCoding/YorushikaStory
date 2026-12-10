@@ -12,6 +12,13 @@ export const PERSPECTIVE_COLOR: Record<Perspective | 'both', string> = {
   both: 'var(--color-both)',
 }
 
+/** 卡带面强调色（Part 3）：A 面砖红 / 暗绯红，B 面古铜 / 琥珀金 */
+export const SIDE_COLOR = { A: 'var(--color-side-a)', B: 'var(--color-side-b)' } as const
+
+/** 跨篇章曲目强调色：Part 2 按视角，Part 3 按卡带面 */
+export const songColor = (s: { perspective: string; side?: 'A' | 'B' }) =>
+  s.side ? SIDE_COLOR[s.side] : (PERSPECTIVE_COLOR[s.perspective as Perspective] ?? PERSPECTIVE_COLOR.both)
+
 /** 瑞典南部叙事范围（全景视角） */
 export const OVERVIEW_BOUNDS: [LngLat, LngLat] = [
   [12.6, 55.25],

@@ -1,4 +1,4 @@
-# Part 3 · 盗作与创作（策展制作中）
+# Part 3 · 盗作与创作（已开放 · `#/arc/plagiarism`）
 
 收录：《盗作》（2020，Side A 14 曲）、《創作》（2021 EP，Side B 5 曲）。载体：双面旧卡带与小说档案。
 
@@ -9,4 +9,4 @@
 | `intertextuality.json` | 16 组互文（`inter-plag-*`），`type`：`classical_homage` / `literature` / `both` / `song_echo`；`arc: "cross-arc"` 的条目引用 Part 2 曲目（`song-elma-*` / `song-daka-*`） |
 | `motifs.json` | 16 个意象节点 + 33 条连线（意象↔意象 / 意象↔曲目） |
 
-与 Part 2 的差异：曲目多了 `side`、`chapterIds`、`relatedSongIds`，视角为 `thief` / `narrator`（章节另有 `boy`）。开放展厅前需在 `src/types/` 新增对应类型，并扩展 `scripts/validate-data.mjs` 覆盖本目录。
+与 Part 2 的差异：曲目多了 `side`、`chapterIds`、`relatedSongIds`（单向呼应），视角为 `thief` / `narrator`（章节另有 `boy`）。类型见 `src/types/plagiarism.ts`；互文 `type` 新增 `classical_homage`（配合 `classicalMusic` 字段），`both` 沿用 Part 2 语义 = 曲目互文 + 文学原型。`scripts/validate-data.mjs` 已覆盖本目录。

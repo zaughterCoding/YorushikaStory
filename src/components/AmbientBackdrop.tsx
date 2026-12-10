@@ -7,7 +7,7 @@
 //   上层面板与 Store 无需任何改动。
 import { motion } from 'framer-motion'
 import { useMemo } from 'react'
-import { songById } from '../data'
+import { allSongById } from '../data'
 import { useTheme, type Theme } from '../theme'
 import type { Perspective } from '../types'
 
@@ -66,7 +66,7 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
   }, [activeMotifIds, perspective, theme, light])
 
   // 器乐曲氛围更静：整体光晕更弱
-  const baseIntensity = (activeSongId && songById.get(activeSongId)?.isInstrumental ? 0.75 : 1) * (light ? LIGHT_SCALE : 1)
+  const baseIntensity = (activeSongId && allSongById.get(activeSongId)?.isInstrumental ? 0.75 : 1) * (light ? LIGHT_SCALE : 1)
   const intensity = mood ? (mood.intensity ?? 1) * (light ? LIGHT_SCALE : 1) : baseIntensity
   const colors = mood ? { main: mood.colors[0], a: mood.colors[1], b: mood.colors[2], c: mood.colors[3] } : palette
   const ease = mood?.transition ? { ...EASE, duration: mood.transition } : EASE

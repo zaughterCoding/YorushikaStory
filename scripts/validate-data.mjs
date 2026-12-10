@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 数据体检脚本：检查 src/data/arcs/amy-elma 下 5 个 JSON 的语法、ID 唯一性、跨文件引用与双向一致性。
+// 数据体检脚本：检查各篇章 JSON（src/data/arcs/amy-elma、src/data/arcs/plagiarism）的语法、ID 唯一性、跨文件引用与双向一致性。
 // 用法：node scripts/validate-data.mjs   （有 error 时以退出码 1 结束，可接入 CI）
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -13,9 +13,9 @@ let infos = []
 const err = (m) => errors.push(m)
 const warn = (m) => warnings.push(m)
 
-function load(name) {
+function load(name, dir = DATA_DIR) {
   try {
-    return JSON.parse(readFileSync(join(DATA_DIR, name), 'utf8'))
+    return JSON.parse(readFileSync(join(dir, name), 'utf8'))
   } catch (e) {
     err(`[${name}] JSON 解析失败：${e.message}`)
     return null
@@ -205,6 +205,144 @@ for (const m of motifs.nodes) if (!usedMotifs.has(m.id)) warn(`[覆盖] 意象 $
 const usedLocs = new Set([...songs.flatMap((s) => s.locationIds), ...letters.map((l) => l.locationId).filter(Boolean)])
 for (const l of locations) if (!usedLocs.has(l.id)) warn(`[覆盖] 地点 ${l.id} 未被任何曲目/书信引用`)
 
+// ==================== Part 3 · plagiarism ====================
+const P3_DIR = join(DATA_DIR, '..', 'plagiarism')
+const p3 = {
+  songs: load('songs.json', P3_DIR),
+  chapters: load('chapters.json', P3_DIR),
+  inters: load('intertextuality.json', P3_DIR),
+  motifs: load('motifs.json', P3_DIR),
+}
+if (Object.values(p3).every(Boolean)) {
+  const F = (f) => `plagiarism/${f}`
+  const pSong = indexById(p3.songs, F('songs.json'))
+  const pChap = indexById(p3.chapters, F('chapters.json'))
+  indexById(p3.inters, F('intertextuality.json'))
+  const pMotif = indexById(p3.motifs.nodes, F('motifs.json#nodes'))
+  // 跨篇章 id 冲突
+  for (const id of pSong.keys()) if (songMap.has(id)) err(`[${F('songs.json')}] id ${id} 与 Part 2 曲目冲突`)
+
+  for (const s of p3.songs) {
+    const f = F('songs.json')
+    if (s.arc !== 'plagiarism') err(`[${f}] ${s.id}.arc 应为 "plagiarism"`)
+    enumCheck(f, s.id, 'side', s.side, ['A', 'B'])
+    enumCheck(f, s.id, 'perspective', s.perspective, ['thief', 'narrator'])
+    enumCheck(f, s.id, 'album', s.album, ['plagiarism', 'creation'])
+    if ((s.side === 'A') !== (s.album === 'plagiarism')) err(`[${f}] ${s.id} side=${s.side} 与 album=${s.album} 不匹配`)
+    for (const id of s.motifIds ?? []) ref(f, s.id, 'motifIds', id, pMotif, F('motifs.json'))
+    for (const id of s.chapterIds ?? []) {
+      ref(f, s.id, 'chapterIds', id, pChap, F('chapters.json'))
+      const c = pChap.get(id)
+      if (c && !c.relatedSongIds.includes(s.id)) warn(`[双向] ${s.id}.chapterIds 含 ${id}，但该章 relatedSongIds 未含此曲`)
+    }
+    for (const id of s.relatedSongIds ?? []) {
+      ref(f, s.id, 'relatedSongIds', id, pSong, F('songs.json'))
+      if (id === s.id) err(`[${f}] ${s.id}.relatedSongIds 指向自身`)
+    }
+  }
+  for (const side of ['A', 'B']) {
+    const nums = p3.songs.filter((s) => s.side === side).map((s) => s.trackNumber).sort((a, b) => a - b)
+    if (nums.some((n, i) => n !== i + 1)) err(`[${F('songs.json')}] Side ${side} 曲序不连续：${nums.join(',')}`)
+  }
+
+  for (const c of p3.chapters) {
+    const f = F('chapters.json')
+    if (c.arc !== 'plagiarism') err(`[${f}] ${c.id}.arc 应为 "plagiarism"`)
+    enumCheck(f, c.id, 'side', c.side, ['A', 'B'])
+    enumCheck(f, c.id, 'perspective', c.perspective, ['thief', 'narrator', 'boy'])
+    for (const k of ['eraLabel', 'titleJa', 'titleZh', 'excerptJa', 'summaryZh']) if (!c[k]) err(`[${f}] ${c.id}.${k} 为空`)
+    for (const id of c.relatedSongIds ?? []) {
+      ref(f, c.id, 'relatedSongIds', id, pSong, F('songs.json'))
+      const s = pSong.get(id)
+      if (s && !s.chapterIds.includes(c.id)) warn(`[双向] ${c.id}.relatedSongIds 含 ${id}，但该曲 chapterIds 未含此章`)
+    }
+    for (const id of c.echoChapterIds ?? []) {
+      ref(f, c.id, 'echoChapterIds', id, pChap, F('chapters.json'))
+      const e = pChap.get(id)
+      if (e && !e.echoChapterIds.includes(c.id)) warn(`[双向] ${c.id} → ${id} 呼应，但 ${id}.echoChapterIds 未回指`)
+    }
+  }
+  const pOrders = p3.chapters.map((c) => c.order)
+  if (new Set(pOrders).size !== pOrders.length) err(`[${F('chapters.json')}] order 存在重复`)
+
+  for (const i of p3.inters) {
+    const f = F('intertextuality.json')
+    enumCheck(f, i.id, 'arc', i.arc, ['plagiarism', 'cross-arc'])
+    enumCheck(f, i.id, 'type', i.type, ['song_echo', 'literature', 'both', 'classical_homage'])
+    let crossRefs = 0
+    for (const r of i.references ?? []) {
+      if (pSong.has(r.songId)) continue
+      if (songMap.has(r.songId)) crossRefs++
+      else err(`[${f}] ${i.id}.references.songId → "${r.songId}" 在两个篇章的 songs.json 中都不存在（断链）`)
+    }
+    if (crossRefs && i.arc !== 'cross-arc') err(`[${f}] ${i.id} 引用了 Part 2 曲目，但 arc 不是 "cross-arc"`)
+    if (!crossRefs && i.arc === 'cross-arc') warn(`[${f}] ${i.id} arc=cross-arc 却没有引用其他篇章的曲目`)
+    for (const id of i.motifIds ?? []) ref(f, i.id, 'motifIds', id, pMotif, F('motifs.json'))
+    if (i.type === 'classical_homage' && !i.classicalMusic) err(`[${f}] ${i.id} type=classical_homage 但 classicalMusic 为空`)
+    if ((i.type === 'literature' || i.type === 'both') && !i.literature) err(`[${f}] ${i.id} type=${i.type} 但 literature 为 null`)
+    if (i.type === 'song_echo' && (i.literature || i.classicalMusic)) warn(`[${f}] ${i.id} type=song_echo 却带有 literature / classicalMusic`)
+    if (i.type !== 'classical_homage' && i.classicalMusic) warn(`[${f}] ${i.id} 带有 classicalMusic，但 type=${i.type}`)
+  }
+
+  const f = F('motifs.json')
+  for (const m of p3.motifs.nodes) enumCheck(f, m.id, 'category', m.category, ['season', 'color', 'object', 'concept', 'emotion'])
+  const pGraph = new Map([...pMotif, ...pSong])
+  const pKeys = new Set()
+  for (const [idx, k] of p3.motifs.links.entries()) {
+    for (const end of ['source', 'target']) if (!pGraph.has(k[end])) err(`[${f}] links[${idx}].${end} → "${k[end]}" 既不是意象节点也不是曲目（断链）`)
+    const key = [k.source, k.target].sort().join('|')
+    if (pKeys.has(key)) warn(`[${f}] 重复连线：${key}`)
+    pKeys.add(key)
+    const s = pSong.get(k.target) ?? pSong.get(k.source)
+    const m = pMotif.get(k.source) ?? pMotif.get(k.target)
+    if (s && m && !s.motifIds.includes(m.id)) warn(`[语义] ${f} 连线 ${m.id} → ${s.id}，但该曲 motifIds 不含 ${m.id}`)
+  }
+  const pLinked = new Set(p3.motifs.links.flatMap((k) => [k.source, k.target]))
+  for (const m of p3.motifs.nodes) if (!pLinked.has(m.id)) warn(`[${f}] 意象 ${m.id} 是孤立节点`)
+  const pUsed = new Set([...p3.songs.flatMap((s) => s.motifIds), ...p3.inters.flatMap((i) => i.motifIds)])
+  for (const m of p3.motifs.nodes) if (!pUsed.has(m.id)) warn(`[覆盖] Part 3 意象 ${m.id} 未被任何曲目/互文引用`)
+  // 同 id 意象跨篇章共享：两边的中文名应一致，否则「跨篇章共通意象」会显示两个名字
+  for (const m of p3.motifs.nodes) {
+    const p2 = motifMap.get(m.id)
+    if (p2 && p2.labelZh !== m.labelZh) infos.push(`共通意象 ${m.id}：Part 2「${p2.labelZh}」/ Part 3「${m.labelZh}」`)
+  }
+
+  // Part 3 导览脚本（存在时才检查）
+  const tourFile = join(P3_DIR, 'tourStops.ts')
+  if (existsSync(tourFile)) {
+    const src = readFileSync(tourFile, 'utf8')
+    const pInter = new Map(p3.inters.map((i) => [i.id, i]))
+    const blocks = src.split(/\bid:\s*'(tour-[\w-]+)'/).slice(1)
+    const T = 'plagiarism/tourStops.ts'
+    if (!blocks.length) err(`[${T}] 未解析到任何导览站`)
+    for (let i = 0; i < blocks.length; i += 2) {
+      const id = blocks[i]
+      const body = blocks[i + 1]
+      const field = (key) => body.match(new RegExp(`\\b${key}:\\s*'([^']+)'`))?.[1]
+      const chapterId = field('chapterId')
+      const songId = field('songId')
+      const intertextId = field('intertextId')
+      if (!chapterId || !songId) {
+        err(`[${T}] ${id} 缺少 chapterId / songId`)
+        continue
+      }
+      ref(T, id, 'chapterId', chapterId, pChap, F('chapters.json'))
+      ref(T, id, 'songId', songId, pSong, F('songs.json'))
+      if (intertextId) ref(T, id, 'intertextId', intertextId, pInter, F('intertextuality.json'))
+      const inter = intertextId && pInter.get(intertextId)
+      if (inter && !inter.references.some((r) => r.songId === songId)) warn(`[${T}] ${id}：互文 ${intertextId} 未引用曲目 ${songId}`)
+    }
+    infos.push(`Part 3 导览脚本：${blocks.length / 2} 站`)
+  }
+
+  const noMedia = p3.songs.filter((s) => !s.bilibiliBvid && !s.youtubeId)
+  infos.push(
+    `Part 3：songs ${p3.songs.length}（A ${p3.songs.filter((s) => s.side === 'A').length} / B ${p3.songs.filter((s) => s.side === 'B').length}）· chapters ${p3.chapters.length} · intertextuality ${p3.inters.length} · motifs ${p3.motifs.nodes.length} nodes / ${p3.motifs.links.length} links`,
+    `Part 3 bilibiliBvid 覆盖：${p3.songs.filter((s) => s.bilibiliBvid).length}/${p3.songs.length}；既无 B 站也无 YouTube 的 ${noMedia.length} 首只显示「B 站搜索」`,
+    `Part 3 与 Part 2 共享意象：${p3.motifs.nodes.filter((m) => motifMap.has(m.id)).map((m) => m.id).join(', ')}`,
+  )
+}
+
 report()
 process.exit(errors.length ? 1 : 0)
 
@@ -212,7 +350,7 @@ function report() {
   const stat = songs
     ? `songs ${songs.length} · locations ${locations?.length} · letters ${letters?.length} · intertextuality ${inters?.length} · motifs ${motifs?.nodes?.length} nodes / ${motifs?.links?.length} links`
     : ''
-  console.log(`\n📦 数据体检  ${stat}\n`)
+  console.log(`\n📦 数据体检  Part 2：${stat}\n`)
   console.log(`❌ Errors (${errors.length})`)
   errors.forEach((e) => console.log('  - ' + e))
   console.log(`\n⚠️  Warnings (${warnings.length})`)

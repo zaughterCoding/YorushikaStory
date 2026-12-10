@@ -73,7 +73,7 @@ export function matchSongByFileName<T extends { id: string; titleJa: string; tit
     const zh = normalize(s.titleZh)
     return name === ja || (ja.length > 1 && name.includes(ja)) || (zh.length > 1 && name.includes(zh))
   })
-  // 「エルマ」「だから僕は音楽を辞めた」同时是专辑名，文件名里常带专辑名：命中多首时优先其他曲目
+  // 「エルマ」「だから僕は音楽を辞めた」「盗作」「創作」同时是专辑名，文件名里常带专辑名：命中多首时优先其他曲目
   if (hits.length > 1) {
     const rest = hits.filter((s) => !ALBUM_TITLES.has(normalize(s.titleJa)))
     if (rest.length) hits = rest
@@ -82,4 +82,4 @@ export function matchSongByFileName<T extends { id: string; titleJa: string; tit
   return hits.sort((a, b) => b.titleJa.length - a.titleJa.length)[0]
 }
 
-const ALBUM_TITLES = new Set(['エルマ', 'だから僕は音楽を辞めた'].map(normalize))
+const ALBUM_TITLES = new Set(['エルマ', 'だから僕は音楽を辞めた', '盗作', '創作'].map(normalize))

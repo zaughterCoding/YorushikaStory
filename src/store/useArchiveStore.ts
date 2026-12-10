@@ -1,6 +1,6 @@
 // 全局状态：以「当前书信」为叙事游标，联动曲目 / 地点 / 视角 / 意象高亮。
 import { create } from 'zustand'
-import { letterById, letters, locationById, songById } from '../data'
+import { allSongById, letterById, letters, locationById, songById } from '../data'
 import type { Perspective, ViewId } from '../types'
 
 /** 视角过滤：单线或双线并置 */
@@ -109,7 +109,8 @@ export const useArchiveStore = create<ArchiveState>()((set, get) => ({
   selectSong: (id) => {
     if (!id) return set({ activeSongId: null })
     const song = songById.get(id)
-    if (!song) return
+    // 其他篇章的曲目（如 Part 3）：只切换全局「当前曲目」，不牵动 Part 2 的地点焦点
+    if (!song) return allSongById.has(id) ? set({ activeSongId: id }) : undefined
     // 若当前地点不在该曲取景地内，切到该曲第一个取景地
     const loc = get().activeLocationId
     set({
@@ -173,7 +174,7 @@ export const selectEffectivePerspective = (s: ArchiveState): Perspective =>
 export const selectActiveMotifIds = (s: ArchiveState): string[] => {
   if (s.hoveredMotifId) return [s.hoveredMotifId]
   if (s.selectedMotifId) return [s.selectedMotifId]
-  return s.activeSongId ? (songById.get(s.activeSongId)?.motifIds ?? []) : []
+  return s.activeSongId ? (allSongById.get(s.activeSongId)?.motifIds ?? []) : []
 }
 
 /** 用户主动聚焦的意象（悬停优先于选中），不含「当前曲目默认意象」 */

@@ -1,28 +1,35 @@
 // 数据契约：与 src/data/arcs/<arcId>/*.json 一一对应。
 // 所有核心实体都带 arc 字段，为扩展至夜鹿全专辑（多故事线）预留。
 
-/** 故事线标识。v1.0 仅 amy-elma，后续可扩展其他专辑叙事线 */
-export type ArcId = 'amy-elma' | (string & {})
+/** 故事线标识：与 src/config/arcs.ts 的篇章 id 对齐；'cross-arc' 用于跨篇章互文条目 */
+export type ArcId = 'amy-elma' | 'plagiarism' | 'cross-arc' | (string & {})
 
 /** 叙事视角：艾米（暖金）/ 艾尔玛（透明青） */
 export type Perspective = 'amy' | 'elma'
 
-export interface Song {
+/** 所有篇章曲目的公共字段：全局播放器、意象星图与互文卡片只依赖这一层 */
+export interface BaseSong {
   id: string
   arc: ArcId
   album: string
-  perspective: Perspective
+  /** 篇章内的叙述视角，取值随篇章而定（Part 2：amy / elma；Part 3：thief / narrator） */
+  perspective: string
   trackNumber: number
   titleJa: string
   titleZh: string
   isInstrumental: boolean
   storySummaryZh: string
-  locationIds: string[]
   motifIds: string[]
   bilibiliBvid: string | null
   /** 合集视频中的分 P 序号（从 1 开始），缺省为 1 */
   bilibiliPage?: number
   youtubeId: string | null
+}
+
+/** Part 2 · 时空书信的曲目 */
+export interface Song extends BaseSong {
+  perspective: Perspective
+  locationIds: string[]
   pairedSongId: string | null
 }
 
@@ -76,7 +83,11 @@ export interface Letter {
   echoLetterIds: string[]
 }
 
-export type IntertextType = 'song_echo' | 'literature' | 'both'
+/**
+ * song_echo：曲目互文；literature：文学原型；both：曲目互文 + 文学原型；
+ * classical_homage：古典乐致敬（Part 3 起，配合 classicalMusic 字段）
+ */
+export type IntertextType = 'song_echo' | 'literature' | 'both' | 'classical_homage'
 
 export interface SongReference {
   songId: string
@@ -92,13 +103,22 @@ export interface LiteratureSource {
   connectionZh: string
 }
 
+/** 古典乐致敬：作曲家、原作与改写 / 窃取解析 */
+export interface ClassicalSource {
+  composer: string
+  workTitle: string
+  connectionZh: string
+}
+
 export interface Intertextuality {
   id: string
   arc: ArcId
   type: IntertextType
   titleZh: string
-  /** 多对多：关联曲目切片，数量不限于两首 */
+  /** 多对多：关联曲目切片，数量不限于两首；songId 可指向其他篇章（arc = 'cross-arc'） */
   references: SongReference[]
+  /** 古典乐致敬（Part 2 数据无此字段） */
+  classicalMusic?: ClassicalSource | null
   literature: LiteratureSource | null
   analysisZh: string
   motifIds: string[]
@@ -127,5 +147,7 @@ export interface MotifGraph {
   links: MotifLink[]
 }
 
-/** 顶部导航的四个视图 */
+export * from './plagiarism'
+
+/** Part 2 顶部导航的四个视图 */
 export type ViewId = 'letters' | 'intertext' | 'pilgrimage' | 'archive'

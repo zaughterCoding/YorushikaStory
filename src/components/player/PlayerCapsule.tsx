@@ -1,6 +1,6 @@
 // 右上角极简胶囊：显示当前曲目（本地播放中则显示播放曲目）、迷你音柱与进度；点击展开浮窗。
 import { Pause, Play } from 'lucide-react'
-import { songById } from '../../data'
+import { allSongById } from '../../data'
 import { useArchiveStore } from '../../store/useArchiveStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
 import { MiniBars } from './Visualizer'
@@ -13,7 +13,7 @@ export function useNowPlaying() {
   const { playing, loadedSongId, time, duration, tracks, toggle, playSong } = usePlayerStore()
 
   const shownId = playing && loadedSongId ? loadedSongId : activeSongId
-  const song = shownId ? songById.get(shownId) : null
+  const song = shownId ? allSongById.get(shownId) : null
   const hasLocal = !!(shownId && tracks[shownId])
   const progress = hasLocal && loadedSongId === shownId && duration ? time / duration : 0
   const isPlaying = playing && loadedSongId === shownId
