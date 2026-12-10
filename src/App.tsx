@@ -8,6 +8,7 @@ import { TopNav } from './components/layout/TopNav'
 import { MINI_PLAYER_H, MobileMiniPlayer } from './components/player/MobileMiniPlayer'
 import { PlayerPopover } from './components/player/PlayerPopover'
 import { usePlayerFollow } from './components/player/usePlayerFollow'
+import { PhotoLightbox } from './components/photo/PhotoLightbox'
 import { TourView } from './components/tour/TourView'
 import { WelcomeOverlay } from './components/tour/WelcomeOverlay'
 import { selectActiveMotifIds, selectEffectivePerspective, useArchiveStore } from './store/useArchiveStore'
@@ -59,6 +60,7 @@ export default function App() {
       <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
       <PlayerPopover />
       <WelcomeOverlay />
+      <PhotoLightbox />
       {/* 导览模式：全屏地图舞台，卸载工作台（避免同时存在两个地图实例） */}
       <AnimatePresence>{touring && <TourView />}</AnimatePresence>
       {!touring && (

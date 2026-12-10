@@ -25,6 +25,10 @@
   --graph-pill-stroke: rgb(100 116 139 / 0.35);
   --postmark-amy: #2e6f95;
   --postmark-elma: #a8613f;
+  /* 实景明信片相框（微暖白 / 月夜深蓝）与纸张阴影 */
+  --color-postcard: #fcf9f2;
+  --color-postcard-ink: #5b5145;
+  --postcard-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 12px 28px -14px rgb(60 45 25 / 0.35), 0 2px 6px -2px rgb(60 45 25 / 0.12);
 
   /*
    * 中文正文用思源（Noto）SC，日文片段（lang="ja"）切换到同一家族的 JP 版：
@@ -62,6 +66,9 @@
   --graph-pill-stroke: rgb(107 197 210 / 0.45);
   --postmark-amy: #8a5a1c;
   --postmark-elma: #1f6b78;
+  --color-postcard: #1a2538;
+  --color-postcard-ink: #b9c6d8;
+  --postcard-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 16px 34px -14px rgb(0 0 0 / 0.7), 0 2px 6px -2px rgb(0 0 0 / 0.4);
 }
 
 /* 主题切换时颜色平滑过渡（不影响布局动画） */
@@ -132,6 +139,50 @@
   }
   .glow-elma {
     box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-elma) 60%, transparent), 0 0 18px -2px var(--color-elma);
+  }
+  /* 实景明信片：拍立得式白边 + 轻纸张纹理 */
+  .postcard {
+    @apply rounded-[6px] text-postcard-ink;
+    background:
+      radial-gradient(ellipse at 15% 0%, rgb(255 255 255 / 0.35), transparent 60%),
+      var(--color-postcard);
+    box-shadow: var(--postcard-shadow);
+    border: 1px solid rgb(170 140 95 / 0.16);
+  }
+  [data-theme='dark'] .postcard {
+    background:
+      radial-gradient(ellipse at 15% 0%, rgb(255 255 255 / 0.04), transparent 60%),
+      var(--color-postcard);
+    border-color: rgb(255 255 255 / 0.07);
+  }
+  /* 复古空白明信片：极淡横格 + 虚线框 */
+  .postcard-blank {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 21px,
+      color-mix(in oklab, var(--color-postcard-ink) 9%, transparent) 21px 22px
+    );
+    border: 1.5px dashed color-mix(in oklab, var(--color-postcard-ink) 22%, transparent);
+  }
+  /* 骨架屏：柔和的流光 */
+  .postcard-skeleton {
+    background: linear-gradient(
+      100deg,
+      color-mix(in oklab, var(--color-postcard-ink) 8%, transparent) 30%,
+      color-mix(in oklab, var(--color-postcard-ink) 15%, transparent) 50%,
+      color-mix(in oklab, var(--color-postcard-ink) 8%, transparent) 70%
+    );
+    background-size: 220% 100%;
+    animation: postcard-shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes postcard-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
   }
 }
 
