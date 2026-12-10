@@ -2,6 +2,7 @@
 // 与 Part 2 的 useArchiveStore 分离；「当前曲目」写回 useArchiveStore.activeSongId，让全局播放器跨篇章共用。
 import { create } from 'zustand'
 import { plagChapterById, plagChapters, plagSongById, plagSongsBySide } from '../data'
+import { plagTourStops } from '../data/arcs/plagiarism/tourStops'
 import type { PlagiarismViewId, TapeSide } from '../types'
 import { useArchiveStore } from './useArchiveStore'
 import { usePlayerStore } from './usePlayerStore'
@@ -30,6 +31,8 @@ interface PlagiarismState {
   hoveredMotifId: string | null
   motifOpen: boolean
   mobilePane: PlagMobilePane
+  /** 卡带自白导览：当前站序号；null = 未在导览 */
+  tourIndex: number | null
 
   setView: (view: PlagiarismViewId) => void
   /** 翻面：切到另一面的第一章与第一首 */
@@ -42,6 +45,9 @@ interface PlagiarismState {
   hoverMotif: (id: string | null) => void
   setMotifOpen: (open: boolean) => void
   setMobilePane: (pane: PlagMobilePane) => void
+  startTour: () => void
+  goTourStop: (index: number) => void
+  endTour: () => void
 }
 
 const setActiveSong = (id: string | null | undefined) => {
@@ -56,6 +62,7 @@ export const usePlagiarismStore = create<PlagiarismState>()((set, get) => ({
   hoveredMotifId: null,
   motifOpen: readMotifOpen(),
   mobilePane: 'novel',
+  tourIndex: null,
 
   setView: (view) => set({ view }),
 
@@ -102,6 +109,23 @@ export const usePlagiarismStore = create<PlagiarismState>()((set, get) => ({
     }
   },
   setMobilePane: (mobilePane) => set({ mobilePane }),
+
+  startTour: () => get().goTourStop(0),
+  goTourStop: (index) => {
+    const stop = plagTourStops[Math.max(0, Math.min(plagTourStops.length - 1, index))]
+    // 导览站显式指定章节与曲目（曲目可来自相邻章节，如第 3 站的《思想犯》），不走 focusSong 的章节推导
+    set({
+      tourIndex: plagTourStops.indexOf(stop),
+      view: 'tape',
+      side: stop.side,
+      activeChapterId: stop.chapterId,
+      selectedMotifId: null,
+      hoveredMotifId: null,
+      mobilePane: 'novel',
+    })
+    setActiveSong(stop.songId)
+  },
+  endTour: () => set({ tourIndex: null }),
 }))
 
 /** 全局「当前曲目」若是 Part 3 曲目则返回它 */

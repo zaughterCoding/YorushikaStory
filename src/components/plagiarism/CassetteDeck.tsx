@@ -67,14 +67,20 @@ export function FlipButton({ side, onFlip, small = false }: { side: TapeSide; on
   return (
     <button
       onClick={onFlip}
-      className={`group inline-flex items-center gap-2 rounded-full border font-serif transition ${small ? 'h-9 px-3 text-xs' : 'h-10 px-4 text-sm'}`}
+      className={`group inline-flex shrink-0 items-center rounded-full border font-serif transition ${small ? 'h-9 gap-1 px-2.5 text-xs' : 'h-10 gap-2 px-4 text-sm'}`}
       style={{ borderColor: `color-mix(in oklab, ${SIDE_COLOR[next]} 55%, transparent)`, color: SIDE_COLOR[next], background: `color-mix(in oklab, ${SIDE_COLOR[next]} 9%, transparent)` }}
       aria-label={`翻面到 Side ${next}（${SIDE_META[next].ja}）`}
     >
-      <ArrowLeftRight className="size-4 transition-transform duration-500 group-hover:rotate-180" />
-      <span>
-        翻面 <span className="font-display tracking-wider">Side {side} ⇄ Side {next}</span>
-      </span>
+      <ArrowLeftRight className="size-4 shrink-0 transition-transform duration-500 group-hover:rotate-180" />
+      {small ? (
+        <span className="whitespace-nowrap">
+          翻 <span className="font-display font-semibold">{next}</span> 面
+        </span>
+      ) : (
+        <span>
+          翻面 <span className="font-display tracking-wider">Side {side} ⇄ Side {next}</span>
+        </span>
+      )}
     </button>
   )
 }

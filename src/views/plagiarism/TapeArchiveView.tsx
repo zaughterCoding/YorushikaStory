@@ -7,9 +7,16 @@ import { EraAxis } from '../../components/plagiarism/EraAxis'
 import { EvidenceList, useChapterEvidence } from '../../components/plagiarism/EvidenceList'
 import { NovelReader } from '../../components/plagiarism/NovelReader'
 import { PlagMotifGraph, PlagMotifInfo } from '../../components/plagiarism/PlagMotifPanel'
+import { useIsMobile } from '../../hooks/useMediaQuery'
 import { usePlagiarismStore } from '../../store/usePlagiarismStore'
+import { MobileTape } from './MobileTape'
 
+/** 手机（< md）使用单屏切换布局；md 起为三栏工作台 */
 export function TapeArchiveView() {
+  return useIsMobile() ? <MobileTape /> : <DesktopTapeArchive />
+}
+
+function DesktopTapeArchive() {
   const motifOpen = usePlagiarismStore((s) => s.motifOpen)
   const setMotifOpen = usePlagiarismStore((s) => s.setMotifOpen)
   return (
