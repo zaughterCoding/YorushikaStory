@@ -17,6 +17,11 @@ export interface AmbientBackdropProps {
   perspective: Perspective
   /** v2.0 预留：渲染后端。v1.0 仅实现 'gradient' */
   renderer?: 'gradient' | 'canvas' | 'webgl'
+  /**
+   * v2.0 篇章氛围覆盖（Home 大厅悬停展厅卡片时）：直接指定四团光晕颜色，忽略视角 / 意象推导。
+   * colors = [主色, a, b, c]；intensity 为整体强度倍率；transition 为过渡秒数。
+   */
+  mood?: { colors: [string, string, string, string]; intensity?: number; transition?: number } | null
 }
 
 const PERSPECTIVE_TINT: Record<Theme, Record<Perspective, string>> = {
@@ -50,7 +55,7 @@ const FALLBACK: Record<Theme, string[]> = {
 const LIGHT_SCALE = 0.85
 const EASE = { duration: 2.4, ease: [0.22, 1, 0.36, 1] as const }
 
-export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, renderer = 'gradient' }: AmbientBackdropProps) {
+export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, renderer = 'gradient', mood = null }: AmbientBackdropProps) {
   const theme = useTheme()
   const light = theme === 'light'
   const palette = useMemo(() => {
@@ -61,7 +66,10 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
   }, [activeMotifIds, perspective, theme, light])
 
   // 器乐曲氛围更静：整体光晕更弱
-  const intensity = (activeSongId && songById.get(activeSongId)?.isInstrumental ? 0.75 : 1) * (light ? LIGHT_SCALE : 1)
+  const baseIntensity = (activeSongId && songById.get(activeSongId)?.isInstrumental ? 0.75 : 1) * (light ? LIGHT_SCALE : 1)
+  const intensity = mood ? (mood.intensity ?? 1) * (light ? LIGHT_SCALE : 1) : baseIntensity
+  const colors = mood ? { main: mood.colors[0], a: mood.colors[1], b: mood.colors[2], c: mood.colors[3] } : palette
+  const ease = mood?.transition ? { ...EASE, duration: mood.transition } : EASE
 
   return (
     <div
@@ -71,10 +79,10 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
     >
       {renderer === 'gradient' && (
         <>
-          <Blob color={palette.main} opacity={0.16 * intensity} className="-left-[15%] -top-[25%] h-[70vh] w-[60vw]" />
-          <Blob color={palette.a} opacity={0.2 * intensity} className="right-[-10%] top-[10%] h-[65vh] w-[45vw]" />
-          <Blob color={palette.b} opacity={0.16 * intensity} className="bottom-[-25%] left-[20%] h-[60vh] w-[55vw]" />
-          <Blob color={palette.c} opacity={0.12 * intensity} className="bottom-[5%] right-[25%] h-[40vh] w-[30vw]" />
+          <Blob color={colors.main} opacity={0.16 * intensity} ease={ease} className="-left-[15%] -top-[25%] h-[70vh] w-[60vw]" />
+          <Blob color={colors.a} opacity={0.2 * intensity} ease={ease} className="right-[-10%] top-[10%] h-[65vh] w-[45vw]" />
+          <Blob color={colors.b} opacity={0.16 * intensity} ease={ease} className="bottom-[-25%] left-[20%] h-[60vh] w-[55vw]" />
+          <Blob color={colors.c} opacity={0.12 * intensity} ease={ease} className="bottom-[5%] right-[25%] h-[40vh] w-[30vw]" />
         </>
       )}
       {/* v2.0：Canvas / WebGL 生成式风景挂载点 */}
@@ -99,13 +107,13 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
   )
 }
 
-function Blob({ color, opacity, className }: { color: string; opacity: number; className: string }) {
+function Blob({ color, opacity, className, ease = EASE }: { color: string; opacity: number; className: string; ease?: typeof EASE }) {
   return (
     <motion.div
       className={`absolute rounded-full blur-[110px] ${className}`}
       initial={false}
       animate={{ backgroundColor: color, opacity }}
-      transition={EASE}
+      transition={ease}
     />
   )
 }

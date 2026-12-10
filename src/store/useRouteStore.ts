@@ -44,6 +44,9 @@ interface RouteState {
   route: Route
   /** 预告浮层中展示的篇章（未开放篇章） */
   previewArcId: string | null
+  /** 大厅中悬停 / 聚焦的展厅：氛围背景随之变色 */
+  ambientArcId: string | null
+  setAmbientArc: (arcId: string | null) => void
   goHome: () => void
   /** 进入篇章；未开放的篇章改为在大厅打开预告浮层 */
   enterArc: (arcId: string) => void
@@ -54,12 +57,14 @@ interface RouteState {
 export const useRouteStore = create<RouteState>()((set) => ({
   route: { name: 'home' },
   previewArcId: null,
+  ambientArcId: null,
+  setAmbientArc: (ambientArcId) => set({ ambientArcId }),
   goHome: () => set({ route: { name: 'home' } }),
   enterArc: (arcId) => {
     const arc = arcById.get(arcId)
     if (!arc) return
     if (arc.status !== 'available') return set({ route: { name: 'home' }, previewArcId: arcId })
-    set({ route: { name: 'arc', arcId }, previewArcId: null })
+    set({ route: { name: 'arc', arcId }, previewArcId: null, ambientArcId: null })
   },
   openPreview: (previewArcId) => set({ previewArcId }),
   closePreview: () => set({ previewArcId: null }),

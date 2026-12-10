@@ -11,7 +11,9 @@ import { PlayerPopover } from './components/player/PlayerPopover'
 import { usePlayerFollow } from './components/player/usePlayerFollow'
 import { TourView } from './components/tour/TourView'
 import { WelcomeOverlay } from './components/tour/WelcomeOverlay'
-import { DEFAULT_ARC_ID } from './config/arcs'
+import { arcById, DEFAULT_ARC_ID } from './config/arcs'
+import { ArcPreviewOverlay } from './components/home/ArcPreviewOverlay'
+import { useTheme } from './theme'
 import { selectActiveMotifIds, selectEffectivePerspective, useArchiveStore } from './store/useArchiveStore'
 import { canonicalHash, parseHash, selectArcId, useRouteStore } from './store/useRouteStore'
 import { useTourStore } from './store/useTourStore'
@@ -91,6 +93,7 @@ export default function App() {
             transition={{ duration: 0.35 }}
           >
             <HomeView />
+            <ArcPreviewOverlay />
             <MobileMiniPlayer withTabBar={false} />
             <div aria-hidden className="shrink-0 md:hidden" style={{ height: `calc(${MINI_PLAYER_H + 18}px + env(safe-area-inset-bottom))` }} />
           </motion.div>
@@ -100,16 +103,23 @@ export default function App() {
   )
 }
 
-/** 氛围背景：篇章内随叙事焦点联动；大厅使用中性默认氛围 */
+/** 氛围背景：篇章内随叙事焦点联动；大厅随悬停的展厅（或打开的预告）切换为该篇章的专属色调 */
 function Backdrop({ inArc }: { inArc: boolean }) {
   const activeSongId = useArchiveStore((s) => s.activeSongId)
   const activeMotifIds = useArchiveStore(useShallow(selectActiveMotifIds))
   const perspective = useArchiveStore(selectEffectivePerspective)
-  return inArc ? (
-    <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
-  ) : (
-    <AmbientBackdrop activeSongId={null} activeMotifIds={[]} perspective="amy" />
-  )
+  const hallArcId = useRouteStore((s) => s.previewArcId ?? s.ambientArcId)
+  const theme = useTheme()
+  if (inArc) return <AmbientBackdrop activeSongId={activeSongId} activeMotifIds={activeMotifIds} perspective={perspective} />
+  const arc = hallArcId ? arcById.get(hallArcId) : null
+  const mood = arc
+    ? {
+        colors: [theme === 'light' ? arc.accentColorLight : arc.accentColorDark, ...arc.moodGradient[theme]] as [string, string, string, string],
+        intensity: theme === 'light' ? 1.5 : 1.35,
+        transition: 1.1,
+      }
+    : null
+  return <AmbientBackdrop activeSongId={null} activeMotifIds={[]} perspective="amy" mood={mood} />
 }
 
 /** Part 2 · 时空书信：v1.0 全部功能原样挂载 */
