@@ -6,7 +6,7 @@
 //   稿纸下方：复古米白曲目胶囊、前后呼应、跨篇章回响传送门。
 import { AnimatePresence, motion } from 'framer-motion'
 import { Mail, Pause, Play } from 'lucide-react'
-import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useLayoutEffect, useState, type ReactNode } from 'react'
 import { nininLetterById, nininSongById } from '../../data'
 import { playNininSong, useNininActiveSongId, useNininPlaying, useNininStore } from '../../store/useNininStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
@@ -165,7 +165,9 @@ export function ManuscriptPaper({ letter, footer }: { letter: Correspondence; fo
   const used = new Set<number>()
   const excerptZh = boy.excerptZh ? markPhrases(boy.excerptZh, notes, redPen, used) : null
   const paragraphs = toParagraphs(boy.summaryZh).map((p) => markPhrases(p, notes, redPen, used))
-  const paperRef = useRef<HTMLElement>(null)
+  // 用回调 ref 存进 state：切换信封时稿纸与连线层同时挂载，子组件的布局效果先于父元素的 ref 绑定执行，
+  // 用 useRef 会在首次测量时拿到 null；改为元素一出现就触发连线层重新测量。
+  const [paperEl, setPaperEl] = useState<HTMLElement | null>(null)
 
   return (
     <section className="linen-panel" aria-labelledby={`${letter.id}-title`}>
@@ -181,7 +183,7 @@ export function ManuscriptPaper({ letter, footer }: { letter: Correspondence; fo
       <div className="relative px-5 pb-3 pt-6 max-md:px-3 max-md:pt-4 xl:pr-[92px] 2xl:pr-[124px]">
         <DeskProps order={letter.order} />
 
-        <article ref={paperRef} className="genko-paper paper-crease relative z-[1] !rounded-[2px] px-8 py-10 max-md:px-5 max-md:py-7 xl:min-h-[480px]">
+        <article ref={setPaperEl} className="genko-paper paper-crease relative z-[1] !rounded-[2px] px-8 py-10 max-md:px-5 max-md:py-7 xl:min-h-[480px]">
           {/* 稿纸外框 */}
           <span aria-hidden className="pointer-events-none absolute inset-[12px] border border-[var(--genko-frame)] max-md:inset-[8px]" />
           {/* 中央纵向对折阴影（双页时） */}
@@ -265,7 +267,7 @@ export function ManuscriptPaper({ letter, footer }: { letter: Correspondence; fo
             </div>
           </div>
 
-          {redPen && <CrossFoldArrows paperRef={paperRef} deps={[letter.id, notes.length]} />}
+          {redPen && <CrossFoldArrows paper={paperEl} deps={[letter.id, notes.length]} />}
         </article>
       </div>
 
@@ -297,10 +299,9 @@ function handArrow(x1: number, y1: number, x2: number, y2: number, seed: number)
  *   被圈出的原句 → 一条手绘红曲线跨过中缝，指向右页对应的批语；
  *   找不到原句的整体批注 → 在左页正文右侧画一道竖向大括号「}」，再从括号尖引线到右页批语。
  */
-function CrossFoldArrows({ paperRef, deps }: { paperRef: React.RefObject<HTMLElement | null>; deps: unknown[] }) {
+function CrossFoldArrows({ paper, deps }: { paper: HTMLElement | null; deps: unknown[] }) {
   const [strokes, setStrokes] = useState<Stroke[]>([])
   useLayoutEffect(() => {
-    const paper = paperRef.current
     if (!paper) return
     const measure = () => {
       if (!window.matchMedia('(min-width: 1280px)').matches) return setStrokes([])
@@ -348,7 +349,7 @@ function CrossFoldArrows({ paperRef, deps }: { paperRef: React.RefObject<HTMLEle
       ro.disconnect()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps)
+  }, [paper, ...deps])
   if (!strokes.length) return null
   return (
     <svg aria-hidden className="pointer-events-none absolute inset-0 z-[2] size-full overflow-visible max-xl:hidden">
