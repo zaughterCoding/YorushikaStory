@@ -194,6 +194,23 @@ function Backdrop({ inArc }: { inArc: boolean }) {
   const side = usePlagiarismStore((s) => s.side)
   const rolling = usePlayerStore((s) => s.playing && songArcId(s.loadedSongId) === 'plagiarism')
   const theme = useTheme()
+  const redPen = useNininStore((s) => s.redPen)
+  if (arcId === 'nininshou') {
+    // Part 5：稿纸青 × 微弱朱红；开启先生の红笔批注时，光晕染上一层朱红呼吸
+    const [ink, red] = theme === 'light' ? ['#8fb3a6', '#c83e37'] : ['#3d6b5e', '#e86a63']
+    const colors: [string, string, string, string] =
+      theme === 'light' ? [ink, '#e9dfc8', redPen ? red : '#d7cdb8', '#c9d8d2'] : [ink, '#2a3340', redPen ? red : '#3a2a2c', '#22303a']
+    return (
+      <AmbientBackdrop
+        activeSongId={activeSongId}
+        activeMotifIds={[]}
+        perspective="amy"
+        tone="manuscript"
+        breath={redPen ? red : null}
+        mood={{ colors, intensity: (theme === 'light' ? 1.05 : 1.2) * (redPen ? 1.15 : 1), transition: 1.4 }}
+      />
+    )
+  }
   if (arcId === 'plagiarism')
     return (
       <AmbientBackdrop

@@ -179,6 +179,62 @@
   --lantern-lamp: #e2ac6b;
 }
 
+/* ===== Part 5 · 二人称：<html data-arc="nininshou"> =====
+ * 亮色「清晨书桌」：原稿纸米白 × 钢笔墨灰字 × 先生朱砂红批注 / 少年青墨绿；稿纸方格为极淡青灰
+ * 深色「深夜书房」：墨夜底色 × 暖白字 × 台灯朱红批注；稿纸方格转为极淡暖灰
+ * 语义位：amy = 少年（青墨绿）、elma = 先生（朱砂红）、both = 对答
+ */
+:root[data-arc='nininshou'] {
+  --color-abyss: #faf8f2;
+  --color-deep: #fdfcf8;
+  --color-tide: #f3efe4;
+  --color-mist: #66707b;
+  --color-foam: #1f2a36;
+  --color-veil: #1f2a36;
+  --color-parchment: #fbf9f3;
+  --color-parchment-ink: #1f2a36;
+  --color-amy: #3d6b5e;
+  --color-elma: #c83e37;
+  --color-both: #6f6a86;
+  --color-accent: #c83e37;
+  --color-on-accent: #ffffff;
+  --graph-link: #b8c4c0;
+  --graph-pill: rgb(253 252 248 / 0.95);
+  --graph-pill-stroke: rgb(61 107 94 / 0.35);
+  --redpen: #c83e37;
+  --inkgreen: #3d6b5e;
+  --genko-line: rgb(61 107 94 / 0.13);
+  --genko-fold: rgb(200 62 55 / 0.22);
+  --genko-paper: #fdfbf5;
+  --envelope: #efe6d2;
+  --envelope-edge: #d9ccb0;
+}
+:root[data-theme='dark'][data-arc='nininshou'] {
+  --color-abyss: #11151b;
+  --color-deep: #1a2029;
+  --color-tide: #222a35;
+  --color-mist: #98a2ad;
+  --color-foam: #e7e2d7;
+  --color-veil: #ffffff;
+  --color-parchment: #1d232c;
+  --color-parchment-ink: #e7e2d7;
+  --color-amy: #7fb3a2;
+  --color-elma: #e86a63;
+  --color-both: #b2aacd;
+  --color-accent: #e86a63;
+  --color-on-accent: #11151b;
+  --graph-link: #3b4654;
+  --graph-pill: rgb(26 32 41 / 0.92);
+  --graph-pill-stroke: rgb(232 106 99 / 0.38);
+  --redpen: #e86a63;
+  --inkgreen: #7fb3a2;
+  --genko-line: rgb(214 196 168 / 0.07);
+  --genko-fold: rgb(232 106 99 / 0.18);
+  --genko-paper: #1b212a;
+  --envelope: #262d38;
+  --envelope-edge: #36404d;
+}
+
 /* 幻灯画框：投映中的光影层缓慢呼吸 / 漂移；指示灯轻脉动 */
 @keyframes lantern-breathe {
   0% { opacity: 0.82; transform: translate(0, 0) scale(1); }
@@ -253,6 +309,57 @@
   }
   [data-theme='dark'][data-arc='plagiarism'] .glass-panel {
     @apply border-white/10 bg-[#1d181a]/70 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.7)];
+  }
+  /* Part 5：面板换成原稿纸米白 / 墨夜稿纸 */
+  [data-arc='nininshou'] .glass-panel {
+    @apply border-[#e6dfcf] bg-[#fdfcf8]/85 shadow-[0_10px_40px_-18px_rgba(31,42,54,0.22)];
+  }
+  [data-theme='dark'][data-arc='nininshou'] .glass-panel {
+    @apply border-white/[0.08] bg-[#1a2029]/75 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.7)];
+  }
+  /*
+   * 日式 400 字原稿纸：20 × 20 方格（每格 --genko-cell），格与格之间留细行距；
+   * 中央一道淡朱「版心」折线。只作底纹，正文照常横排。
+   */
+  .genko-paper {
+    --genko-cell: 26px;
+    @apply relative rounded-lg text-foam;
+    background-color: var(--genko-paper);
+    background-image:
+      linear-gradient(90deg, transparent calc(50% - 0.5px), var(--genko-fold) calc(50% - 0.5px), var(--genko-fold) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      repeating-linear-gradient(90deg, var(--genko-line) 0 1px, transparent 1px var(--genko-cell)),
+      repeating-linear-gradient(180deg, var(--genko-line) 0 1px, transparent 1px var(--genko-cell));
+    background-position: center top, 18px 18px, 18px 18px;
+    border: 1px solid color-mix(in oklab, var(--inkgreen) 22%, transparent);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.8) inset,
+      0 18px 40px -22px rgb(31 42 54 / 0.4),
+      0 3px 8px -4px rgb(31 42 54 / 0.12);
+  }
+  [data-theme='dark'] .genko-paper {
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.02) inset,
+      0 22px 46px -22px rgb(0 0 0 / 0.85);
+  }
+  @media (max-width: 767px) {
+    .genko-paper {
+      --genko-cell: 22px;
+    }
+  }
+  /* 红笔圈注：被先生圈出的原句（朱砂描边 + 手写感的不规则圆角） */
+  .redpen-mark {
+    border-radius: 46% 54% 42% 58% / 60% 44% 56% 40%;
+    box-shadow: 0 0 0 1.5px var(--redpen);
+    background: color-mix(in oklab, var(--redpen) 7%, transparent);
+    padding: 0 0.2em;
+    margin: 0 0.05em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  /* 红笔批语字体：手写风（中文回退到楷体） */
+  .redpen-hand {
+    font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif;
+    color: var(--redpen);
   }
   /* 文库本内页：米黄纸、细格线、版心留白 */
   .bunko-page {

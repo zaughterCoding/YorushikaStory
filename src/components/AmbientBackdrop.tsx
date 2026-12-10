@@ -25,9 +25,12 @@ export interface AmbientBackdropProps {
   /**
    * 底色基调：'summer'（Part 2 / 大厅：晴空白昼 + 水波 / 深海暗角）；
    * 'tape'（Part 3：泛黄旧书纸 + 横向磁带纹 / 黑胶夜色暗角）；
-   * 'gallery'（Part 4：象牙展墙 + 顶部射灯 / 暗室底色 + 幻灯机光束）
+   * 'gallery'（Part 4：象牙展墙 + 顶部射灯 / 暗室底色 + 幻灯机光束）；
+   * 'manuscript'（Part 5：原稿纸米白 + 极淡稿纸方格 / 深夜书房墨色 + 台灯暗角）
    */
-  tone?: 'summer' | 'tape' | 'gallery'
+  tone?: 'summer' | 'tape' | 'gallery' | 'manuscript'
+  /** 呼吸光晕：缓慢明暗起伏的一团光（Part 5 红笔批注开启时的朱红） */
+  breath?: string | null
 }
 
 const PERSPECTIVE_TINT: Record<Theme, Record<Perspective, string>> = {
@@ -63,10 +66,20 @@ const EASE = { duration: 2.4, ease: [0.22, 1, 0.36, 1] as const }
 
 const PAPER_GRADIENT = 'linear-gradient(170deg, #f6f2ea 0%, #f3ede2 55%, #efe7d8 100%)'
 const GALLERY_WALL = 'linear-gradient(180deg, #f8f7f4 0%, #f5f3ee 60%, #f2f0ea 100%)'
+const MANUSCRIPT_DESK = 'linear-gradient(170deg, #faf8f2 0%, #f7f4ec 55%, #f3efe4 100%)'
 
-export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, renderer = 'gradient', mood = null, tone = 'summer' }: AmbientBackdropProps) {
+export function AmbientBackdrop({
+  activeSongId,
+  activeMotifIds,
+  perspective,
+  renderer = 'gradient',
+  mood = null,
+  tone = 'summer',
+  breath = null,
+}: AmbientBackdropProps) {
   const tape = tone === 'tape'
   const gallery = tone === 'gallery'
+  const manuscript = tone === 'manuscript'
   const theme = useTheme()
   const light = theme === 'light'
   const palette = useMemo(() => {
@@ -86,7 +99,7 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-abyss"
-      style={light ? { backgroundImage: gallery ? GALLERY_WALL : tape ? PAPER_GRADIENT : 'linear-gradient(170deg, #f4f7fa 0%, #f6f7f4 55%, #f8f6f0 100%)' } : undefined}
+      style={light ? { backgroundImage: manuscript ? MANUSCRIPT_DESK : gallery ? GALLERY_WALL : tape ? PAPER_GRADIENT : 'linear-gradient(170deg, #f4f7fa 0%, #f6f7f4 55%, #f8f6f0 100%)' } : undefined}
     >
       {renderer === 'gradient' && (
         <>
@@ -96,10 +109,32 @@ export function AmbientBackdrop({ activeSongId, activeMotifIds, perspective, ren
           <Blob color={colors.c} opacity={0.12 * intensity} ease={ease} className="bottom-[5%] right-[25%] h-[40vh] w-[30vw]" />
         </>
       )}
+      {/* 呼吸光晕：缓慢起伏，切换时淡入淡出 */}
+      <motion.div
+        className="absolute left-[30%] top-[18%] h-[60vh] w-[50vw] rounded-full blur-[120px]"
+        style={{ backgroundColor: breath ?? 'transparent' }}
+        initial={false}
+        animate={breath ? { opacity: [0.1 * intensity, 0.2 * intensity, 0.1 * intensity] } : { opacity: 0 }}
+        transition={breath ? { duration: 6, repeat: Infinity, ease: 'easeInOut' } : { duration: 1.2 }}
+      />
       {/* v2.0：Canvas / WebGL 生成式风景挂载点 */}
       {renderer !== 'gradient' && <SceneSlot />}
       {/* 深色：暗角压暗保证可读性；亮色：顶部一层淡淡天光 + 底部水波反光 */}
-      {gallery ? (
+      {manuscript ? (
+        light ? (
+          // 清晨书桌：顶部窗光 + 极淡的青灰稿纸方格（中心清晰、四周淡出）
+          <>
+            <div className="absolute inset-x-0 top-0 h-[50vh] bg-[radial-gradient(ellipse_70%_100%_at_30%_0%,rgba(255,255,255,0.8),transparent_70%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(61,107,94,0.05)_1px,transparent_1px),linear-gradient(180deg,rgba(61,107,94,0.05)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)]" />
+          </>
+        ) : (
+          // 深夜书房：极淡暖灰方格 + 台灯以外的四周压暗
+          <>
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(214,196,168,0.035)_1px,transparent_1px),linear-gradient(180deg,rgba(214,196,168,0.035)_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_35%_25%,transparent_25%,rgba(6,8,12,0.85)_100%)]" />
+          </>
+        )
+      ) : gallery ? (
         light ? (
           // 美术馆射灯：顶部一圈柔和白光 + 踢脚线处的淡阴影
           <>
