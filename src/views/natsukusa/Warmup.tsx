@@ -6,7 +6,7 @@ export function Warmup({ title }: { title: string }) {
   const active = useNatsuActiveSongId()
   return (
     <section className="glass-panel mx-auto max-w-3xl p-6">
-      <p className="font-mono text-[11px] tracking-[0.3em] text-mist">KODAK · YORUSHIKA SUMMER · WARMING UP</p>
+      <p className="font-mono text-[11px] tracking-[0.3em] text-mist">YORUSHIKA SUMMER 400 · WARMING UP</p>
       <h1 className="mt-2 font-serif text-2xl text-foam">{title}</h1>
       <p className="mt-1 text-sm text-mist">放映机预热中——胶片轨与透光放映窗即将上片。</p>
       {NATSU_ROLLS.map((roll) => (

@@ -26,9 +26,10 @@ export interface AmbientBackdropProps {
    * 底色基调：'summer'（Part 2 / 大厅：晴空白昼 + 水波 / 深海暗角）；
    * 'tape'（Part 3：泛黄旧书纸 + 横向磁带纹 / 黑胶夜色暗角）；
    * 'gallery'（Part 4：象牙展墙 + 顶部射灯 / 暗室底色 + 幻灯机光束）；
-   * 'manuscript'（Part 5：原稿纸米白 + 极淡稿纸方格 / 深夜书房墨色 + 台灯暗角）
+   * 'manuscript'（Part 5：原稿纸米白 + 极淡稿纸方格 / 深夜书房墨色 + 台灯暗角）；
+   * 'film'（Part 1：七月透光看片台的晴空雾白 + 顶部灯箱天光 / 夏夜放映室的蓝黑 + 放映光束暗角）
    */
-  tone?: 'summer' | 'tape' | 'gallery' | 'manuscript'
+  tone?: 'summer' | 'tape' | 'gallery' | 'manuscript' | 'film'
   /** 呼吸光晕：缓慢明暗起伏的一团光（Part 5 红笔批注开启时的朱红） */
   breath?: string | null
 }
@@ -67,6 +68,7 @@ const EASE = { duration: 2.4, ease: [0.22, 1, 0.36, 1] as const }
 const PAPER_GRADIENT = 'linear-gradient(170deg, #f6f2ea 0%, #f3ede2 55%, #efe7d8 100%)'
 const GALLERY_WALL = 'linear-gradient(180deg, #f8f7f4 0%, #f5f3ee 60%, #f2f0ea 100%)'
 const MANUSCRIPT_DESK = 'linear-gradient(170deg, #faf8f2 0%, #f7f4ec 55%, #f3efe4 100%)'
+const LIGHTBOX = 'linear-gradient(170deg, #f3f9fc 0%, #eef6fb 55%, #eaf4fa 100%)'
 
 export function AmbientBackdrop({
   activeSongId,
@@ -80,6 +82,7 @@ export function AmbientBackdrop({
   const tape = tone === 'tape'
   const gallery = tone === 'gallery'
   const manuscript = tone === 'manuscript'
+  const film = tone === 'film'
   const theme = useTheme()
   const light = theme === 'light'
   const palette = useMemo(() => {
@@ -99,7 +102,7 @@ export function AmbientBackdrop({
     <div
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-abyss"
-      style={light ? { backgroundImage: manuscript ? MANUSCRIPT_DESK : gallery ? GALLERY_WALL : tape ? PAPER_GRADIENT : 'linear-gradient(170deg, #f4f7fa 0%, #f6f7f4 55%, #f8f6f0 100%)' } : undefined}
+      style={light ? { backgroundImage: film ? LIGHTBOX : manuscript ? MANUSCRIPT_DESK : gallery ? GALLERY_WALL : tape ? PAPER_GRADIENT : 'linear-gradient(170deg, #f4f7fa 0%, #f6f7f4 55%, #f8f6f0 100%)' } : undefined}
     >
       {/* Part 5：桌面端两侧胡桃木书桌 + 中间亚麻衬纸 */}
       {manuscript && <div className="ninin-desk" />}
@@ -122,7 +125,21 @@ export function AmbientBackdrop({
       {/* v2.0：Canvas / WebGL 生成式风景挂载点 */}
       {renderer !== 'gradient' && <SceneSlot />}
       {/* 深色：暗角压暗保证可读性；亮色：顶部一层淡淡天光 + 底部水波反光 */}
-      {manuscript ? (
+      {film ? (
+        light ? (
+          // 透光看片台：顶部一整块柔和灯箱白光 + 极淡的片夹横线
+          <>
+            <div className="absolute inset-x-0 top-0 h-[55vh] bg-[radial-gradient(ellipse_80%_100%_at_50%_0%,rgba(255,255,255,0.9),transparent_70%)]" />
+            <div className="absolute inset-x-0 top-[38%] h-px bg-[rgba(30,136,181,0.06)]" />
+          </>
+        ) : (
+          // 夏夜放映室：自左上投下的放映光束 + 四周压暗
+          <>
+            <div className="absolute -left-[10%] top-0 h-[90vh] w-[80vw] bg-[conic-gradient(from_115deg_at_0%_0%,transparent_0deg,rgba(88,196,232,0.06)_18deg,transparent_36deg)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_45%_35%,transparent_28%,rgba(4,8,14,0.88)_100%)]" />
+          </>
+        )
+      ) : manuscript ? (
         light ? (
           // 清晨书桌：顶部窗光 + 极淡的青灰稿纸方格（中心清晰、四周淡出）
           <>

@@ -346,6 +346,37 @@
   }
 }
 
+/* Part 1 透光放映窗：静止时投影光斑极淡；放映（播放）中缓慢呼吸，像放映机灯泡的微弱起伏 */
+.film-glow {
+  opacity: 0.35;
+  transition: opacity 1.2s ease;
+}
+.film-projecting .film-glow {
+  animation: film-breathe 5.5s ease-in-out infinite;
+}
+@keyframes film-breathe {
+  0%, 100% { opacity: 0.38; transform: translate(0, 0) scale(1); }
+  50% { opacity: 0.62; transform: translate(1.5%, 1%) scale(1.04); }
+}
+/* 宇宙伏笔传送门：外圈一圈缓慢流转的微光 */
+@keyframes portal-sheen {
+  to { transform: rotate(1turn); }
+}
+.portal-ring::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg, transparent 0deg, var(--portal) 40deg, transparent 90deg);
+  animation: portal-sheen 6s linear infinite;
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-projecting .film-glow,
+  .portal-ring::before {
+    animation: none;
+  }
+}
+
 /* 主题切换时颜色平滑过渡（不影响布局动画） */
 :root.theme-transition *,
 :root.theme-transition *::before {

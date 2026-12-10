@@ -21,7 +21,7 @@ import { useGentouStore } from './store/useGentouStore'
 import { useNininStore } from './store/useNininStore'
 import { useNatsuStore } from './store/useNatsuStore'
 import { usePlayerStore } from './store/usePlayerStore'
-import { gentouSongById, gentouSongs, letterById, natsuSongs, nininLetterById, plagChapterById, songArcId } from './data'
+import { gentouSongById, gentouSongs, letterById, natsuSongById, natsuSongs, nininLetterById, plagChapterById, songArcId } from './data'
 import { useTourStore } from './store/useTourStore'
 import { ArchiveView } from './views/ArchiveView'
 import { HomeView } from './views/HomeView'
@@ -213,6 +213,21 @@ function Backdrop({ inArc }: { inArc: boolean }) {
   const rolling = usePlayerStore((s) => s.playing && songArcId(s.loadedSongId) === 'plagiarism')
   const theme = useTheme()
   const redPen = useNininStore((s) => s.redPen)
+  if (arcId === 'natsukusa') {
+    // Part 1：反转片的天光染上当前帧的 filmTone（底色 + 主色），再掺一缕所属胶卷的晴空青 / 夕阳橘
+    const song = natsuSongById.get(activeSongId ?? '') ?? natsuSongs[0]
+    const [base, main] = song.filmTone
+    const roll = song.roll === 'roll-01' ? (theme === 'light' ? '#1e88b5' : '#58c4e8') : theme === 'light' ? '#d96b38' : '#f09458'
+    return (
+      <AmbientBackdrop
+        activeSongId={activeSongId}
+        activeMotifIds={[]}
+        perspective="amy"
+        tone="film"
+        mood={{ colors: [main, roll, base, main], intensity: theme === 'light' ? 1.25 : 1.35, transition: 1.6 }}
+      />
+    )
+  }
   if (arcId === 'nininshou') {
     // Part 5：稿纸青 × 微弱朱红；开启先生の红笔批注时，光晕染上一层朱红呼吸
     const [ink, red] = theme === 'light' ? ['#8fb3a6', '#c83e37'] : ['#3d6b5e', '#e86a63']
