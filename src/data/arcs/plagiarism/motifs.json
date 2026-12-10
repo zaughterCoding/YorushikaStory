@@ -1,0 +1,167 @@
+{
+  "nodes": [
+    {
+      "id": "motif-theft",
+      "labelJa": "盗作・泥棒",
+      "labelZh": "盗窃与窃取",
+      "category": "concept",
+      "descriptionZh": "贯穿《盗作》与《創作》的核心母题：从空巢行窃、剽窃古典名曲，最终升华为卷走樱花的温柔春泥棒。",
+      "weight": 10
+    },
+    {
+      "id": "motif-music",
+      "labelJa": "音楽",
+      "labelZh": "音乐",
+      "category": "concept",
+      "descriptionZh": "既是男主角童年唯一的避难所与与妻子重逢的契机，也是他失去爱人后沦为窃取对象的宿命执念。",
+      "weight": 10
+    },
+    {
+      "id": "motif-art",
+      "labelJa": "芸術・創作",
+      "labelZh": "艺术与创作",
+      "category": "concept",
+      "descriptionZh": "在商业标价、剽窃模仿与纯粹器乐留白之间反复拉扯的永恒命题，构成双面卡带的哲学中轴。",
+      "weight": 10
+    },
+    {
+      "id": "motif-loss",
+      "labelJa": "喪失・穴",
+      "labelZh": "丧失与空洞",
+      "category": "emotion",
+      "descriptionZh": "妻子病逝后留在胸口无法填满的巨大缺口，是驱动男主角走向盗作与自我毁灭的悲剧原点。",
+      "weight": 10
+    },
+    {
+      "id": "motif-flower",
+      "labelJa": "花",
+      "labelZh": "花与樱吹雪",
+      "category": "object",
+      "descriptionZh": "连接《花人局》《花に亡霊》《強盗と花束》与《春泥棒》的视觉信物，既象征逝去妻子的残香，也喻指飘零的生命刻度。",
+      "weight": 9
+    },
+    {
+      "id": "motif-ghost",
+      "labelJa": "亡霊",
+      "labelZh": "亡灵与幻影",
+      "category": "concept",
+      "descriptionZh": "挥之不去的逝者残像，在空荡房间与夏日树荫中不断浮现，丈量着生者思念的重量。",
+      "weight": 8
+    },
+    {
+      "id": "motif-spring",
+      "labelJa": "春",
+      "labelZh": "春天",
+      "category": "season",
+      "descriptionZh": "从《春ひさぎ》中被廉价出卖的虚浮春色，蜕变为《春泥棒》里清澈坦然的季节更迭与新生。",
+      "weight": 8
+    },
+    {
+      "id": "motif-summer",
+      "labelJa": "夏",
+      "labelZh": "夏天",
+      "category": "season",
+      "descriptionZh": "既代表男主角剽窃成名的炽热“朱夏期”，也封存着幼年期与妻子共享蝉鸣花影的透明回忆。",
+      "weight": 8
+    },
+    {
+      "id": "motif-night",
+      "labelJa": "夜",
+      "labelZh": "黑夜",
+      "category": "object",
+      "descriptionZh": "离别降临后的漫长夜行、犯罪潜行的暗影，以及最终在月光下沉淀一切喧嚣的静谧时刻。",
+      "weight": 8
+    },
+    {
+      "id": "motif-moonlight",
+      "labelJa": "月明かり",
+      "labelZh": "月光",
+      "category": "object",
+      "descriptionZh": "串联贝多芬《月光奏鸣曲》的冷冽动机与《嘘月》中温柔撒谎的夜空银辉，见证主角从锋利到释然。",
+      "weight": 8
+    },
+    {
+      "id": "motif-wind",
+      "labelJa": "風",
+      "labelZh": "风",
+      "category": "object",
+      "descriptionZh": "Side B《創作》中最具解脱感的自然意象，既是吹落樱花的春风，也是拒绝物欲标价的轻盈自由。",
+      "weight": 7
+    },
+    {
+      "id": "motif-lie",
+      "labelJa": "嘘",
+      "labelZh": "谎言与伪装",
+      "category": "concept",
+      "descriptionZh": "从迎合大众的虚假金曲、复制人的伪装情感，到《嘘月》中包裹温柔告别的善意谎言。",
+      "weight": 8
+    },
+    {
+      "id": "motif-imitation",
+      "labelJa": "模倣・複製",
+      "labelZh": "模仿与复制",
+      "category": "concept",
+      "descriptionZh": "与 Part 2 紧密连通的共享母题，在 Part 3 中被推向极端，化作“复制人”与“盗作”的尖锐自我拷问。",
+      "weight": 9
+    },
+    {
+      "id": "motif-memory",
+      "labelJa": "記憶",
+      "labelZh": "记忆",
+      "category": "emotion",
+      "descriptionZh": "既想用炸弹彻底抹除、却又在幼年期钢琴声与花香中死死紧握的矛盾锚点。",
+      "weight": 9
+    },
+    {
+      "id": "motif-journey",
+      "labelJa": "旅・逃亡",
+      "labelZh": "游荡与逃亡",
+      "category": "concept",
+      "descriptionZh": "从十八岁离家出走、孤身夜行到厌世后的出逃妄想，勾勒出男主角始终无处归属的漂泊轨迹。",
+      "weight": 6
+    },
+    {
+      "id": "motif-coffee",
+      "labelJa": "珈琲",
+      "labelZh": "咖啡",
+      "category": "object",
+      "descriptionZh": "与 Part 2 共享的日常切片，在《逃亡》中作为微醺出逃前停驻片刻的都市苦涩信物。",
+      "weight": 5
+    }
+  ],
+  "links": [
+    { "source": "motif-theft", "target": "motif-art", "relationZh": "剽窃与原创的边界拷问" },
+    { "source": "motif-theft", "target": "motif-imitation", "relationZh": "从模仿经典滑向蓄意窃取" },
+    { "source": "motif-theft", "target": "motif-wind", "relationZh": "小偷意象升华为吹散樱花的春风" },
+    { "source": "motif-loss", "target": "motif-theft", "relationZh": "以窃取音乐填补丧妻后的胸口空洞" },
+    { "source": "motif-loss", "target": "motif-ghost", "relationZh": "无法放手的亡灵残影" },
+    { "source": "motif-flower", "target": "motif-ghost", "relationZh": "花香与夏影中浮现逝去的妻子" },
+    { "source": "motif-flower", "target": "motif-spring", "relationZh": "樱花飘零化作生命刻度" },
+    { "source": "motif-spring", "target": "motif-wind", "relationZh": "春风卷走花瓣、拒绝对美标价" },
+    { "source": "motif-summer", "target": "motif-memory", "relationZh": "幼年夏日记忆与炽热朱夏期" },
+    { "source": "motif-night", "target": "motif-moonlight", "relationZh": "漫长夜行与清冷月色" },
+    { "source": "motif-moonlight", "target": "motif-lie", "relationZh": "在撒谎的月光下完成温柔告别" },
+    { "source": "motif-lie", "target": "motif-imitation", "relationZh": "复制人与虚假共情的双重伪装" },
+    { "source": "motif-music", "target": "motif-art", "relationZh": "从商品化流行乐回归纯粹器乐创作" },
+    { "source": "motif-journey", "target": "motif-coffee", "relationZh": "喝完咖啡便远离喧嚣的出逃幻想" },
+    { "source": "motif-theft", "target": "song-tousaku-01", "relationZh": "旧卡带按下播放键的音乐小偷自白" },
+    { "source": "motif-theft", "target": "song-tousaku-02", "relationZh": "白天潜入空房窥视幸福的昼鸢" },
+    { "source": "motif-art", "target": "song-tousaku-03", "relationZh": "将音乐与灵魂明码标价的商业讽刺" },
+    { "source": "motif-loss", "target": "song-tousaku-04", "relationZh": "企图炸毁一切虚妄记忆的爆弹冲动" },
+    { "source": "motif-journey", "target": "song-tousaku-05", "relationZh": "青年期离家流浪与入室行窃" },
+    { "source": "motif-imitation", "target": "song-tousaku-06", "relationZh": "拼凑他人情感的复制人自白" },
+    { "source": "motif-flower", "target": "song-tousaku-07", "relationZh": "沉溺在亡妻花香骗局里的空房" },
+    { "source": "motif-summer", "target": "song-tousaku-08", "relationZh": "剽窃登顶的炽热朱夏期" },
+    { "source": "motif-theft", "target": "song-tousaku-09", "relationZh": "嵌入月光动机的赤裸盗作宣言" },
+    { "source": "motif-lie", "target": "song-tousaku-10", "relationZh": "讽刺虚伪温柔与舆论审判的思想犯" },
+    { "source": "motif-coffee", "target": "song-tousaku-11", "relationZh": "微醺咖啡香里的逃亡白日梦" },
+    { "source": "motif-memory", "target": "song-tousaku-12", "relationZh": "回溯一切悲剧之前的幼年钢琴声" },
+    { "source": "motif-night", "target": "song-tousaku-13", "relationZh": "黄昏离别后步入的漫长夜行" },
+    { "source": "motif-ghost", "target": "song-tousaku-14", "relationZh": "夏日蝉鸣与花影中浮现的亡灵" },
+    { "source": "motif-flower", "target": "song-sousaku-01", "relationZh": "并置掠夺与浪漫献礼的强盗与花束" },
+    { "source": "motif-spring", "target": "song-sousaku-02", "relationZh": "吹散樱花花瓣的温柔春泥棒" },
+    { "source": "motif-music", "target": "song-sousaku-03", "relationZh": "脱离歌词与CD载体的纯粹创作留白" },
+    { "source": "motif-wind", "target": "song-sousaku-04", "relationZh": "以食风姿态拒绝消费主义标价" },
+    { "source": "motif-moonlight", "target": "song-sousaku-05", "relationZh": "撒谎月色下迟来的释然告别" }
+  ]
+}

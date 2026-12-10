@@ -1,0 +1,420 @@
+[
+  {
+    "id": "inter-plag-01",
+    "arc": "plagiarism",
+    "type": "classical_homage",
+    "titleZh": "《盗作》× 贝多芬《月光奏鸣曲》：被窃取的古典动机与自毁宣言",
+    "references": [
+      {
+        "songId": "song-tousaku-09",
+        "lyricJa": "音楽を盗む。まだ足りない",
+        "lyricZh": "窃取音乐，还远远不够",
+        "timestampSec": 54
+      },
+      {
+        "songId": "song-tousaku-01",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：旧卡带底噪与独奏钢琴）",
+        "timestampSec": null
+      }
+    ],
+    "classicalMusic": {
+      "composer": "路德维希·范·贝多芬",
+      "workTitle": "《升C小调第14号钢琴奏鸣曲（月光）》第一乐章",
+      "connectionZh": "《盗作》直接化用了《月光奏鸣曲》标志性的三连音下行分解和弦与低音走向，让“剽窃名曲”不再只是歌词设定，而是真实发生在听觉结构里的元叙事实验。"
+    },
+    "literature": null,
+    "analysisZh": "n-buna 在专辑标题曲中大胆嵌入人人耳熟能详的贝多芬《月光》动机，把音乐小偷“窃取父亲旧唱片与古典遗产”的行为直接具象化。当冷冽的古典钢琴与躁动失真的现代摇滚碰撞，听众亲耳见证了一场蓄意暴露自身罪行的艺术自白。",
+    "motifIds": ["motif-theft", "motif-moonlight", "motif-music", "motif-art"]
+  },
+  {
+    "id": "inter-plag-02",
+    "arc": "plagiarism",
+    "type": "classical_homage",
+    "titleZh": "《幼年期、思い出の中》× 萨蒂与肖邦钢琴小品：旧唱片里的纯粹原点",
+    "references": [
+      {
+        "songId": "song-tousaku-12",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：幼年期、回忆之中）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-tousaku-05",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：青年期、入室行窃）",
+        "timestampSec": null
+      }
+    ],
+    "classicalMusic": {
+      "composer": "埃里克·萨蒂 / 弗雷德里克·肖邦",
+      "workTitle": "《吉诺佩蒂（Gymnopédies）》与《夜曲（Nocturnes）》",
+      "connectionZh": "三首贯穿《盗作》的钢琴间奏以极简留白与忧郁夜曲质感，复现了男主角童年偷听父亲古典唱片与潜入空房听见哭泣钢琴声时的清冷氛围。"
+    },
+    "literature": null,
+    "analysisZh": "不同于摇滚曲目的尖锐讽刺，《幼年期、思い出の中》与《青年期、空き巣》以克制透亮的独奏钢琴构建出类似萨蒂与肖邦夜曲的内省空间。这些纯音乐如同卡带里的静音切片，保留了男主角尚未被商业名利污染前对音乐最本真的悸动。",
+    "motifIds": ["motif-music", "motif-memory", "motif-night", "motif-imitation"]
+  },
+  {
+    "id": "inter-plag-03",
+    "arc": "plagiarism",
+    "type": "classical_homage",
+    "titleZh": "《創作》× 约翰·凯奇《4分33秒》与留白美学：无CD实体盘的概念实验",
+    "references": [
+      {
+        "songId": "song-sousaku-03",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：創作）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-tousaku-08",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：朱夏期、音楽泥棒）",
+        "timestampSec": null
+      }
+    ],
+    "classicalMusic": {
+      "composer": "约翰·凯奇 / 巴洛克复调传统",
+      "workTitle": "《4分33秒》与器乐赋格思维",
+      "connectionZh": "《創作》实体盘推出“不含CD光盘的Type B”，呼应先锋音乐对“载体、寂静与作品边界”的反思；同名纯音乐则用纯粹器乐流动回答了何谓不依赖辞藻的创作。"
+    },
+    "literature": null,
+    "analysisZh": "如果说《盗作》是对既有古典旋律的蓄意挪用，那么 EP 核心曲《創作》便是一次回归器乐本体的清零。脱离歌词与实体光盘后，留白本身成为了作品的一部分，引导听众在商业消费之外重新倾听声音与心意的纯粹形态。",
+    "motifIds": ["motif-music", "motif-art", "motif-imitation"]
+  },
+  {
+    "id": "inter-plag-04",
+    "arc": "plagiarism",
+    "type": "literature",
+    "titleZh": "《思想犯》× 乔治·奥威尔《1984》：思想罪与大众道德审判",
+    "references": [
+      {
+        "songId": "song-tousaku-10",
+        "lyricJa": "他人に優しい世間にこの歯が浮くような",
+        "lyricZh": "对他人故作温柔的世间，令人齿冷发酸",
+        "timestampSec": 48
+      }
+    ],
+    "classicalMusic": null,
+    "literature": {
+      "author": "乔治·奥威尔",
+      "workTitle": "《1984》",
+      "originalQuote": "思想罪不会带来死亡，思想罪本身就是死亡。",
+      "connectionZh": "曲名直接取自《1984》中的核心概念“Thoughtcrime（思想罪）”，影射现代舆论场中容不下异端与阴暗念头的群体道德审查。"
+    },
+    "analysisZh": "男主角清醒地看穿了大众的廉价共情——人们消费创作者的痛苦来感动自己，却随时准备以正义之名处决越界者。借用奥威尔的“思想犯”标签，他冷笑着站上舆论审判席，讽刺那些把虚伪温柔当作正确标准的世俗眼光。",
+    "motifIds": ["motif-art", "motif-lie", "motif-night", "motif-loss"]
+  },
+  {
+    "id": "inter-plag-05",
+    "arc": "plagiarism",
+    "type": "literature",
+    "titleZh": "《レプリカント》× 菲利普·K·迪克《仿生人会梦见电子羊吗？》：复制人的真伪焦虑",
+    "references": [
+      {
+        "songId": "song-tousaku-06",
+        "lyricJa": "僕もただのレプリカント、心なんてない",
+        "lyricZh": "我也不过是个复制人，根本没有心",
+        "timestampSec": 66
+      }
+    ],
+    "classicalMusic": null,
+    "literature": {
+      "author": "菲利普·K·迪克",
+      "workTitle": "《仿生人会梦见电子羊吗？》（及改编电影《银翼杀手》）",
+      "originalQuote": "仿生人与人类唯一的区别在于共情能力，但若记忆与痛苦皆可植入，真实又在何处？",
+      "connectionZh": "“Replicant（复制人）”直接源自《银翼杀手》设定，隐喻丧妻后丧失共情能力、只能靠拼凑他人情感与旋律维生的男主角。"
+    },
+    "analysisZh": "失去妻子后，男主角觉得自己彻底变成了一具没有真实情感的仿生空壳。他在疾走的吉他声里不断质问：如果连爱意、悲伤与艺术作品都能被精准模仿复制，那么“原创”与“盗作”、“人类”与“复制人”之间究竟还剩下什么界线？",
+    "motifIds": ["motif-imitation", "motif-art", "motif-lie", "motif-loss"]
+  },
+  {
+    "id": "inter-plag-06",
+    "arc": "plagiarism",
+    "type": "literature",
+    "titleZh": "《盗作》× 陀思妥耶夫斯基《罪与罚》：越界犯罪与渴望审判的深渊",
+    "references": [
+      {
+        "songId": "song-tousaku-09",
+        "lyricJa": "僕はただ壊したかっただけだ",
+        "lyricZh": "我不过是想要将其毁掉罢了",
+        "timestampSec": 132
+      },
+      {
+        "songId": "song-tousaku-02",
+        "lyricJa": "昼鳶、誰もいない部屋",
+        "lyricZh": "昼鸢，潜入空无一人的房间",
+        "timestampSec": 38
+      }
+    ],
+    "classicalMusic": null,
+    "literature": {
+      "author": "费奥多尔·陀思妥耶夫斯基",
+      "workTitle": "《罪与罚》",
+      "originalQuote": "人往往在理智上为自己的越界辩护，灵魂深处却在渴求一场彻底的惩罚与告白。",
+      "connectionZh": "男主角从空巢行窃到公开自白音乐抄袭的心理轨迹，与拉斯科尔尼科夫在傲慢辩护、精神煎熬与主动自首之间的撕裂如出一辙。"
+    },
+    "analysisZh": "音乐小偷在小说与专辑中反复用冷酷逻辑合理化自己的窃取行为，看似玩世不恭，实则每一步都在将自己推向众叛亲离的悬崖。直到在专访中亲手引爆真相，这场长达数年的“盗作”才显露出它渴望被审判、被毁灭的悲剧内核。",
+    "motifIds": ["motif-theft", "motif-loss", "motif-night", "motif-art"]
+  },
+  {
+    "id": "inter-plag-07",
+    "arc": "plagiarism",
+    "type": "literature",
+    "titleZh": "《春ひさぎ》× 太宰治《人间失格》：滑稽伪装与出卖灵魂的自我厌恶",
+    "references": [
+      {
+        "songId": "song-tousaku-03",
+        "lyricJa": "愛を売る、安っぽい春をひさぐ",
+        "lyricZh": "兜售爱意，出卖廉价的春色",
+        "timestampSec": 58
+      }
+    ],
+    "classicalMusic": null,
+    "literature": {
+      "author": "太宰治",
+      "workTitle": "《人间失格》",
+      "originalQuote": "我一生都在用滑稽的表演讨好世人，内心却对这种出卖感到彻骨的羞耻。",
+      "connectionZh": "男主角明知听众沉迷的是虚浮包装，却仍像卖春般不断生产迎合市场的甜腻赝品，展现出太宰治式的深层自厌与冷眼旁观。"
+    },
+    "analysisZh": "“春ひさぎ”在古日语中指代风月交易，n-buna 将其尖锐地转喻为商业音乐工业里的灵魂贩卖。轻佻摇摆的节拍与刻薄自嘲的歌词形成强烈反差，道尽创作者在名利场里既迎合掌声又鄙夷自我的双重扭曲。",
+    "motifIds": ["motif-spring", "motif-art", "motif-theft", "motif-lie"]
+  },
+  {
+    "id": "inter-plag-08",
+    "arc": "plagiarism",
+    "type": "literature",
+    "titleZh": "《爆弾魔》× 芥川龙之介式神经质厌世：炸毁记忆与现实的极端幻想",
+    "references": [
+      {
+        "songId": "song-tousaku-04",
+        "lyricJa": "もっと燃やして、何もかも吹き飛ばしてしまいたい",
+        "lyricZh": "烧得更旺些吧，真想把一切都炸个粉碎",
+        "timestampSec": 70
+      },
+      {
+        "songId": "song-tousaku-11",
+        "lyricJa": "珈琲を飲んで、このまま逃亡しよう",
+        "lyricZh": "喝完这杯咖啡，就这样一起逃亡吧",
+        "timestampSec": 46
+      }
+    ],
+    "classicalMusic": null,
+    "literature": {
+      "author": "芥川龙之介",
+      "workTitle": "《齿轮》",
+      "originalQuote": "在无处可逃的焦躁与幻影夹击下，唯有毁灭或彻底消失似乎能换来片刻寂静。",
+      "connectionZh": "从《爆弾魔》的暴烈爆破冲动到《逃亡》的微醺抽离，折射出近代日本文学中极度敏感者面对平庸现实时的窒息与逃逸心理。"
+    },
+    "analysisZh": "《爆弾魔》原本收录于早期迷你专，在《盗作》中经重新编曲录制后被赋予全新语境：它不再只是青春期躁动，而是音乐小偷在无法承受丧妻空洞与虚假掌声时，企图连同记忆与街道一并抹除的终极破坏冲动。",
+    "motifIds": ["motif-loss", "motif-memory", "motif-night", "motif-journey"]
+  },
+  {
+    "id": "inter-plag-09",
+    "arc": "plagiarism",
+    "type": "literature",
+    "titleZh": "《夜行》× 宫泽贤治《银河铁道之夜》：暮色退场与生者的漫长夜路",
+    "references": [
+      {
+        "songId": "song-tousaku-13",
+        "lyricJa": "ねえ、このまま夜が来たら僕らどうなるんだろうね",
+        "lyricZh": "呐，如果就这样步入黑夜，我们会变成什么样呢",
+        "timestampSec": 52
+      }
+    ],
+    "classicalMusic": null,
+    "literature": {
+      "author": "宫泽贤治",
+      "workTitle": "《银河铁道之夜》",
+      "originalQuote": "列车驶入无垠黑夜，留下来的人只能在漫长铁道旁遥望早已远去的背影。",
+      "connectionZh": "《夜行》以黄昏向黑夜过渡的火车站与长路意象，复现了宫泽贤治笔下“成长即离别、白昼终将沉入孤寂夜行”的透明哀愁。"
+    },
+    "analysisZh": "置身专辑倒叙终章的《夜行》，褪去了前半张的冷酷锋芒，回望男主角幼年与憧憬的大姐姐分别的黄昏。当光亮渐渐熄灭，时间化作永无止境的夜间行进，这也预示着他成年后在妻子离世时再次跌入无尽长夜的宿命。",
+    "motifIds": ["motif-night", "motif-memory", "motif-journey", "motif-summer"]
+  },
+  {
+    "id": "inter-plag-10",
+    "arc": "plagiarism",
+    "type": "literature",
+    "titleZh": "《風を食む》× 东方隐逸诗学：以“食风”对抗消费主义标价",
+    "references": [
+      {
+        "songId": "song-sousaku-04",
+        "lyricJa": "風を食む、それだけでいい",
+        "lyricZh": "以风为食，仅此便已足够",
+        "timestampSec": 62
+      }
+    ],
+    "classicalMusic": null,
+    "literature": {
+      "author": "庄子 / 日本近代隐逸诗传统",
+      "workTitle": "《逍遥游》“吸风饮露”意象",
+      "originalQuote": "不食五谷，吸风饮露，乘云气，御飞龙，而游乎四海之外。",
+      "connectionZh": "n-buna 将“消费”的反面诗意化为“食风”，呼应东方古典哲学中超脱物欲与价格标签的轻盈姿态。"
+    },
+    "analysisZh": "在《盗作》痛斥一切情感与艺术都被明码标价的《春ひさぎ》之后，Side B 的《風を食む》给出了一记温柔而通透的解药：不必急着占有、购买或窃取什么，只要像品尝清风一样感受当下，贫瘠的心便也能获得丰盈的自由。",
+    "motifIds": ["motif-wind", "motif-art", "motif-spring", "motif-music"]
+  },
+  {
+    "id": "inter-plag-11",
+    "arc": "plagiarism",
+    "type": "both",
+    "titleZh": "《春泥棒》× 《花に亡霊》：从夏花亡灵到春风小偷的季节救赎",
+    "references": [
+      {
+        "songId": "song-tousaku-14",
+        "lyricJa": "夏の匂いに君の亡霊を見る",
+        "lyricZh": "在夏天的气息里看见你的亡灵",
+        "timestampSec": 68
+      },
+      {
+        "songId": "song-sousaku-02",
+        "lyricJa": "花吹雪をさらっていく春泥棒",
+        "lyricZh": "卷走漫天樱花雪的春泥棒",
+        "timestampSec": 76
+      }
+    ],
+    "classicalMusic": null,
+    "literature": {
+      "author": "松尾芭蕉与日本俳句季语传统",
+      "workTitle": "俳句“花吹雪”与无常美学",
+      "originalQuote": "樱花最美之时恰是随风飘零之刻，花瓣散落即生命的刻度。",
+      "connectionZh": "n-buna 借用日本传统季语“花吹雪”与“物哀”无常观，把罪恶的“泥棒（小偷）”转化为吹落樱花的自然春风。"
+    },
+    "analysisZh": "两首曲目构成了 Part 3 最动人的季节接力。《花に亡霊》停留在无法走出的盛夏花影里追忆逝者；《春泥棒》则让季节流转至春天，把“偷窃”重新定义为带走花瓣与年岁的清风，让沉重的丧失感在生命自然更迭中获得温柔释怀。",
+    "motifIds": ["motif-spring", "motif-summer", "motif-flower", "motif-theft", "motif-ghost"]
+  },
+  {
+    "id": "inter-plag-12",
+    "arc": "plagiarism",
+    "type": "song_echo",
+    "titleZh": "《音楽泥棒の自白》× 《盗作》× 《創作》：双面卡带的镜像闭环",
+    "references": [
+      {
+        "songId": "song-tousaku-01",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：A面开篇，磁带转动与钢琴自白）",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-tousaku-09",
+        "lyricJa": "僕は音楽を盗む",
+        "lyricZh": "我窃取音乐",
+        "timestampSec": 50
+      },
+      {
+        "songId": "song-sousaku-03",
+        "lyricJa": "",
+        "lyricZh": "（纯音乐：B面核心，回归纯粹创作）",
+        "timestampSec": null
+      }
+    ],
+    "classicalMusic": null,
+    "literature": null,
+    "analysisZh": "从 Side A 充满罪恶与自毁气息的《盗作》，翻面至 Side B 澄明开放的《創作》，两张作品恰如一枚硬币的正反两面。n-buna 借此抛出贯穿全篇的核心悖论：世上一切“创作”皆脱胎于前人的滋养与模仿，真正的分水岭只在于是否注入了自己的心。",
+    "motifIds": ["motif-theft", "motif-music", "motif-art", "motif-imitation"]
+  },
+  {
+    "id": "inter-plag-13",
+    "arc": "plagiarism",
+    "type": "song_echo",
+    "titleZh": "《昼鳶》× 《強盗と花束》：从空巢惯犯到掠夺与馈赠的辩证",
+    "references": [
+      {
+        "songId": "song-tousaku-02",
+        "lyricJa": "誰かの幸せを盗み見る昼鳶",
+        "lyricZh": "窥窃他人幸福的昼鸢",
+        "timestampSec": 42
+      },
+      {
+        "songId": "song-sousaku-01",
+        "lyricJa": "強盗みたいに花束を奪って君にあげたい",
+        "lyricZh": "想如强盗般抢来花束献给你",
+        "timestampSec": 58
+      }
+    ],
+    "classicalMusic": null,
+    "literature": null,
+    "analysisZh": "两首作品分别位于 Side A 与 Side B 的前端，同样围绕“窃贼/强盗”展开。《昼鳶》里，男主角是冷漠窥视他人温暖的边缘局外人；而到了《強盗と花束》，蛮横的掠夺与浪漫的献花被奇异地合二为一，暗示盗窃的尽头其实藏着笨拙的爱意。",
+    "motifIds": ["motif-theft", "motif-flower", "motif-art", "motif-loss"]
+  },
+  {
+    "id": "inter-plag-14",
+    "arc": "plagiarism",
+    "type": "song_echo",
+    "titleZh": "《花人局》× 《花に亡霊》× 《嘘月》：丧妻三部曲的情感演进",
+    "references": [
+      {
+        "songId": "song-tousaku-07",
+        "lyricJa": "花の香りに騙されたまま、部屋に一人",
+        "lyricZh": "仍沉溺在花香的骗局里，独守空房",
+        "timestampSec": 64
+      },
+      {
+        "songId": "song-tousaku-14",
+        "lyricJa": "もう忘れてしまったかな、夏の木陰",
+        "lyricZh": "你已经忘掉了吧，夏日的树荫",
+        "timestampSec": 28
+      },
+      {
+        "songId": "song-sousaku-05",
+        "lyricJa": "嘘をついた月の下で、さよなら",
+        "lyricZh": "在撒谎的月亮之下，道一声再见",
+        "timestampSec": 148
+      }
+    ],
+    "classicalMusic": null,
+    "literature": null,
+    "analysisZh": "这三首曲目勾勒出男主角面对妻子离世的完整哀悼曲线：《花人局》是初失所爱时的怨怼与窒息，《花に亡霊》是在夏日幻影里反复回望的执念，而终曲《嘘月》则终于在温柔月色中放下尖刺，向无法重逢的爱人说出了迟来的再见。",
+    "motifIds": ["motif-flower", "motif-ghost", "motif-lie", "motif-moonlight", "motif-loss"]
+  },
+  {
+    "id": "inter-plag-15",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章镜像：《盗作》的空洞 × Part 2《心に穴が空いた》",
+    "references": [
+      {
+        "songId": "song-tousaku-09",
+        "lyricJa": "胸に穴が空いたままだ、何を詰めても足りない",
+        "lyricZh": "胸口依旧空了一洞，塞进什么都不够",
+        "timestampSec": 80
+      },
+      {
+        "songId": "song-elma-09",
+        "lyricJa": "心に穴が空いた、埋まらないまま",
+        "lyricZh": "心中空了一洞，始终无法填满",
+        "timestampSec": 64
+      }
+    ],
+    "classicalMusic": null,
+    "literature": null,
+    "analysisZh": "两首分别位列第9轨的核心曲目共享了夜鹿宇宙最具痛感的身体隐喻——“胸口空了一洞”。面对挚爱缺席，艾尔玛选择踏上瑞典旅程以模仿与歌唱填补空洞；音乐小偷则走向黑暗镜像，企图用偷窃他人旋律来塞满内心的巨大虚无。",
+    "motifIds": ["motif-loss", "motif-theft", "motif-imitation", "motif-music"]
+  },
+  {
+    "id": "inter-plag-16",
+    "arc": "cross-arc",
+    "type": "song_echo",
+    "titleZh": "跨篇章谱系：《レプリカント》与《爆弾魔》× Part 2《夜紛い》的赝品焦虑",
+    "references": [
+      {
+        "songId": "song-tousaku-06",
+        "lyricJa": "偽物ばかり並べて、本物を探している",
+        "lyricZh": "摆满无数赝品，却仍在寻找真物",
+        "timestampSec": 90
+      },
+      {
+        "songId": "song-daka-09",
+        "lyricJa": "夜に紛れて偽物を書く",
+        "lyricZh": "隐没在夜色中写下赝品",
+        "timestampSec": 52
+      }
+    ],
+    "classicalMusic": null,
+    "literature": null,
+    "analysisZh": "从 Part 2 艾米在《夜紛い》中怀疑自己写下的是廉价赝品，到 Part 3 音乐小偷在《レプリカント》中彻底自认复制人并借《爆弾魔》再录宣泄毁灭欲，n-buna 跨越两段独立故事，持续追问着创作者永恒的“真品与模仿”困境。",
+    "motifIds": ["motif-imitation", "motif-art", "motif-night", "motif-loss"]
+  }
+]
