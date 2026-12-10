@@ -2,7 +2,7 @@
 //   桌面：左栏书简队列 / 中栏原稿纸 + 关联考据 / 右栏可折叠意象星图（lg 以下以意象胶囊条代替）。
 //   手机（< md）：顶部「原稿阅读 / 书简目录」单屏切换 + 横向意象胶囊条，原稿纸底部附上一封 / 下一封翻页条。
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Mail, Network, PanelRightClose } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Network, PanelRightClose } from 'lucide-react'
 import { ActFilterBar, EnvelopeList } from '../../components/nininshou/EnvelopeList'
 import { CitationCard } from '../../components/nininshou/CitationCard'
 import { ManuscriptPaper } from '../../components/nininshou/ManuscriptPaper'
@@ -27,9 +27,9 @@ function DesktopLetters() {
           : 'lg:grid-cols-[276px_minmax(0,1fr)_44px] xl:grid-cols-[300px_minmax(0,1fr)_44px]'
       }`}
     >
-      <aside data-envelope-scroller className="mailbox rounded-md md:sticky md:top-4 md:max-h-[calc(100dvh-140px)] md:overflow-y-auto">
-        <MailboxHeader />
-        <div className="mx-2 mb-2 rounded-[3px] bg-black/20 p-2.5 shadow-[inset_0_3px_8px_rgb(0_0_0/0.4)]">
+      <aside data-envelope-scroller className="linen-panel md:sticky md:top-4 md:max-h-[calc(100dvh-140px)] md:overflow-y-auto">
+        <CatalogHeader />
+        <div className="px-4 pb-5 pt-3">
           <EnvelopeList />
         </div>
       </aside>
@@ -41,18 +41,16 @@ function DesktopLetters() {
   )
 }
 
-/** 木信箱的檐板：投信口 + 幕次筛选 */
-function MailboxHeader() {
+/** 書簡・封筒目錄：简洁标题 + 极简幕次标签 */
+function CatalogHeader() {
   return (
-    <div className="sticky top-0 z-10 px-3.5 pb-2.5 pt-3.5 mailbox">
-      <p className="flex items-center gap-1.5 font-serif text-[15px] text-[#f3e9d6]">
-        <Mail className="size-4 text-[var(--brass-hi)]" /> 茶封筒目次
-        <span className="ml-auto text-[11px] text-[#f3e9d6]/60">{nininLetters.length} 封往来</span>
+    <div className="sticky top-0 z-10 rounded-t-[6px] bg-[inherit] px-4 pb-2.5 pt-3.5 backdrop-blur-md">
+      <p className="flex items-baseline gap-2 font-serif text-[17px] font-semibold tracking-wide text-foam">
+        書簡・封筒目錄
+        <span className="ml-auto text-[11px] font-normal text-mist">{nininLetters.length} 封往来</span>
       </p>
-      {/* 投信口 */}
-      <div aria-hidden className="mx-auto mt-2 h-1.5 w-2/3 rounded-full bg-black/55 shadow-[0_1px_0_rgb(255_255_255/0.15)]" />
-      <div className="mt-2.5">
-        <ActFilterBar onWood />
+      <div className="mt-2 border-b border-veil/[0.07] pb-2">
+        <ActFilterBar />
       </div>
     </div>
   )
@@ -82,10 +80,10 @@ function ReadingColumn({ footer }: { footer?: React.ReactNode }) {
       </AnimatePresence>
 
       {inters.length > 0 && (
-        <section aria-label="引用与文学解题">
+        <section aria-label="引用の交点・文学解题">
           <h3 className="mb-1 flex flex-wrap items-baseline gap-x-2 font-serif text-[15px] text-foam">
-            引用与文学解题
-            <span className="text-xs text-mist">本封书简曲目涉及的文学引用与互文 · {inters.length} 张借阅卡</span>
+            引用の交点・文学解题
+            <span className="text-xs text-mist">本封书简曲目涉及的文学引用与互文 · {inters.length} 张</span>
           </h3>
           <div className="grid items-start gap-x-5 gap-y-4 xl:grid-cols-2">
             {inters.map((i, n) => (
@@ -162,9 +160,9 @@ function MobileLetters() {
       {pane === 'read' ? (
         <ReadingColumn footer={<PageTurner />} />
       ) : (
-        <div className="mailbox overflow-hidden rounded-md">
-          <MailboxHeader />
-          <div className="mx-2 mb-2 rounded-[3px] bg-black/20 p-2.5 shadow-[inset_0_3px_8px_rgb(0_0_0/0.4)]">
+        <div className="linen-panel">
+          <CatalogHeader />
+          <div className="px-3 pb-4 pt-3">
           <EnvelopeList
             onOpen={() => {
               setPane('read')

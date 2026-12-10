@@ -35,7 +35,8 @@ export function NininArc() {
   return (
     <div className="flex min-h-full flex-1 flex-col lg:h-full" style={{ '--arc-accent': 'var(--color-accent)' } as React.CSSProperties}>
       <NininTopNav extra={<NininTourButton />} />
-      <main className="mx-auto w-full max-w-[1920px] flex-1 px-4 py-4 lg:min-h-0 lg:overflow-y-auto lg:px-8 lg:py-6">
+      {/* lg 以上两侧让出胡桃木桌沿（--desk-gutter），内容落在中间的亚麻衬纸上 */}
+      <main className="mx-auto w-full max-w-[1920px] flex-1 px-4 py-4 lg:min-h-0 lg:overflow-y-auto lg:px-[calc(var(--desk-gutter)+24px)] lg:py-6">
         <AnimatePresence mode="wait">
           <motion.div key={view} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
             {view === 'letters' && <LettersView />}

@@ -1,19 +1,18 @@
-// Part 5 最具辨识度的阅读器：从茶封筒里抽出的日式 400 字原稿纸 + 先生の朱筆添削开关。
-//   稿纸：20×20 方格、纸张褶皱、右侧衬着抽出的茶封筒与第二张信签，黄铜回形针夹在天头。
-//   少年诗稿层（默认）：信件标题、诗稿摘录、来信摘要。
-//   朱筆添削层（开关打开后浮现）：原句上手绘的丸印 / 波浪下划线（framer-motion 描线）、
-//     边栏手写批语与指引红线、「添削」「先生」朱砂印章、「先生の回信」信笺。
-//   底部：拟物磁带播放条（本封书简曲目）、前后呼应、跨篇章回响传送门。
+// Part 5 阅读器「原稿用紙と手紙」：木桌上一张刚摊开的对折原稿纸。
+//   左页：少年の詩稿（标题、摘录、来信摘要）。
+//   右页：先生の頁 —— 打开「先生の朱筆添削」后，朱红批语与回信直接写在格线上，落款盖「添削」「先生」两枚方印；
+//     左页里能定位到的原句被手绘圈注 / 波浪线标出，一条朱红曲线跨过中缝指向右页对应的批语。
+//   稿纸右后方（xl 以上）：斜插的茶封筒、手写信笺边角、黄铜回形针（均不接收鼠标）。
+//   稿纸下方：复古米白曲目胶囊、前后呼应、跨篇章回响传送门。
 import { AnimatePresence, motion } from 'framer-motion'
-import { Mail, Pause, Play, SkipForward } from 'lucide-react'
-import { Fragment, type ReactNode } from 'react'
+import { Mail, Pause, Play } from 'lucide-react'
+import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { NININ_ACT_LABEL, nininLetterById, nininSongById } from '../../data'
 import { playNininSong, useNininActiveSongId, useNininPlaying, useNininStore } from '../../store/useNininStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
 import type { Correspondence, RedPenNote } from '../../types'
 import { CrossArcPortal } from './CrossArcPortal'
 import { kanjiNo, POSTMARK_ISSUER } from './EnvelopeList'
-import { PERSPECTIVE_META } from './meta'
 
 const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨']
 const DRAW = { duration: 0.7, ease: [0.65, 0, 0.35, 1] as const }
@@ -60,7 +59,7 @@ export function RedPenToggle({ compact = false }: { compact?: boolean }) {
 function InkMark({ idx, children }: { idx: number; children: ReactNode }) {
   const circle = idx % 2 === 0
   return (
-    <span className="relative inline-block whitespace-nowrap">
+    <span data-mark={idx} className="relative inline-block whitespace-nowrap">
       {children}
       <sup className="redpen-hand ml-0.5 text-[0.7em]">{CIRCLED[idx]}</sup>
       <svg aria-hidden className="pointer-events-none absolute overflow-visible" style={
@@ -125,8 +124,7 @@ function Seal({ text, delay, className = '' }: { text: string; delay: number; cl
     </motion.span>
   )
 }
-
-// ———————— 原稿纸 ————————
+// ———————— 原稿用紙と手紙 ————————
 
 export function ManuscriptPaper({ letter, footer }: { letter: Correspondence; footer?: ReactNode }) {
   const redPen = useNininStore((s) => s.redPen)
@@ -134,285 +132,296 @@ export function ManuscriptPaper({ letter, footer }: { letter: Correspondence; fo
   const notes = sensei.redPenNotes
   const summary = markPhrases(boy.summaryZh, notes, redPen)
   const excerptZh = boy.excerptZh ? markPhrases(boy.excerptZh, notes, redPen) : null
+  const found = new Set([...summary.found, ...(excerptZh?.found ?? [])])
   const act = NININ_ACT_LABEL[letter.act]
+  const paperRef = useRef<HTMLElement>(null)
 
   return (
-    <div className="relative md:pr-5">
-      {/* 衬底：抽出的茶封筒 + 第二张信签（只在 md 以上露出右缘） */}
-      <div aria-hidden className="kraft paper-crease absolute bottom-6 right-0 top-10 w-1/2 rotate-[1.6deg] rounded-[3px] shadow-[0_18px_30px_-16px_var(--kraft-shadow)] max-md:hidden">
-        <span className="absolute right-2 top-3 font-serif text-[10px] tracking-[0.3em] text-[var(--kraft-ink)]/70 [writing-mode:vertical-rl]">
-          封筒{kanjiNo(letter.order)} · {POSTMARK_ISSUER}
-        </span>
-      </div>
-      <div aria-hidden className="genko-paper absolute bottom-3 right-2.5 top-5 w-1/2 rotate-[0.8deg] max-md:hidden" />
+    <section className="linen-panel" aria-labelledby={`${letter.id}-title`}>
+      {/* 极简顶栏 */}
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-veil/[0.07] px-5 py-3 max-md:px-4">
+        <h2 className="font-serif text-[17px] font-semibold tracking-wide text-foam">原稿用紙と手紙</h2>
+        <div className="ml-auto">
+          <RedPenToggle />
+        </div>
+      </header>
 
-      <article className="genko-paper paper-crease relative" aria-labelledby={`${letter.id}-title`}>
-        <PaperClip />
+      {/* 稿纸台：xl 以上右后方斜插茶封筒、信笺边角与回形针 */}
+      <div className="relative px-5 pb-3 pt-5 max-md:px-3 max-md:pt-4 xl:pr-[124px]">
+        <DeskProps order={letter.order} />
 
-        {/* 稿纸天头：邮戳 · 封筒标签 / 朱筆开关 */}
-        {/* 右侧留出回形针的位置，开关不被压住 */}
-        <header className="relative flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--genko-frame)] py-3 pl-5 pr-12 max-md:pl-4 max-md:pr-10">
-          <Postmark order={letter.order} />
-          <div className="min-w-0">
-            <p className="ink-hand text-[17px] leading-tight text-[var(--ink-blue)]">
-              封筒{kanjiNo(letter.order)}
-              <span className="mx-1.5 text-mist">|</span>
-              {letter.envelopeLabel.replace(/^封筒 \d+ · /, '')}
-            </p>
-            <p className="mt-0.5 text-[11px] text-mist">
-              {letter.postmarkLabel} · 第 {act.no} 幕 {act.zh}
-            </p>
-          </div>
-          <div className="ml-auto max-sm:ml-0 max-sm:w-full">
-            <RedPenToggle />
-          </div>
-        </header>
+        <article ref={paperRef} className="genko-paper paper-crease relative z-[1] !rounded-[2px] px-7 py-7 max-md:px-4 max-md:py-5">
+          {/* 稿纸外框 */}
+          <span aria-hidden className="pointer-events-none absolute inset-[12px] border border-[var(--genko-frame)] max-md:inset-[8px]" />
+          {/* 中央纵向对折阴影（双页时） */}
+          <span aria-hidden className="paper-fold pointer-events-none absolute inset-y-0 left-1/2 w-24 -translate-x-1/2 max-xl:hidden" />
+          <span aria-hidden className="pointer-events-none absolute right-7 top-4 font-serif text-[10px] tracking-[0.25em] text-[var(--inkgreen)]/55 max-md:hidden">
+            （20×20）
+          </span>
 
-        <div className={`relative grid gap-x-6 px-5 pb-5 pt-5 max-md:px-4 ${redPen ? 'xl:grid-cols-[minmax(0,1fr)_260px]' : ''}`}>
-          {/* 少年诗稿层 */}
-          <div className="min-w-0">
-            <p className="text-[11px] tracking-[0.2em] text-[var(--inkgreen)]">少年の詩稿 · 来信</p>
-            <h2 id={`${letter.id}-title`} className="mt-1 font-serif text-[22px] font-semibold leading-snug text-[var(--ink-blue)] max-md:text-xl">
-              {letter.titleZh}
-            </h2>
-            <p lang="ja" className="mt-0.5 font-serif text-sm text-mist">
-              {letter.titleJa}
-            </p>
+          <div className="relative grid gap-y-6 xl:grid-cols-2 xl:gap-x-20">
+            {/* 左页：少年の詩稿 */}
+            <div className="min-w-0">
+              <p className="flex flex-wrap items-center gap-x-2 text-[11px] text-mist">
+                <MiniPostmark order={letter.order} />
+                <span className="ink-hand text-[14px] text-[var(--ink-blue)]">
+                  封筒{kanjiNo(letter.order)}
+                  <span className="mx-1 opacity-50">|</span>
+                  {letter.envelopeLabel.replace(/^封筒 \d+ · /, '')}
+                </span>
+                <span>
+                  {letter.postmarkLabel} · 第 {act.no} 幕
+                </span>
+              </p>
+              <h3 id={`${letter.id}-title`} className="mt-3 font-serif text-[22px] font-semibold leading-[1.35] text-[var(--ink-blue)] max-md:text-xl">
+                {letter.titleZh}
+              </h3>
+              <p lang="ja" className="mt-0.5 font-serif text-[13px] text-mist">
+                {letter.titleJa} · <span className="text-[var(--inkgreen)]">少年の詩稿</span>
+              </p>
 
-            {(boy.excerptJa || boy.excerptZh) && (
-              <blockquote className="mt-4 border-l-2 border-[var(--inkgreen)]/50 pl-3 font-serif text-[15px] leading-loose text-[var(--ink-blue)]">
-                {boy.excerptJa && <p lang="ja">{boy.excerptJa}</p>}
-                {excerptZh && <p className="opacity-80">{excerptZh.nodes}</p>}
-              </blockquote>
-            )}
+              {(boy.excerptJa || boy.excerptZh) && (
+                <blockquote className="mt-4 border-l-2 border-[var(--inkgreen)]/50 pl-3 font-serif text-[15px] leading-[26px] text-[var(--ink-blue)]">
+                  {boy.excerptJa && <p lang="ja">{boy.excerptJa}</p>}
+                  {excerptZh && <p className="opacity-80">{excerptZh.nodes}</p>}
+                </blockquote>
+              )}
 
-            {/* 正文行距对齐稿纸方格（26px），像真的写在格子里 */}
-            <p className="mt-4 font-serif text-[15px] leading-[26px] tracking-[0.04em] text-[var(--ink-blue)] max-md:text-[14.5px] max-md:leading-[22px]">
-              {summary.nodes}
-            </p>
-          </div>
+              {/* 行距对齐稿纸方格（26px / 手机 22px） */}
+              <p className="mt-4 font-serif text-[15px] leading-[26px] tracking-[0.04em] text-[var(--ink-blue)] max-md:text-[14.5px] max-md:leading-[22px]">
+                {summary.nodes}
+              </p>
+            </div>
 
-          {/* 朱筆添削层：宽屏在稿纸右侧边栏，其余在正文下方 */}
-          <AnimatePresence initial={false}>
-            {redPen && (
-              <motion.aside
-                key="redpen"
-                aria-label="先生の朱筆批注"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="relative min-w-0 overflow-hidden max-xl:mt-5"
-              >
-                <div className="relative xl:pl-5">
-                  {/* 边栏朱线 */}
-                  <motion.span
-                    aria-hidden
-                    className="absolute left-0 top-0 w-px origin-top bg-[var(--redpen)]/45 max-xl:hidden"
-                    style={{ height: '100%' }}
-                    initial={{ scaleY: 0 }}
-                    animate={{ scaleY: 1 }}
-                    transition={{ duration: 0.6 }}
-                  />
-                  <div className="flex items-center gap-2">
-                    <p className="redpen-hand text-[14px] tracking-[0.18em]">先生の添削</p>
-                    <Seal text="添削" delay={0.35} className="ml-auto size-9 text-[12px] [writing-mode:vertical-rl]" />
-                  </div>
-                  <ol className="mt-2 space-y-3.5">
-                    {notes.map((n, i) => {
-                      const inText = summary.found.has(i) || excerptZh?.found.has(i)
-                      return (
+            {/* 右页：先生の頁（朱筆添削 + 回信，直接写在格线上） */}
+            <div className="relative min-w-0 max-xl:border-t max-xl:border-dashed max-xl:border-[var(--genko-frame)] max-xl:pt-5">
+              <AnimatePresence mode="wait" initial={false}>
+                {redPen ? (
+                  <motion.div key="on" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+                    <p className="redpen-hand text-[14px] tracking-[0.2em]">先生の添削</p>
+                    <ol className="mt-2 space-y-4">
+                      {notes.map((n, i) => (
                         <motion.li
                           key={i}
-                          initial={{ opacity: 0, x: 10 }}
+                          data-note={i}
+                          initial={{ opacity: 0, x: 8 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.25 + i * 0.15, duration: 0.35 }}
-                          className="relative pl-6"
+                          transition={{ delay: 0.3 + i * 0.15, duration: 0.35 }}
                         >
-                          {/* 指引红线：从批语钩回原句 */}
-                          <svg aria-hidden viewBox="0 0 22 30" className="absolute left-0 top-0.5 h-[30px] w-[22px] overflow-visible">
-                            <motion.path
-                              d="M20 4 C 8 2, 2 10, 4 24 M 1 19 L 4 25 L 8 20"
-                              fill="none"
-                              stroke="var(--redpen)"
-                              strokeWidth="1.3"
-                              strokeLinecap="round"
-                              initial={{ pathLength: 0 }}
-                              animate={{ pathLength: 1 }}
-                              transition={{ ...DRAW, delay: 0.3 + i * 0.15 }}
-                            />
-                          </svg>
-                          <span className="font-serif text-[13px] text-[var(--ink-blue)]">
-                            <span className="redpen-hand mr-1">{CIRCLED[i]}</span>
-                            <span className="underline decoration-[var(--redpen)]/60 decoration-wavy underline-offset-4">{n.targetPhrase}</span>
-                          </span>
-                          {!inText && <span className="ml-1 text-[10px] text-mist">（整体批注）</span>}
-                          <p className="redpen-hand mt-1 text-[15.5px] leading-relaxed [text-shadow:0_0_0.4px_currentColor]">“{n.commentZh}”</p>
+                          <p className="flex flex-wrap items-baseline gap-x-1.5 font-serif text-[13px] text-[var(--ink-blue)]/85">
+                            <span className="redpen-hand">{CIRCLED[i]}</span>
+                            <span>{n.targetPhrase}</span>
+                            {!found.has(i) && <span className="redpen-hand text-[11px] opacity-75">· 整体批注</span>}
+                          </p>
+                          <p className="redpen-hand mt-0.5 text-[16px] leading-[26px] [text-shadow:0_0_0.4px_currentColor] max-md:leading-[22px]">“{n.commentZh}”</p>
                         </motion.li>
-                      )
-                    })}
-                  </ol>
-                </div>
-              </motion.aside>
-            )}
-          </AnimatePresence>
+                      ))}
+                    </ol>
 
-          {/* 先生の回信：朱线信笺 + 「先生」印 */}
-          <AnimatePresence initial={false}>
-            {redPen && (
-              <motion.section
-                key="reply"
-                aria-label="先生の回信"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden xl:col-span-2"
-              >
-                <div
-                  className="relative mt-5 rounded-[3px] border border-[var(--redpen)]/35 px-4 py-3 pr-16"
-                  style={{
-                    background:
-                      'repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in oklab, var(--redpen) 16%, transparent) 27px 28px), color-mix(in oklab, var(--redpen) 3.5%, var(--genko-paper))',
-                  }}
-                >
-                  <p className="flex items-center gap-1.5 text-[11px] tracking-[0.2em] text-[var(--redpen)]">
-                    <Mail className="size-3.5" /> 先生の回信
-                  </p>
-                  <p className="mt-1.5 font-serif text-[14.5px] leading-[28px] text-[var(--ink-blue)]/90">{sensei.replySummaryZh}</p>
-                  <Seal text="先生" delay={0.55} className="absolute bottom-3 right-3 size-11 text-[15px] [writing-mode:vertical-rl]" />
-                </div>
-              </motion.section>
-            )}
-          </AnimatePresence>
-        </div>
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 + notes.length * 0.15 }} className="relative mt-6 pr-16 max-md:pr-12">
+                      <p className="flex items-center gap-1.5 text-[11px] tracking-[0.25em] text-[var(--redpen)]">
+                        <Mail className="size-3.5" /> 先生の回信
+                      </p>
+                      <p className="redpen-hand mt-1 text-[15px] leading-[26px] opacity-90 max-md:leading-[22px]">{sensei.replySummaryZh}</p>
+                      {/* 落款：两枚错落的朱砂方印 */}
+                      <Seal text="添削" delay={0.6 + notes.length * 0.15} className="absolute -top-2 right-1 size-10 text-[13px] [writing-mode:vertical-rl] max-md:size-9" />
+                      <Seal text="先生" delay={0.8 + notes.length * 0.15} className="absolute bottom-0 right-9 size-11 text-[15px] [writing-mode:vertical-rl] max-md:right-6 max-md:size-10" />
+                    </motion.div>
+                  </motion.div>
+                ) : (
+                  <motion.div key="off" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex h-full min-h-[180px] flex-col justify-center text-center max-xl:min-h-0 max-xl:py-2">
+                    <p className="redpen-hand text-[15px] opacity-40">先生の頁</p>
+                    <p className="mx-auto mt-2 max-w-[22em] text-[12.5px] leading-[26px] text-mist">
+                      右页尚留白。打开右上角「✒️ 先生の朱筆添削」，先生会在这一页写下批语与回信。
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
 
-        {/* 拟物磁带播放条 */}
-        <div className="px-5 pb-5 max-md:px-4">
-          <CassetteDeck ids={letter.relatedSongIds} />
-        </div>
+          {redPen && <CrossFoldArrows paperRef={paperRef} deps={[letter.id, notes.length]} />}
+        </article>
+      </div>
 
-        {/* 地脚：前后呼应 + 跨篇章回响 + 稿纸版权行 */}
-        <footer className="space-y-3 border-t border-[var(--genko-frame)] px-5 py-4 max-md:px-4">
-          {letter.echoEnvelopeIds.length > 0 && <EchoChips ids={letter.echoEnvelopeIds} />}
-          {letter.crossArcRef && <CrossArcPortal crossRef={letter.crossArcRef} />}
-          {footer}
-          <p aria-hidden className="flex justify-between font-serif text-[10px] tracking-[0.25em] text-[var(--inkgreen)]/60">
-            <span>（20×20）</span>
-            <span>二人称 原稿用紙</span>
-          </p>
-        </footer>
-      </article>
-    </div>
+      {/* 曲目胶囊 + 前后呼应 + 跨篇章回响 */}
+      <div className="space-y-3 px-5 pb-5 pt-2 max-md:px-3">
+        <TrackPills ids={letter.relatedSongIds} />
+        {letter.echoEnvelopeIds.length > 0 && <EchoChips ids={letter.echoEnvelopeIds} />}
+        {letter.crossArcRef && <CrossArcPortal crossRef={letter.crossArcRef} />}
+        {footer}
+      </div>
+    </section>
   )
 }
 
-/** 黄铜回形针：夹在稿纸天头右上角 */
-function PaperClip() {
+// ———————— 跨中缝的朱笔指引线 ————————
+
+type Arrow = { i: number; d: string; head: string }
+
+/** 从左页被圈出的原句，画一条朱红曲线跨过中缝，指向右页对应的批语（仅 xl 双页时） */
+function CrossFoldArrows({ paperRef, deps }: { paperRef: React.RefObject<HTMLElement | null>; deps: unknown[] }) {
+  const [arrows, setArrows] = useState<Arrow[]>([])
+  useLayoutEffect(() => {
+    const paper = paperRef.current
+    if (!paper) return
+    const measure = () => {
+      if (!window.matchMedia('(min-width: 1280px)').matches) return setArrows([])
+      const base = paper.getBoundingClientRect()
+      const out: Arrow[] = []
+      paper.querySelectorAll<HTMLElement>('[data-mark]').forEach((m) => {
+        const i = Number(m.dataset.mark)
+        const note = paper.querySelector<HTMLElement>(`[data-note="${i}"]`)
+        if (!note) return
+        const a = m.getBoundingClientRect()
+        const b = note.getBoundingClientRect()
+        const x1 = a.right - base.left + 6
+        const y1 = a.top - base.top + a.height / 2
+        const x2 = b.left - base.left - 8
+        const y2 = b.top - base.top + 10
+        if (x2 - x1 < 30) return
+        const dx = Math.min(80, (x2 - x1) / 2)
+        out.push({
+          i,
+          d: `M${x1} ${y1} C ${x1 + dx} ${y1 + 18}, ${x2 - dx} ${y2}, ${x2} ${y2}`,
+          head: `M${x2 - 8} ${y2 - 4.5} L ${x2} ${y2} L ${x2 - 8} ${y2 + 4.5}`,
+        })
+      })
+      setArrows(out)
+    }
+    measure()
+    // 稿纸展开 / 批语滑入的动画结束后再量一次
+    const t = window.setTimeout(measure, 750)
+    const ro = new ResizeObserver(measure)
+    ro.observe(paper)
+    return () => {
+      window.clearTimeout(t)
+      ro.disconnect()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
+  if (!arrows.length) return null
   return (
-    <svg aria-hidden viewBox="0 0 24 64" className="pointer-events-none absolute -top-4 right-4 z-10 h-16 w-6 drop-shadow-[0_2px_2px_rgb(0_0_0/0.3)] max-md:right-3 max-md:h-12">
-      <defs>
-        <linearGradient id="brass" x1="0" x2="1">
-          <stop offset="0" stopColor="var(--brass-hi)" />
-          <stop offset=".5" stopColor="var(--brass)" />
-          <stop offset="1" stopColor="var(--brass-hi)" />
-        </linearGradient>
-      </defs>
-      <path d="M8 40 V 10 a 6 6 0 0 1 12 0 V 50 a 8 8 0 0 1 -16 0 V 16" fill="none" stroke="url(#brass)" strokeWidth="2.4" strokeLinecap="round" />
+    <svg aria-hidden className="pointer-events-none absolute inset-0 z-[2] size-full overflow-visible max-xl:hidden">
+      {arrows.map((a, k) => (
+        <g key={a.i} fill="none" stroke="var(--redpen)" strokeLinecap="round" strokeLinejoin="round">
+          <motion.path d={a.d} strokeWidth="1.4" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.85 }} transition={{ ...DRAW, duration: 0.9, delay: 0.35 + k * 0.2 }} />
+          <motion.path d={a.head} strokeWidth="1.4" initial={{ opacity: 0 }} animate={{ opacity: 0.85 }} transition={{ delay: 1.1 + k * 0.2 }} />
+        </g>
+      ))}
     </svg>
   )
 }
 
-/** 圆形邮戳：发行字样 + 封数 */
-function Postmark({ order }: { order: number }) {
+// ———————— 桌面层叠道具 ————————
+
+/** 稿纸右后方：斜插的茶封筒、露出一角的手写信笺、夹在纸缘的细长黄铜回形针（xl 以上，均不接收鼠标） */
+function DeskProps({ order }: { order: number }) {
   return (
-    <span
-      aria-label={`第 ${order} 封`}
-      className="relative grid size-12 shrink-0 -rotate-6 place-items-center rounded-full border-2 border-double border-[var(--redpen)]/75 font-serif text-[var(--redpen)]"
-    >
-      <span className="text-center leading-none">
-        <span className="block text-[7px] tracking-tight opacity-80">{POSTMARK_ISSUER}</span>
-        <span className="text-base font-semibold">{String(order).padStart(2, '0')}</span>
-      </span>
+    <div aria-hidden className="pointer-events-none max-xl:hidden">
+      {/* 手写信笺边角 */}
+      <div className="absolute bottom-[4%] right-[6px] z-0 h-[190px] w-[130px] rotate-[9deg] rounded-[2px] bg-[#f7f1e3] shadow-[0_10px_20px_-12px_rgb(60_40_20/0.5)] [background-image:repeating-linear-gradient(180deg,transparent_0_17px,rgb(120_100_80/0.18)_17px_18px)]">
+        <svg viewBox="0 0 130 190" className="size-full opacity-55">
+          {[30, 48, 66, 84, 102].map((y, i) => (
+            <path key={y} d={`M${62 - (i % 2) * 6} ${y} q 8 -5 16 0 t 16 0 t 16 0 t ${12 - i * 2} 0`} fill="none" stroke="#3a3a46" strokeWidth=".8" />
+          ))}
+        </svg>
+      </div>
+      {/* 斜插的茶封筒（V 形封口 + 绕线纸扣） */}
+      <div className="kraft paper-crease absolute right-[14px] top-[16%] z-0 h-[62%] w-[250px] rotate-[5deg] rounded-[3px] shadow-[0_22px_34px_-18px_var(--kraft-shadow)]">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
+          <path d="M0 0 L 100 0 L 50 38 Z" fill="var(--kraft-deep)" opacity=".9" />
+          <path d="M0 100 L 46 56 M100 100 L 54 56" stroke="rgb(60 40 20 / .25)" strokeWidth=".6" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <svg viewBox="0 0 30 60" className="absolute right-[26%] top-[30%] h-14 w-7">
+          <circle cx="15" cy="12" r="6" fill="var(--kraft-light)" stroke="var(--kraft-ink)" strokeOpacity=".4" />
+          <path d="M15 12 C 4 22, 26 34, 10 58" fill="none" stroke="var(--kraft-ink)" strokeOpacity=".5" strokeWidth="1" />
+        </svg>
+        <span className="absolute bottom-3 right-3 font-serif text-[10px] tracking-[0.3em] text-[var(--kraft-ink)]/60 [writing-mode:vertical-rl]">
+          封筒{kanjiNo(order)} · {POSTMARK_ISSUER}
+        </span>
+      </div>
+      {/* 细长黄铜回形针：夹在稿纸右缘 */}
+      <svg viewBox="0 0 22 78" className="absolute right-[112px] top-[26%] z-[3] h-[78px] w-[22px] rotate-[-62deg] drop-shadow-[0_2px_2px_rgb(0_0_0/0.3)]">
+        <defs>
+          <linearGradient id="clip-metal" x1="0" x2="1">
+            <stop offset="0" stopColor="var(--brass)" />
+            <stop offset=".45" stopColor="var(--brass-hi)" />
+            <stop offset="1" stopColor="var(--brass)" />
+          </linearGradient>
+        </defs>
+        <path d="M7 58 V 12 a 5 5 0 0 1 10 0 V 66 a 7 7 0 0 1 -14 0 V 20" fill="none" stroke="url(#clip-metal)" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    </div>
+  )
+}
+
+/** 左页小邮戳：封数 */
+function MiniPostmark({ order }: { order: number }) {
+  return (
+    <span aria-label={`第 ${order} 封`} className="grid size-7 shrink-0 -rotate-6 place-items-center rounded-full border border-double border-[var(--redpen)]/70 font-serif text-[11px] font-semibold text-[var(--redpen)] [border-width:3px]">
+      {String(order).padStart(2, '0')}
     </span>
   )
 }
 
-// ———————— 拟物磁带播放条 ————————
+// ———————— 曲目胶囊 ————————
 
-function CassetteDeck({ ids }: { ids: string[] }) {
-  const activeId = useNininActiveSongId()
-  const loadedSongId = usePlayerStore((s) => s.loadedSongId)
-  const playing = usePlayerStore((s) => s.playing)
-  const toggle = usePlayerStore((s) => s.toggle)
-  const current = ids.includes(activeId) ? activeId : ids[0]
-  const song = nininSongById.get(current)
-  const spinning = playing && !!loadedSongId && ids.includes(loadedSongId)
-  const curPlaying = useNininPlaying(current)
-  if (!song) return null
-  const next = ids[(ids.indexOf(current) + 1) % ids.length]
+function TrackPills({ ids }: { ids: string[] }) {
   return (
-    <div className="relative flex items-center gap-3 rounded-[10px] border border-black/30 bg-[var(--tape)] p-2.5 pr-3 text-[#e9e2d2] shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_10px_24px_-14px_rgb(0_0_0/0.7)] max-sm:flex-wrap">
-      {/* 卡带窗：两只磁带盘 */}
-      <div className="flex shrink-0 items-center gap-1.5 rounded-md bg-black/45 px-2 py-1.5 shadow-[inset_0_2px_4px_rgb(0_0_0/0.6)]">
-        {[0, 1].map((i) => (
-          <svg key={i} viewBox="0 0 24 24" className={`size-7 ${spinning ? 'reel-spin' : ''}`} aria-hidden>
-            <circle cx="12" cy="12" r="11" fill="#3a2f27" />
-            <circle cx="12" cy="12" r={i === 0 ? 9 : 6.5} fill="#5a4636" />
-            <circle cx="12" cy="12" r="4" fill="#ddd2bd" />
-            {[0, 60, 120, 180, 240, 300].map((a) => (
-              <rect key={a} x="11.3" y="8.6" width="1.4" height="2" fill="#3a2f27" transform={`rotate(${a} 12 12)`} />
-            ))}
-          </svg>
-        ))}
-      </div>
-
-      {/* 卡带标签：手写曲目 */}
-      <div className="min-w-0 flex-1 rounded-[3px] bg-[#f3ead6] px-2.5 py-1 max-sm:order-first max-sm:basis-full text-[#2a2420] shadow-[inset_0_-2px_0_var(--redpen)]">
-        <p className="text-[9px] tracking-[0.3em] text-[#2a2420]/55">SIDE A · 封筒の曲</p>
-        <div className="flex flex-wrap gap-x-3 gap-y-0.5">
-          {ids.map((id) => {
-            const s = nininSongById.get(id)
-            if (!s) return null
-            const on = id === current
-            return (
-              <button
-                key={id}
-                onClick={() => playNininSong(id)}
-                aria-label={`播放 ${s.titleJa}`}
-                className={`ink-hand text-left text-[15px] transition sm:whitespace-nowrap ${on ? 'text-[var(--redpen)]' : 'text-[#2a2420]/70 hover:text-[#2a2420]'}`}
-              >
-                <span lang="ja">
-                  {String(s.trackNumber).padStart(2, '0')}. {s.titleJa}
-                </span>
-                {s.isInstrumental && <span className="ml-1 text-[10px] opacity-60">（Inst.）</span>}
-                {on && <span className="ml-1 text-[10px]" style={{ color: PERSPECTIVE_META[s.perspective].color }}>{PERSPECTIVE_META[s.perspective].zh}</span>}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* 机械按键 */}
-      <div className="flex shrink-0 items-center gap-1.5 max-sm:ml-auto">
-        <button
-          onClick={() => (curPlaying ? void toggle() : playNininSong(current))}
-          aria-label={curPlaying ? '暂停' : `播放 ${song.titleJa}`}
-          className="grid size-9 place-items-center rounded-md border-b-2 border-black/60 bg-gradient-to-b from-[#4a4f58] to-[#30343b] text-[#f3ead6] transition active:translate-y-px active:border-b"
-        >
-          {curPlaying ? <Pause className="size-4" fill="currentColor" /> : <Play className="size-4 translate-x-px" fill="currentColor" />}
-        </button>
-        {ids.length > 1 && (
-          <button
-            onClick={() => playNininSong(next)}
-            aria-label="下一曲"
-            className="grid size-9 place-items-center rounded-md border-b-2 border-black/60 bg-gradient-to-b from-[#4a4f58] to-[#30343b] text-[#f3ead6] transition active:translate-y-px active:border-b"
-          >
-            <SkipForward className="size-4" fill="currentColor" />
-          </button>
-        )}
-      </div>
+    <div className="flex flex-wrap gap-2.5">
+      {ids.map((id) => (
+        <TrackPill key={id} id={id} />
+      ))}
     </div>
+  )
+}
+
+function TrackPill({ id }: { id: string }) {
+  const song = nininSongById.get(id)
+  const activeId = useNininActiveSongId()
+  const playing = useNininPlaying(id)
+  const toggle = usePlayerStore((s) => s.toggle)
+  if (!song) return null
+  const active = activeId === id
+  return (
+    <button
+      onClick={() => (playing ? void toggle() : playNininSong(id))}
+      aria-label={playing ? `暂停 ${song.titleJa}` : `播放 ${song.titleJa}`}
+      aria-pressed={playing}
+      className={`inline-flex items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-3 transition ${
+        playing
+          ? 'border-[var(--redpen)]/45 bg-[var(--card-stock)] shadow-[0_0_0_3px_color-mix(in_oklab,var(--redpen)_10%,transparent),0_6px_18px_-8px_var(--redpen)]'
+          : active
+            ? 'border-veil/25 bg-[var(--card-stock)] shadow-sm'
+            : 'border-veil/12 bg-[var(--card-stock)]/80 hover:border-veil/25 hover:shadow-sm'
+      }`}
+    >
+      <span className="grid size-7 place-items-center rounded-full bg-[var(--ink-blue)] text-[var(--card-stock)]">
+        {playing ? <Pause className="size-3.5" fill="currentColor" /> : <Play className="size-3.5 translate-x-px" fill="currentColor" />}
+      </span>
+      <span lang="ja" className="font-serif text-[15px] text-foam">
+        {String(song.trackNumber).padStart(2, '0')}. {song.titleJa}
+      </span>
+      {song.isInstrumental && <span className="text-[10px] text-mist">Inst.</span>}
+      <MiniCassette spinning={playing} />
+    </button>
+  )
+}
+
+/** 迷你磁带：播放中两只盘芯转动 */
+function MiniCassette({ spinning }: { spinning: boolean }) {
+  return (
+    <svg viewBox="0 0 24 16" className="h-4 w-6 text-mist" aria-hidden>
+      <rect x=".75" y=".75" width="22.5" height="14.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <rect x="4" y="4" width="16" height="6" rx="1" fill="none" stroke="currentColor" strokeWidth=".8" />
+      {[8, 16].map((cx) => (
+        <g key={cx} className={spinning ? 'reel-core reel-spin' : 'reel-core'}>
+          <circle cx={cx} cy="7" r="1.9" fill="none" stroke="currentColor" strokeWidth=".9" />
+          <path d={`M${cx - 1.9} 7 H ${cx + 1.9}`} stroke="currentColor" strokeWidth=".7" />
+        </g>
+      ))}
+    </svg>
   )
 }
 

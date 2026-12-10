@@ -101,6 +101,8 @@ export function AmbientBackdrop({
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-abyss"
       style={light ? { backgroundImage: manuscript ? MANUSCRIPT_DESK : gallery ? GALLERY_WALL : tape ? PAPER_GRADIENT : 'linear-gradient(170deg, #f4f7fa 0%, #f6f7f4 55%, #f8f6f0 100%)' } : undefined}
     >
+      {/* Part 5：桌面端两侧胡桃木书桌 + 中间亚麻衬纸 */}
+      {manuscript && <div className="ninin-desk" />}
       {renderer === 'gradient' && (
         <>
           <Blob color={colors.main} opacity={0.16 * intensity} ease={ease} className="-left-[15%] -top-[25%] h-[70vh] w-[60vw]" />

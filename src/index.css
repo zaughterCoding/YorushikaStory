@@ -185,6 +185,7 @@
  * 语义位：amy = 少年（青墨绿）、elma = 先生（朱砂红）、both = 对答
  */
 :root[data-arc='nininshou'] {
+  --desk-gutter: clamp(20px, 3.2vw, 80px);
   --color-abyss: #faf8f2;
   --color-deep: #fdfcf8;
   --color-tide: #f4efe6;
@@ -203,25 +204,23 @@
   --graph-pill-stroke: rgb(61 107 94 / 0.35);
   --redpen: #c83e37;
   --inkgreen: #3d6b5e;
-  --genko-line: rgb(130 154 141 / 0.12);
+  --genko-line: rgb(143 168 155 / 0.25);
   --genko-frame: rgb(130 154 141 / 0.42);
   --genko-fold: rgb(200 62 55 / 0.22);
-  --genko-paper: #fdfbf5;
+  --genko-paper: #f4efe1;
   --envelope: #efe6d2;
   --envelope-edge: #d9ccb0;
   /* 茶封筒（牛皮纸）× 木制信箱 × 黄铜 */
-  --kraft: #c9a075;
-  --kraft-deep: #b88e62;
-  --kraft-light: #dcbb91;
+  --kraft: #d6b892;
+  --kraft-deep: #c9a77d;
+  --kraft-light: #e3cba8;
   --kraft-ink: #4a3423;
   --kraft-shadow: rgb(92 62 32 / 0.35);
-  --mailbox: #6b4a31;
-  --mailbox-slot: #efe5d3;
   --brass: #b8913f;
   --brass-hi: #ecd28c;
   --ink-blue: #1f2a36;
   --redpen-2: #d44a3f;
-  --card-stock: #f6efdf;
+  --card-stock: #faf6ee;
   --card-rule: rgb(200 62 55 / 0.28);
   --tape: #2a2e35;
 }
@@ -255,8 +254,6 @@
   --kraft-light: #8c6c4a;
   --kraft-ink: #f1e3cc;
   --kraft-shadow: rgb(0 0 0 / 0.55);
-  --mailbox: #2a2019;
-  --mailbox-slot: #171c23;
   --brass: #a8843e;
   --brass-hi: #d9bd78;
   --ink-blue: #e7e2d7;
@@ -401,38 +398,95 @@
       linear-gradient(180deg, var(--kraft-light), var(--kraft) 40%, var(--kraft-deep));
     color: var(--kraft-ink);
   }
-  /* 木制信箱卡槽 */
-  .mailbox {
-    background:
-      repeating-linear-gradient(92deg, rgb(255 255 255 / 0.04) 0 2px, transparent 2px 9px),
-      linear-gradient(180deg, color-mix(in oklab, var(--mailbox) 88%, white), var(--mailbox));
-    box-shadow:
-      inset 0 2px 0 rgb(255 255 255 / 0.12),
-      inset 0 -3px 8px rgb(0 0 0 / 0.35),
-      0 18px 40px -20px rgb(40 24 12 / 0.55);
-  }
   /* 借阅卡：厚卡纸 + 横格 + 左侧朱线 */
   .library-card {
     @apply relative rounded-[3px] text-foam;
     background-color: var(--card-stock);
-    background-image:
-      linear-gradient(90deg, transparent 46px, var(--card-rule) 46px, var(--card-rule) 47px, transparent 47px),
-      repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in oklab, var(--inkgreen) 18%, transparent) 27px 28px);
-    background-position: 0 0, 0 52px;
+    border: 1px solid color-mix(in oklab, var(--kraft-deep) 28%, transparent);
     box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.7) inset,
-      0 14px 30px -18px rgb(31 42 54 / 0.45),
-      0 2px 4px -2px rgb(31 42 54 / 0.15);
-  }
-  @media (max-width: 639px) {
-    .library-card {
-      background-image:
-        linear-gradient(90deg, transparent 40px, var(--card-rule) 40px, var(--card-rule) 41px, transparent 41px),
-        repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in oklab, var(--inkgreen) 18%, transparent) 27px 28px);
-    }
+      0 1px 0 rgb(255 255 255 / 0.8) inset,
+      0 1px 0 rgb(31 42 54 / 0.04),
+      0 4px 0 -2px color-mix(in oklab, var(--card-stock) 92%, black),
+      0 18px 34px -20px rgb(60 40 20 / 0.45);
   }
   [data-theme='dark'] .library-card {
     box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05) inset, 0 18px 36px -18px rgb(0 0 0 / 0.8);
+  }
+  /* 书桌：两侧温润胡桃木，中间一张亚麻米白衬纸（仅 lg 以上；挂在氛围背景层里） */
+  .ninin-desk {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .ninin-desk {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 7px, rgb(0 0 0 / 0.05) 7px 8px, transparent 8px 19px),
+        repeating-linear-gradient(88deg, transparent 0 40px, rgb(40 22 10 / 0.12) 40px 42px, transparent 42px 97px),
+        linear-gradient(90deg, #5a3c28, #7a5438 12%, #6a4630 50%, #7c573a 88%, #563a27);
+    }
+    .ninin-desk::before {
+      content: '';
+      position: absolute;
+      inset: 0 var(--desk-gutter);
+      background:
+        repeating-linear-gradient(0deg, rgb(120 100 70 / 0.025) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgb(120 100 70 / 0.025) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, #fbf8f1, #f6f1e6);
+      box-shadow:
+        -1px 0 0 rgb(255 255 255 / 0.4),
+        0 0 0 1px rgb(60 40 20 / 0.18),
+        0 0 40px rgb(30 18 8 / 0.45),
+        0 0 8px rgb(30 18 8 / 0.25);
+    }
+    [data-theme='dark'] .ninin-desk {
+      background:
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.02) 0 1px, transparent 1px 7px, rgb(0 0 0 / 0.08) 7px 8px, transparent 8px 19px),
+        repeating-linear-gradient(88deg, transparent 0 40px, rgb(0 0 0 / 0.18) 40px 42px, transparent 42px 97px),
+        linear-gradient(90deg, #1c130d, #2b1d14 12%, #24180f 50%, #2c1e14 88%, #1a110b);
+    }
+    [data-theme='dark'] .ninin-desk::before {
+      background:
+        repeating-linear-gradient(0deg, rgb(214 196 168 / 0.015) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, #141920, #10141a);
+      box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), 0 0 50px rgb(0 0 0 / 0.7);
+    }
+  }
+  /* 亚麻米白面板：左栏目次 / 中栏稿纸台（柔和纸张投影，无硬边框） */
+  .linen-panel {
+    @apply relative rounded-[6px];
+    background: linear-gradient(180deg, #fdfbf6, #f9f5ec);
+    box-shadow:
+      0 0 0 1px rgb(120 95 60 / 0.09),
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 12px 32px -18px rgb(70 50 25 / 0.35),
+      0 2px 6px -3px rgb(70 50 25 / 0.12);
+  }
+  [data-theme='dark'] .linen-panel {
+    background: linear-gradient(180deg, #1b2129, #181d24);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05), 0 20px 44px -20px rgb(0 0 0 / 0.85);
+  }
+  /* 对折原稿纸：正中一道纵向折痕阴影（lg 以上双页时） */
+  .paper-fold {
+    background:
+      linear-gradient(90deg, transparent 0, rgb(60 45 25 / 0.06) 44%, rgb(60 45 25 / 0.16) 49.6%, rgb(255 255 255 / 0.55) 50.2%, rgb(60 45 25 / 0.05) 56%, transparent 100%);
+  }
+  [data-theme='dark'] .paper-fold {
+    background: linear-gradient(90deg, transparent 0, rgb(0 0 0 / 0.12) 44%, rgb(0 0 0 / 0.4) 49.6%, rgb(255 255 255 / 0.05) 50.2%, rgb(0 0 0 / 0.1) 56%, transparent 100%);
+  }
+  /* 单色棕褐复古邮票 */
+  .sepia-stamp {
+    background: radial-gradient(circle, transparent 1.1px, #f3ead8 1.3px) -2px -2px / 4px 4px;
+    filter: drop-shadow(0 1px 1px rgb(60 40 20 / 0.3));
+  }
+  [data-theme='dark'] .sepia-stamp {
+    background: radial-gradient(circle, transparent 1.1px, #d9cbb0 1.3px) -2px -2px / 4px 4px;
+  }
+  /* 磁带盘：只转盘芯，不转整个图标 */
+  .reel-core {
+    transform-box: fill-box;
+    transform-origin: center;
   }
   /* 钢笔手写（蓝黑墨水） */
   .ink-hand {
