@@ -2,6 +2,7 @@
 // 与 Part 2~4 的 store 分离；「当前曲目」写回 useArchiveStore.activeSongId，让全局播放器跨篇章共用。
 import { create } from 'zustand'
 import { nininLetterById, nininLetterBySong, nininLetters, nininSongById, nininSongs } from '../data'
+import { nininTourStops } from '../data/arcs/nininshou/tourStops'
 import type { NininAct, NininViewId } from '../types'
 import { useArchiveStore } from './useArchiveStore'
 import { usePlayerStore } from './usePlayerStore'
@@ -13,6 +14,8 @@ export const isNininView = (v: string | undefined): v is NininViewId => !!v && (
 export type NininActFilter = 'all' | NininAct
 /** 手机端「书简与原稿」的单屏切换：原稿阅读 / 书简目录 */
 export type NininMobilePane = 'read' | 'list'
+/** 「引用与互文」筛选：全部 / 文学引用 / 跨篇章回响 / 曲目互文 */
+export type NininQuoteFilter = 'all' | 'literature' | 'cross' | 'echo'
 
 interface NininState {
   view: NininViewId
@@ -27,6 +30,9 @@ interface NininState {
   /** 右栏意象星图（默认收起，保持留白） */
   motifPanelOpen: boolean
   mobilePane: NininMobilePane
+  quoteFilter: NininQuoteFilter
+  /** 拆信导览：当前站序号；null = 未在导览 */
+  tourIndex: number | null
 
   setView: (view: NininViewId) => void
   /** 拆开某封书简：同时把它的第一首曲目设为全局当前曲目 */
@@ -42,6 +48,12 @@ interface NininState {
   hoverMotif: (id: string | null) => void
   setMotifPanelOpen: (open: boolean) => void
   setMobilePane: (pane: NininMobilePane) => void
+  setQuoteFilter: (f: NininQuoteFilter) => void
+  /** 从其他子视图跳回「书简与原稿」并拆开某封书简 */
+  showLetter: (id: string) => void
+  startTour: () => void
+  goTourStop: (index: number) => void
+  endTour: () => void
 }
 
 export const useNininStore = create<NininState>()((set, get) => ({
@@ -53,6 +65,8 @@ export const useNininStore = create<NininState>()((set, get) => ({
   hoveredMotifId: null,
   motifPanelOpen: false,
   mobilePane: 'read',
+  quoteFilter: 'all',
+  tourIndex: null,
 
   setView: (view) => set({ view }),
   openLetter: (id) => {
@@ -84,6 +98,21 @@ export const useNininStore = create<NininState>()((set, get) => ({
   hoverMotif: (hoveredMotifId) => set({ hoveredMotifId }),
   setMotifPanelOpen: (motifPanelOpen) => set({ motifPanelOpen }),
   setMobilePane: (mobilePane) => set({ mobilePane }),
+  setQuoteFilter: (quoteFilter) => set({ quoteFilter }),
+  showLetter: (id) => {
+    set({ view: 'letters', mobilePane: 'read' })
+    get().openLetter(id)
+  },
+  startTour: () => get().goTourStop(0),
+  goTourStop: (index) => {
+    const i = Math.max(0, Math.min(nininTourStops.length - 1, index))
+    const stop = nininTourStops[i]
+    set({ tourIndex: i })
+    // 背后的「书简与原稿」同步拆开本站书简，结束导览后即可接着读
+    get().showLetter(stop.letterId)
+    get().focusSong(stop.songId)
+  },
+  endTour: () => set({ tourIndex: null }),
 }))
 
 /** 意象聚焦：悬停优先于选中 */
