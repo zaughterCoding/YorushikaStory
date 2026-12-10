@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // 数据体检脚本：检查 src/data 下 5 个 JSON 的语法、ID 唯一性、跨文件引用与双向一致性。
 // 用法：node scripts/validate-data.mjs   （有 error 时以退出码 1 结束，可接入 CI）
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
 const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data')
+const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public')
 const errors = []
 const warnings = []
 let infos = []
@@ -78,6 +79,7 @@ for (const s of songs) {
 const noBvid = songs.filter((s) => !s.bilibiliBvid)
 infos = [
   `bilibiliBvid 覆盖：${songs.length - noBvid.length}/${songs.length}，其余 ${noBvid.length} 首将回退为「B 站搜索」按钮`,
+  `实景图覆盖：${locations.filter((l) => l.photo).length}/${locations.length}，其余显示「复古空白明信片」`,
 ]
 
 // ---------- locations ----------
@@ -87,6 +89,20 @@ for (const l of locations) {
   if (typeof l.lat !== 'number' || typeof l.lng !== 'number') err(`[locations.json] ${l.id} 坐标非数字`)
   else if (l.lat < 55 || l.lat > 69.5 || l.lng < 10.5 || l.lng > 24.5) warn(`[locations.json] ${l.id} 坐标 (${l.lat}, ${l.lng}) 超出瑞典范围`)
   for (const p of l.visitedBy ?? []) enumCheck('locations.json', l.id, 'visitedBy', p, ['amy', 'elma'])
+  if (l.photo != null) {
+    const p = l.photo
+    const F = 'locations.json'
+    if (typeof p.url !== 'string' || !/^images\/locations\/[\w-]+\.webp$/.test(p.url))
+      err(`[${F}] ${l.id}.photo.url 应为 images/locations/<id>.webp 形式的本地相对路径（禁止外链），实际为 ${JSON.stringify(p.url)}`)
+    else {
+      const file = join(PUBLIC_DIR, p.url)
+      if (!existsSync(file)) err(`[${F}] ${l.id}.photo.url → public/${p.url} 文件不存在`)
+      else if (statSync(file).size > 160 * 1024) warn(`[${F}] ${l.id} 实景图 ${(statSync(file).size / 1024).toFixed(0)}KB，超过 150KB 目标`)
+    }
+    if (!p.credit) err(`[${F}] ${l.id}.photo 缺少 credit 署名`)
+    if (!/^(CC0|Public Domain|CC BY(-SA)? \d(\.\d)?)$/.test(p.license ?? ''))
+      err(`[${F}] ${l.id}.photo.license = ${JSON.stringify(p.license)} 不是允许的自由协议`)
+  }
   for (const id of l.relatedSongIds ?? []) {
     ref('locations.json', l.id, 'relatedSongIds', id, songMap, 'songs.json')
     const s = songMap.get(id)

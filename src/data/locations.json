@@ -21,7 +21,14 @@
       "song-elma-02",
       "song-elma-14"
     ],
-    "photoHintZh": "狭窄倾斜的赭黄色北欧老城石板巷，两侧是中世纪建筑外墙与远处的教堂尖顶"
+    "photoHintZh": "狭窄倾斜的赭黄色北欧老城石板巷，两侧是中世纪建筑外墙与远处的教堂尖顶",
+    "photo": {
+      "url": "images/locations/loc-stockholm-gamla-stan.webp",
+      "captionZh": "老城石板窄巷",
+      "credit": "Photo by Leonhard Lenz / Wikimedia Commons",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tyska_Skolgr%C3%A4nd_Stockholm_2022-09-20_01.jpg"
+    }
   },
   {
     "id": "loc-stockholm-jarnpojken",
@@ -35,7 +42,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "藏于斯德哥尔摩老城芬兰教堂后院的袖珍铁雕，又名“仰望月亮的小男孩”，在艾米的照片与书信中被赋予仰望月光的孤独意象，艾尔玛也曾循迹到此驻足。",
     "relatedSongIds": ["song-daka-03", "song-elma-11"],
-    "photoHintZh": "仅高15厘米、抱膝仰望夜空的黑色铁制小男孩雕像，常被路人围上迷你围巾与硬币"
+    "photoHintZh": "仅高15厘米、抱膝仰望夜空的黑色铁制小男孩雕像，常被路人围上迷你围巾与硬币",
+    "photo": {
+      "url": "images/locations/loc-stockholm-jarnpojken.webp",
+      "captionZh": "仰望月亮的铁男孩",
+      "credit": "Photo by Андрей Груздев / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:J%C3%A4rnpojken_-_Mini-Statue_-_panoramio.jpg"
+    }
   },
   {
     "id": "loc-stockholm-st-george",
@@ -49,7 +63,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "位于斯德哥尔摩老城 Köpmanbrinken 广场的青铜雕像，出现在限定版随附照片中，冷峻的雕塑剪影呼应了艾米对“艺术与赝品”的自我拷问以及艾尔玛在夜色中的追忆。",
     "relatedSongIds": ["song-daka-09", "song-elma-11"],
-    "photoHintZh": "老城石砖广场高台上的骑士屠龙青铜群像，背景是错落的暖色调北欧老屋"
+    "photoHintZh": "老城石砖广场高台上的骑士屠龙青铜群像，背景是错落的暖色调北欧老屋",
+    "photo": {
+      "url": "images/locations/loc-stockholm-st-george.webp",
+      "captionZh": "商人坡上的圣乔治屠龙像",
+      "credit": "Photo by Otter / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stockholm_-_K%C3%B6pmanbrinken_-statue_of_St_George_and_the_dragon_(replica_from_1912_by_Alfred_Ohlson)_20211019.jpg"
+    }
   },
   {
     "id": "loc-visby-ringmuren",
@@ -71,7 +92,14 @@
       "song-elma-07",
       "song-elma-12"
     ],
-    "photoHintZh": "绵延的灰白色石灰岩城墙与中世纪塔楼，墙根盛开野花与玫瑰，远处可见湛蓝海岸"
+    "photoHintZh": "绵延的灰白色石灰岩城墙与中世纪塔楼，墙根盛开野花与玫瑰，远处可见湛蓝海岸",
+    "photo": {
+      "url": "images/locations/loc-visby-ringmuren.webp",
+      "captionZh": "维斯比石灰岩城墙",
+      "credit": "Photo by Arild Vågen / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Visby_ringmur_September_2020_08.jpg"
+    }
   },
   {
     "id": "loc-visby-botaniska",
@@ -85,7 +113,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "紧邻海岸与城墙的静谧植物园，内有圣奥洛夫教堂遗址与繁茂花木。艾米曾在此沉淀诗句，艾尔玛亦在傍晚花影与海风止息之际留下温柔的日记篇章。",
     "relatedSongIds": ["song-daka-04", "song-daka-08", "song-elma-03"],
-    "photoHintZh": "爬满常春藤的古老石拱遗迹、盛放的夏日花丛与透过树影洒下的北欧阳光"
+    "photoHintZh": "爬满常春藤的古老石拱遗迹、盛放的夏日花丛与透过树影洒下的北欧阳光",
+    "photo": {
+      "url": "images/locations/loc-visby-botaniska.webp",
+      "captionZh": "植物园里的圣奥洛夫遗址",
+      "credit": "Photo by AleWi / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botaniska_tr%C3%A4dg%C3%A5rden,_Visby_-_20250918_-_09.jpg"
+    }
   },
   {
     "id": "loc-visby-st-karin",
@@ -99,7 +134,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "维斯比老城中心标志性的露天哥特式石拱废墟，周边环绕露天咖啡馆。雨后反光的石板广场与咖啡香气直接关联《写诗人与咖啡》《六月描绘雨后的街道》与《雨与卡布奇诺》。",
     "relatedSongIds": ["song-daka-04", "song-daka-07", "song-elma-04"],
-    "photoHintZh": "直指天空的无顶哥特式高耸石拱残垣，广场周边排列着木质桌椅与咖啡馆遮阳伞"
+    "photoHintZh": "直指天空的无顶哥特式高耸石拱残垣，广场周边排列着木质桌椅与咖啡馆遮阳伞",
+    "photo": {
+      "url": "images/locations/loc-visby-st-karin.webp",
+      "captionZh": "圣卡琳教堂无顶石拱",
+      "credit": "Photo by AleWi / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karins_kyrkoruin,_Visby,_20230625_-_10.jpg"
+    }
   },
   {
     "id": "loc-visby-almedalen-coast",
@@ -113,7 +155,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "官方明确记载的《7/13》现场录音地——艾米坐在阿尔梅达伦以北海岸树荫长椅上录下海风与吉他声；艾尔玛后来也沿着这条海滨步道走向属于自己的告别与回响。",
     "relatedSongIds": ["song-daka-05", "song-elma-03", "song-elma-12"],
-    "photoHintZh": "紧贴波罗的海的碎石海滩步道、树荫下的木质长椅与开阔的夏末海平线"
+    "photoHintZh": "紧贴波罗的海的碎石海滩步道、树荫下的木质长椅与开阔的夏末海平线",
+    "photo": {
+      "url": "images/locations/loc-visby-almedalen-coast.webp",
+      "captionZh": "阿尔梅达伦海岸",
+      "credit": "Photo by Arild Vågen / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Almedalen_July_2019.jpg"
+    }
   },
   {
     "id": "loc-visby-windmill",
@@ -127,7 +176,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "矗立在维斯比城墙南侧草坡上的木质风车，出现在限定版相片集中。孤独旋转的风车意象呼应了双专中《起舞吧》与《神明之舞》带点荒诞与宿命感的狂想。",
     "relatedSongIds": ["song-daka-06", "song-elma-06"],
-    "photoHintZh": "矗立在低矮城墙与青草坡上的深褐色传统北欧木结构风车"
+    "photoHintZh": "矗立在低矮城墙与青草坡上的深褐色传统北欧木结构风车",
+    "photo": {
+      "url": "images/locations/loc-visby-windmill.webp",
+      "captionZh": "城墙外的木风车",
+      "credit": "Photo by Bene Riobó / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mu%C3%AD%C3%B1o_Pl%C3%A5gan.jpg"
+    }
   },
   {
     "id": "loc-visby-hogklint",
@@ -146,7 +202,14 @@
       "song-elma-09",
       "song-elma-13"
     ],
-    "photoHintZh": "近50米高的灰白色垂直石灰岩断崖，下方是深蓝澄澈的波罗的海浪花"
+    "photoHintZh": "近50米高的灰白色垂直石灰岩断崖，下方是深蓝澄澈的波罗的海浪花",
+    "photo": {
+      "url": "images/locations/loc-visby-hogklint.webp",
+      "captionZh": "霍格克林特海崖",
+      "credit": "Photo by ArildV / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:H%C3%B6gklint_September_2020_01.jpg"
+    }
   },
   {
     "id": "loc-gotland-rute-church",
@@ -160,7 +223,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "哥特兰岛北部被树林环抱的中世纪乡村石砌教堂，被公认为纯音乐《森の教会》的取景与灵感原型。静谧肃穆的氛围承载了艾米对艾尔玛的托付以及艾尔玛的无声哀悼。",
     "relatedSongIds": ["song-daka-12", "song-elma-10"],
-    "photoHintZh": "掩映在茂密绿林与石矮墙之间的白色中世纪尖顶石砌小教堂"
+    "photoHintZh": "掩映在茂密绿林与石矮墙之间的白色中世纪尖顶石砌小教堂",
+    "photo": {
+      "url": "images/locations/loc-gotland-rute-church.webp",
+      "captionZh": "林间的鲁特教堂",
+      "credit": "Photo by Arild Vågen / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rute_kyrka_July_2019_04.jpg"
+    }
   },
   {
     "id": "loc-faro-langhammars",
@@ -174,7 +244,14 @@
     "visitedBy": ["elma"],
     "significanceZh": "位于哥特兰岛北端法罗岛的荒凉海岸，遍布风化千万年的巨型石灰岩海蚀柱（Rauk）。艾尔玛日记随附照片定格了这片苍凉地貌，与《心中空了一洞》的空旷绝望高度契合。",
     "relatedSongIds": ["song-elma-09", "song-elma-13"],
-    "photoHintZh": "灰白色砾石滩上孤立矗立的奇形巨型石灰岩海蚀柱与冷冽海天一线"
+    "photoHintZh": "灰白色砾石滩上孤立矗立的奇形巨型石灰岩海蚀柱与冷冽海天一线",
+    "photo": {
+      "url": "images/locations/loc-faro-langhammars.webp",
+      "captionZh": "法罗岛海蚀柱群",
+      "credit": "Photo by ArildV / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Langhammars_July_2025_01.jpg"
+    }
   },
   {
     "id": "loc-lund-allhelgonakyrkan",
@@ -188,7 +265,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "官方明确记载的《5/6》录音地。5月6日艾米在隆德突遇大雨，躲在诸圣教堂红砖门廊下听着雨声录下吉他与书信思绪，成为艾米旅途叙事的关键时空坐标。",
     "relatedSongIds": ["song-daka-07", "song-daka-10"],
-    "photoHintZh": "高耸的新哥特式红砖尖顶教堂与可以遮风避雨的厚重石拱门廊"
+    "photoHintZh": "高耸的新哥特式红砖尖顶教堂与可以遮风避雨的厚重石拱门廊",
+    "photo": {
+      "url": "images/locations/loc-lund-allhelgonakyrkan.webp",
+      "captionZh": "诸圣教堂红砖尖塔",
+      "credit": "Photo by Jens Hunt / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Allhelgonakyrkan_-_Lund.jpg"
+    }
   },
   {
     "id": "loc-lund-cathedral",
@@ -202,7 +286,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "北欧最古老的罗曼式石造大教堂之一，内部藏有著名的中世纪天文钟。教堂庄严的时间机械与宗教氛围呼应了《夜色弥漫》与《神明之舞》中对时间、信仰与命运的凝视。",
     "relatedSongIds": ["song-daka-09", "song-elma-06"],
-    "photoHintZh": "双塔耸立的灰褐色砂岩大教堂外立面，以及教堂内部金碧辉煌的机械天文钟"
+    "photoHintZh": "双塔耸立的灰褐色砂岩大教堂外立面，以及教堂内部金碧辉煌的机械天文钟",
+    "photo": {
+      "url": "images/locations/loc-lund-cathedral.webp",
+      "captionZh": "隆德大教堂双塔",
+      "credit": "Photo by Chris06 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exterior_of_Lunds_domkyrka_(02).jpg"
+    }
   },
   {
     "id": "loc-lund-kiliansgatan",
@@ -216,7 +307,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "紧邻隆德大教堂南侧的经典鹅卵石老街，色彩柔和的低矮木构砖房多次出现在艾尔玛日记与《行走》巡礼考据中，见证了她一步步重合艾米足迹的独行时光。",
     "relatedSongIds": ["song-daka-11", "song-elma-08", "song-elma-14"],
-    "photoHintZh": "铺满鹅卵石的宁静窄街、粉黄与砖红色的北欧传统低矮排屋"
+    "photoHintZh": "铺满鹅卵石的宁静窄街、粉黄与砖红色的北欧传统低矮排屋",
+    "photo": {
+      "url": "images/locations/loc-lund-kiliansgatan.webp",
+      "captionZh": "隆德鹅卵石老街",
+      "credit": "Photo by Rickard Törnblad / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kiliansgatan,_Lund,_Scania,_Sweden_-_May_2016.jpg"
+    }
   },
   {
     "id": "loc-lund-bantorget",
@@ -230,7 +328,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "毗邻隆德中央火车站的林荫广场与老式旅馆街区，是旅人进出隆德的交通枢纽，也是艾尔玛日记考据中收束旅程、在《鹦鹉螺》余韵里向过去挥手告别的重要节点。",
     "relatedSongIds": ["song-elma-14"],
-    "photoHintZh": "绿树成荫的复古广场、典雅的欧式酒店外墙与不远处的火车站钟楼"
+    "photoHintZh": "绿树成荫的复古广场、典雅的欧式酒店外墙与不远处的火车站钟楼",
+    "photo": {
+      "url": "images/locations/loc-lund-bantorget.webp",
+      "captionZh": "车站前的班托格广场",
+      "credit": "Photo by Grillo / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bantorget_Lund_1.JPG"
+    }
   },
   {
     "id": "loc-jonkoping-lake-vattern",
@@ -244,7 +349,14 @@
     "visitedBy": ["elma"],
     "significanceZh": "瑞典第二大湖韦特恩湖南岸的延雪平湖滨沙滩，是艾尔玛视角纯音乐《湖の街》的原型取景地。辽阔如海却更加沉静的湖面，与艾米的维斯比海边形成跨时空呼应。",
     "relatedSongIds": ["song-elma-05"],
-    "photoHintZh": "视野一望无际的清澈淡水湖岸、细长木栈道与倒映天光的平静湖水"
+    "photoHintZh": "视野一望无际的清澈淡水湖岸、细长木栈道与倒映天光的平静湖水",
+    "photo": {
+      "url": "images/locations/loc-jonkoping-lake-vattern.webp",
+      "captionZh": "韦特恩湖南岸",
+      "credit": "Photo by Smiley.toerist / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:J%C3%B6nk%C3%B6ping_beach_2019_1.jpg"
+    }
   },
   {
     "id": "loc-linkoping-gamla",
@@ -258,7 +370,14 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "完整保留百年前瑞典红木小屋与石子路的旧城街区，出现在圣地巡礼照片考据中。色彩温润的木窗与雨后庭院对应了《五月自花绿青的窗边》《雨晴》与《行走》的街景意象。",
     "relatedSongIds": ["song-daka-08", "song-elma-07", "song-elma-08"],
-    "photoHintZh": "法鲁红与鹅黄色相间的传统瑞典木屋、青绿色窗框与铺石小径"
+    "photoHintZh": "法鲁红与鹅黄色相间的传统瑞典木屋、青绿色窗框与铺石小径",
+    "photo": {
+      "url": "images/locations/loc-linkoping-gamla.webp",
+      "captionZh": "林雪平旧城木屋街",
+      "credit": "Photo by Clemensfranz / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Link%C3%B6ping_Gamla_Strasse.jpg"
+    }
   },
   {
     "id": "loc-sweden-railway",
@@ -272,6 +391,7 @@
     "visitedBy": ["amy", "elma"],
     "significanceZh": "连接斯德哥尔摩、林雪平、延雪平与隆德的瑞典南北铁路干线，对应《车窗》中铁轨律动与掠过窗外的北欧森林湖泊。坐标取自干线中段北雪平附近作为地图线路锚点。",
     "relatedSongIds": ["song-elma-01"],
-    "photoHintZh": "疾驰列车玻璃窗外飞速后退的北欧白桦林、红色农舍与夏日蓝天"
+    "photoHintZh": "疾驰列车玻璃窗外飞速后退的北欧白桦林、红色农舍与夏日蓝天",
+    "photo": null
   }
 ]

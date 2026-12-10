@@ -28,6 +28,20 @@ export interface Song {
 
 export type LocationConfidence = 'verified' | 'assumed' | 'speculative'
 
+/** 地点实景图（本地 WebP，存放于 public/images/locations/） */
+export interface LocationPhoto {
+  /** 相对 BASE_URL 的路径，如 "images/locations/loc-visby-ringmuren.webp" */
+  url: string
+  /** 简短画面说明 */
+  captionZh?: string
+  /** 摄影师 / 来源署名，如 "Photo by XXX / Wikimedia Commons" */
+  credit: string
+  /** 开源协议，如 "CC BY-SA 4.0" | "CC0" | "Public Domain" */
+  license: string
+  /** 原图来源页链接 */
+  sourceUrl?: string
+}
+
 export interface Location {
   id: string
   arc: ArcId
@@ -41,6 +55,8 @@ export interface Location {
   significanceZh: string
   relatedSongIds: string[]
   photoHintZh: string
+  /** 实景图；null = 明确无图（抽象节点或未匹配到合规图片），缺省同 null */
+  photo?: LocationPhoto | null
 }
 
 export interface Letter {
