@@ -150,7 +150,8 @@ export function ManuscriptPaper({ letter, footer }: { letter: Correspondence; fo
         <PaperClip />
 
         {/* 稿纸天头：邮戳 · 封筒标签 / 朱筆开关 */}
-        <header className="relative flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--genko-frame)] px-5 py-3 max-md:px-4">
+        {/* 右侧留出回形针的位置，开关不被压住 */}
+        <header className="relative flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--genko-frame)] py-3 pl-5 pr-12 max-md:pl-4 max-md:pr-10">
           <Postmark order={letter.order} />
           <div className="min-w-0">
             <p className="ink-hand text-[17px] leading-tight text-[var(--ink-blue)]">
@@ -309,7 +310,7 @@ export function ManuscriptPaper({ letter, footer }: { letter: Correspondence; fo
 /** 黄铜回形针：夹在稿纸天头右上角 */
 function PaperClip() {
   return (
-    <svg aria-hidden viewBox="0 0 24 64" className="absolute -top-4 right-10 z-10 h-16 w-6 drop-shadow-[0_2px_2px_rgb(0_0_0/0.3)] max-md:right-6 max-md:h-12">
+    <svg aria-hidden viewBox="0 0 24 64" className="pointer-events-none absolute -top-4 right-4 z-10 h-16 w-6 drop-shadow-[0_2px_2px_rgb(0_0_0/0.3)] max-md:right-3 max-md:h-12">
       <defs>
         <linearGradient id="brass" x1="0" x2="1">
           <stop offset="0" stopColor="var(--brass-hi)" />
