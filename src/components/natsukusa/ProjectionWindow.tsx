@@ -1,12 +1,13 @@
-// 透光放映窗 / 金句明信片：当前帧被投影到看片台上的大画面。
-//   背景 = filmTone 柔和渐变 + 微光晕；播放中投影机微光缓慢呼吸。
-//   前景 = 帧号 / 曲名 / 日中金句切片 / 曲目摘要 / 一键播放与前后帧。
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+// 透光放映窗：当前帧被投影到看片台上的 35mm 实景大画面（缺图时回退 filmTone 渐变）。
+//   画面内 = 片框边码 / 底部居中的日影字幕（quoteJa · quoteZh）/ 右下角橙红石英日期戳；点击放大赏片。
+//   画面下 = 曲名 / 一键播放与前后帧 / 曲目摘要 / 意象胶囊。播放中画框边缘有放映机呼吸微光。
+import { ChevronLeft, ChevronRight, Maximize2, Pause, Play } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { NATSU_ROLL_LABEL, natsuMotifById, natsuSongById } from '../../data'
 import { framesFor, playNatsuSong, useNatsuActiveSongId, useNatsuPlaying, useNatsuStore } from '../../store/useNatsuStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
-import { FILM_GRAIN, filmFace, ROLL_COLOR } from './meta'
+import { DATE_STAMP, FilmImage } from './FilmImage'
+import { FILM_GRAIN, ROLL_COLOR } from './meta'
 
 export function ProjectionWindow() {
   const id = useNatsuActiveSongId()
@@ -17,6 +18,7 @@ export function ProjectionWindow() {
   const selectMotif = useNatsuStore((s) => s.selectMotif)
   const selectedMotifId = useNatsuStore((s) => s.selectedMotifId)
   const toggle = usePlayerStore((s) => s.toggle)
+  const openLightbox = useNatsuStore((s) => s.openLightbox)
   const frames = framesFor(rollFilter)
   const i = frames.findIndex((s) => s.id === id)
   const roll = NATSU_ROLL_LABEL[song.roll]
@@ -25,66 +27,85 @@ export function ProjectionWindow() {
 
   return (
     <article aria-label="透光放映窗" className="glass-panel overflow-hidden p-0">
-      {/* —— 投影画面 —— */}
-      {/* 画面至少保持接近 16:10 的投影比例；金句较长时向下撑开，不与片框边码重叠 */}
-      <div className={`relative isolate flex min-h-[clamp(240px,34vw,400px)] flex-col justify-end overflow-hidden ${playing ? 'film-projecting' : ''}`}>
+      {/* —— 投影画面：3:2 的 35mm 实景，点击放大赏片 —— */}
+      <button
+        type="button"
+        onClick={() => openLightbox(song.id)}
+        aria-label={`放大欣赏《${song.titleJa}》的胶片画面`}
+        className={`group relative isolate block aspect-[3/2] w-full cursor-zoom-in overflow-hidden bg-[var(--film-base)] text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 ${playing ? 'film-projecting' : ''}`}
+      >
         <AnimatePresence initial={false}>
-          <motion.div
+          <motion.span
             key={song.id}
-            className="absolute inset-0"
-            style={{ background: filmFace(song.filmTone) }}
+            className="absolute inset-0 block"
             initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          />
+          >
+            <FilmImage song={song} imgClassName="transition-transform duration-[1.2s] group-hover:scale-[1.015]" />
+          </motion.span>
         </AnimatePresence>
-        <div aria-hidden className="absolute inset-0 opacity-40 mix-blend-overlay" style={{ backgroundImage: FILM_GRAIN }} />
-        {/* 投影机光斑：播放时缓慢呼吸 */}
-        <div aria-hidden className="film-glow absolute -left-[10%] -top-[30%] h-[110%] w-[80%] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.55),transparent_62%)]" />
-        {/* 片框暗角 */}
-        <div aria-hidden className="absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.28)]" />
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-3 font-mono text-[10px] tracking-[0.3em] text-white/85 drop-shadow">
+        {/* 克制的颗粒 + 胶片暗角 */}
+        <span aria-hidden className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: FILM_GRAIN }} />
+        <span aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.38)_100%)]" />
+        {/* 放映中：画框边缘一圈极柔和的放映机呼吸微光 */}
+        <span aria-hidden className="film-edge-glow pointer-events-none absolute inset-0" />
+        {/* 片框边码 */}
+        <span className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-3 font-mono text-[10px] tracking-[0.3em] text-white/85 [text-shadow:0_1px_3px_rgb(0_0_0/0.55)]">
           <span>
             ROLL 0{roll.no} · ▶{song.frameCode}
           </span>
-          <span>{song.isInstrumental ? 'INSTRUMENTAL' : `TRACK ${String(song.trackNumber).padStart(2, '0')}`}</span>
-        </div>
+          <span className="flex items-center gap-2">
+            {song.isInstrumental ? 'INSTRUMENTAL' : `TRACK ${String(song.trackNumber).padStart(2, '0')}`}
+            <Maximize2 className="size-3.5 opacity-0 transition group-hover:opacity-90" />
+          </span>
+        </span>
 
+        {/* 日影字幕：底部居中，垫一层柔和暗色渐变 */}
+        {hasQuote && (
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+        )}
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={song.id}
-            className="relative flex flex-col justify-end px-5 pb-5 pt-12 text-white max-sm:px-4 max-sm:pb-4 lg:px-7 lg:pb-7"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.35, delay: 0.1 }}
-          >
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/60 via-black/25 to-transparent" />
-            <div className="relative">
-              {hasQuote && (
-                <blockquote className="mb-3 max-w-[34em]">
-                  {song.quoteJa && (
-                    <p lang="ja" className="font-serif text-[17px] leading-relaxed tracking-wide drop-shadow max-sm:text-[15px] lg:text-xl">
-                      「{song.quoteJa}」
-                    </p>
-                  )}
-                  {song.quoteZh && (
-                    <p className={`mt-1 text-[13px] leading-relaxed text-white/80 ${song.quoteJa ? '' : 'font-serif italic'}`}>{song.quoteZh}</p>
-                  )}
-                </blockquote>
+          {hasQuote && (
+            <motion.span
+              key={song.id}
+              className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-9 text-center text-white max-sm:px-4 max-sm:pb-8 lg:pb-11"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, delay: 0.15 }}
+            >
+              {song.quoteJa && (
+                <span lang="ja" className="cine-subtitle block max-w-[30em] font-serif text-[17px] font-light leading-relaxed tracking-[0.06em] max-sm:text-[14px] lg:text-[20px]">
+                  {song.quoteJa}
+                </span>
               )}
-              <h2 lang="ja" className="font-serif text-[26px] font-semibold leading-tight drop-shadow-md max-sm:text-[22px] lg:text-[32px]">
-                {song.titleJa}
-              </h2>
-              <p className="mt-0.5 text-sm text-white/80">{song.titleZh}</p>
-            </div>
-          </motion.div>
+              {song.quoteZh && (
+                <span className={`cine-subtitle mt-1 block max-w-[34em] leading-relaxed text-white/85 ${song.quoteJa ? 'text-[13px] max-sm:text-[11.5px]' : 'font-serif text-[15px] font-light tracking-[0.08em] max-sm:text-[13px] lg:text-[17px]'}`}>
+                  {song.quoteZh}
+                </span>
+              )}
+            </motion.span>
+          )}
         </AnimatePresence>
+
+        {/* 90 年代傻瓜机的石英日期戳 */}
+        <span aria-hidden className="date-stamp pointer-events-none absolute bottom-3 right-4 font-mono text-[15px] tracking-[0.12em] max-sm:bottom-2 max-sm:right-3 max-sm:text-[12px] lg:text-[17px]">
+          {DATE_STAMP[song.roll]}
+        </span>
+      </button>
+
+      {/* —— 曲名 —— */}
+      <div className="px-4 pt-4 lg:px-5">
+        <h2 lang="ja" className="font-serif text-[24px] font-semibold leading-tight text-foam max-sm:text-[20px] lg:text-[28px]">
+          {song.titleJa}
+        </h2>
+        <p className="mt-0.5 text-sm text-mist">{song.titleZh}</p>
       </div>
 
-      {/* —— 放映控制 + 摘要 —— */}
-      <div className="space-y-3 p-4 lg:p-5">
+      {/* —— 放映控制 + 摘要 + 意象 —— */}
+      <div className="space-y-3 p-4 pt-3 lg:p-5 lg:pt-3">
         <div className="flex items-center gap-2">
           <button
             onClick={() => stepFrame(-1)}

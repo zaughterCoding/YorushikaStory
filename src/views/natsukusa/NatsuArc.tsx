@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect } from 'react'
 import { Footer } from '../../components/layout/Footer'
 import { NatsuMobileTabBar, NATSU_TAB_BAR_H } from '../../components/natsukusa/NatsuMobileTabBar'
+import { FilmLightbox } from '../../components/natsukusa/FilmLightbox'
 import { NatsuTopNav } from '../../components/natsukusa/NatsuTopNav'
 import { NatsuTour, NatsuTourButton } from '../../components/natsukusa/NatsuTour'
 import { MINI_PLAYER_H, MobileMiniPlayer } from '../../components/player/MobileMiniPlayer'
@@ -14,7 +15,13 @@ import { RollsView } from './RollsView'
 export function NatsuArc() {
   const view = useNatsuStore((s) => s.view)
   // 离开展厅时收起导览，避免下次进入时直接弹出
-  useEffect(() => () => useNatsuStore.getState().endTour(), [])
+  useEffect(
+    () => () => {
+      useNatsuStore.getState().endTour()
+      useNatsuStore.getState().closeLightbox()
+    },
+    [],
+  )
   return (
     <div className="flex min-h-full flex-1 flex-col lg:h-full" style={{ '--arc-accent': 'var(--color-accent)' } as React.CSSProperties}>
       <NatsuTopNav extra={<NatsuTourButton />} />
@@ -29,6 +36,7 @@ export function NatsuArc() {
       </main>
       <Footer />
       <NatsuTour />
+      <FilmLightbox />
       <MobileMiniPlayer />
       <NatsuMobileTabBar />
       <div aria-hidden className="shrink-0 md:hidden" style={{ height: `calc(${NATSU_TAB_BAR_H + MINI_PLAYER_H + 18}px + env(safe-area-inset-bottom))` }} />

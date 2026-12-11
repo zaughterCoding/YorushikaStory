@@ -3,7 +3,8 @@ import { natsuScenes, natsuSongById } from '../../data'
 import { useNatsuStore } from '../../store/useNatsuStore'
 import type { NatsuScene } from '../../types'
 import { FutureEchoPortal } from './FutureEchoPortal'
-import { filmFace, ROLL_COLOR } from './meta'
+import { FilmImage } from './FilmImage'
+import { ROLL_COLOR } from './meta'
 
 export function SceneCard({ scene, activeSongId }: { scene: NatsuScene; activeSongId: string }) {
   const focusSong = useNatsuStore((s) => s.focusSong)
@@ -49,7 +50,9 @@ export function SceneCard({ scene, activeSongId }: { scene: NatsuScene; activeSo
                 className={`flex items-center gap-2 rounded-lg border py-1 pl-1 pr-2.5 text-left transition ${on ? 'border-transparent bg-veil/[0.06]' : 'border-veil/10 hover:bg-veil/5'}`}
                 style={on ? { boxShadow: `inset 0 0 0 1px ${ROLL_COLOR[s.roll]}` } : undefined}
               >
-                <span className="h-6 w-9 shrink-0 rounded-[2px]" style={{ background: filmFace(s.filmTone) }} />
+                <span className="relative aspect-[3/2] w-10 shrink-0 overflow-hidden rounded-[2px]">
+                  <FilmImage song={s} size="sm" decorative />
+                </span>
                 <span className="font-mono text-[10px] text-mist">{s.frameCode}</span>
                 <span lang="ja" className="font-serif text-[12.5px] text-foam">
                   {s.titleJa}

@@ -1,13 +1,14 @@
 // <SummerFilmstrip />：Part 1 的 35mm 夏日反转片胶片轨。
 //   · 上下两排齿孔 + 边码（帧号 01A…16A、片名边码）
-//   · 每帧以 song.filmTone 渲染反转片缩略画面，叠一层 SVG 颗粒
+//   · 每帧是 35mm 实景缩略（缺图时回退 filmTone 渐变），叠一层 SVG 颗粒
 //   · 左右步进按钮 / 键盘 ← → / 移动端原生横滑（snap-x）；当前帧带透光高亮框
 import { ChevronLeft, ChevronRight, Disc3 } from 'lucide-react'
 import { Fragment, useEffect, useRef } from 'react'
 import { NATSU_ROLL_LABEL } from '../../data'
 import { framesFor, useNatsuActiveSongId, useNatsuPlaying, useNatsuStore } from '../../store/useNatsuStore'
 import type { NatsuSong } from '../../types'
-import { FILM_GRAIN, filmFace, ROLL_COLOR } from './meta'
+import { FilmImage } from './FilmImage'
+import { FILM_GRAIN, ROLL_COLOR } from './meta'
 
 /** 每帧上下各 6 个齿孔（35mm 胶片每帧 8 孔，缩略比例下取 6 更清爽） */
 const HOLES = 6
@@ -125,19 +126,28 @@ function Frame({ song, active, onPick }: { song: NatsuSong; active: boolean; onP
         title={`${song.frameCode} · ${song.titleJa}`}
         className="group relative my-1.5 block aspect-[3/2] w-full overflow-hidden rounded-[3px] text-left outline-none transition duration-300 focus-visible:ring-2 focus-visible:ring-white/70"
         style={{
-          background: filmFace(song.filmTone),
-          boxShadow: active ? `0 0 0 2px ${color}, 0 0 22px 2px color-mix(in oklab, ${color} 55%, transparent)` : undefined,
-          filter: active ? 'none' : 'saturate(0.78) brightness(0.86)',
+          // 灯箱审片：选中帧套一圈柔和的透光高亮框
+          boxShadow: active
+            ? `0 0 0 2px ${color}, 0 0 0 4px color-mix(in oklab, white 35%, transparent), 0 0 26px 4px color-mix(in oklab, ${color} 55%, transparent)`
+            : undefined,
         }}
       >
-        {/* 颗粒 + 透光：选中帧像被看片台的光从背后照亮 */}
-        <span aria-hidden className="absolute inset-0 opacity-50 mix-blend-overlay" style={{ backgroundImage: FILM_GRAIN }} />
+        {/* 实景缩略：未选中压暗降饱和（暗轨底片），选中瞬间提亮通透 */}
+        <FilmImage
+          song={song}
+          size="sm"
+          decorative
+          imgClassName={active ? 'brightness-105 saturate-105' : 'brightness-[0.72] saturate-[0.85] group-hover:brightness-90'}
+        />
+        {!active && <span aria-hidden className="absolute inset-0 bg-[var(--film-base)]/15" />}
+        {/* 颗粒 + 背光：选中帧像被看片台的光从背后照亮 */}
+        <span aria-hidden className="absolute inset-0 opacity-30 mix-blend-overlay" style={{ backgroundImage: FILM_GRAIN }} />
         <span
           aria-hidden
-          className={`absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.45),transparent_65%)] transition-opacity duration-500 ${active ? 'opacity-100' : 'opacity-0 group-hover:opacity-50'}`}
+          className={`absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.22),transparent_65%)] transition-opacity duration-500 ${active ? 'opacity-100' : 'opacity-0 group-hover:opacity-50'}`}
         />
-        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-2 pb-1.5 pt-5">
-          <span lang="ja" className="line-clamp-2 font-serif text-[12.5px] font-semibold leading-snug text-white drop-shadow max-md:text-[11.5px]">
+        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent px-2 pb-1.5 pt-6">
+          <span lang="ja" className="line-clamp-2 font-serif text-[12.5px] font-semibold leading-snug text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.6)] max-md:text-[11.5px]">
             {song.titleJa}
           </span>
         </span>

@@ -2,7 +2,8 @@
 // 每行一条迷你胶片色条 + 帧号 + 曲序 + 日中曲名 + 纯音乐标记 + 一键播放 / 去放映厅。
 import { Film, Pause, Play } from 'lucide-react'
 import { NATSU_ROLL_LABEL, NATSU_ROLLS, natsuSceneBySong, natsuSongsByRoll } from '../../data'
-import { filmFace, FILM_GRAIN, ROLL_COLOR } from '../../components/natsukusa/meta'
+import { FilmImage } from '../../components/natsukusa/FilmImage'
+import { FILM_GRAIN, ROLL_COLOR } from '../../components/natsukusa/meta'
 import { playNatsuSong, useNatsuActiveSongId, useNatsuPlaying, useNatsuStore } from '../../store/useNatsuStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
 import type { NatsuRoll, NatsuSong } from '../../types'
@@ -50,8 +51,9 @@ function RollCan({ roll }: { roll: NatsuRoll }) {
       {/* 接触印相：整卷色调一览 */}
       <div aria-hidden className="flex gap-[3px] bg-[var(--film-base)] px-4 py-2 lg:px-5">
         {songs.map((s) => (
-          <span key={s.id} className="relative h-7 flex-1 overflow-hidden rounded-[2px]" style={{ background: filmFace(s.filmTone) }}>
-            <span className="absolute inset-0 opacity-40 mix-blend-overlay" style={{ backgroundImage: FILM_GRAIN }} />
+          <span key={s.id} className="relative aspect-[3/2] min-w-0 flex-1 overflow-hidden rounded-[2px]">
+            <FilmImage song={s} size="sm" decorative imgClassName="brightness-90 saturate-90" />
+            <span className="absolute inset-0 opacity-30 mix-blend-overlay" style={{ backgroundImage: FILM_GRAIN }} />
           </span>
         ))}
       </div>
@@ -76,9 +78,12 @@ function TrackRow({ song }: { song: NatsuSong }) {
     <li className={`group flex items-center gap-3 border-b border-veil/[0.06] px-4 py-2.5 last:border-b-0 lg:px-5 ${active ? 'bg-veil/[0.05]' : 'hover:bg-veil/[0.03]'}`}>
       <span className="w-7 shrink-0 text-right font-mono text-[11px] tabular-nums text-mist">{String(song.trackNumber).padStart(2, '0')}</span>
       {/* 迷你胶片色条 */}
-      <span className="relative h-9 w-14 shrink-0 overflow-hidden rounded-[3px] ring-1 ring-black/5" style={{ background: filmFace(song.filmTone), boxShadow: active ? `0 0 0 2px ${color}` : undefined }}>
-        <span className="absolute inset-0 opacity-40 mix-blend-overlay" style={{ backgroundImage: FILM_GRAIN }} />
-        <span className="absolute bottom-0.5 left-1 font-mono text-[8.5px] text-white/90 drop-shadow">{song.frameCode}</span>
+      {/* 3:2 迷你胶片缩略（缺图时回退 filmTone 渐变） */}
+      <span className="relative aspect-[3/2] w-[72px] shrink-0 overflow-hidden rounded-[3px] ring-1 ring-black/5 max-sm:w-[60px]" style={{ boxShadow: active ? `0 0 0 2px ${color}` : undefined }}>
+        <FilmImage song={song} size="sm" decorative />
+        <span className="absolute inset-0 opacity-25 mix-blend-overlay" style={{ backgroundImage: FILM_GRAIN }} />
+        <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
+        <span className="absolute bottom-0.5 left-1 font-mono text-[8.5px] text-white/95 [text-shadow:0_1px_2px_rgb(0_0_0/0.7)]">{song.frameCode}</span>
       </span>
       <button onClick={() => showInProjector(song.id)} className="min-w-0 flex-1 text-left" title="在胶片放映中查看这一帧">
         <span className="flex items-baseline gap-2">

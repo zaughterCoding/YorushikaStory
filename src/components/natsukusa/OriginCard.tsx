@@ -4,7 +4,8 @@ import { allSongById, natsuMotifById, natsuSongById } from '../../data'
 import { useNatsuStore } from '../../store/useNatsuStore'
 import type { Intertextuality } from '../../types'
 import { FutureEchoPortal } from './FutureEchoPortal'
-import { filmFace, intertextLabel, isCrossArc, ROLL_COLOR } from './meta'
+import { FilmImage } from './FilmImage'
+import { intertextLabel, isCrossArc, ROLL_COLOR } from './meta'
 
 interface Props {
   inter: Intertextuality
@@ -42,7 +43,9 @@ export function OriginCard({ inter, activeSongId, compact = false }: Props) {
               className={`flex items-center gap-1.5 rounded-full border py-0.5 pl-0.5 pr-2 text-[11.5px] transition ${on ? 'bg-veil/[0.06]' : 'hover:bg-veil/5'}`}
               style={{ borderColor: `color-mix(in oklab, ${ROLL_COLOR[s.roll]} ${on ? 75 : 35}%, transparent)` }}
             >
-              <span className="size-4 rounded-full" style={{ background: filmFace(s.filmTone) }} />
+              <span className="relative size-4 overflow-hidden rounded-full">
+                <FilmImage song={s} size="sm" decorative />
+              </span>
               <span className="font-mono text-[9.5px] text-mist">{s.frameCode}</span>
               <span lang="ja" className="font-serif text-foam">
                 {s.titleJa}

@@ -358,6 +358,38 @@
   0%, 100% { opacity: 0.38; transform: translate(0, 0) scale(1); }
   50% { opacity: 0.62; transform: translate(1.5%, 1%) scale(1.04); }
 }
+/* Part 1 放映窗：画框边缘的放映机呼吸微光（仅播放中） */
+.film-edge-glow {
+  box-shadow: inset 0 0 0 1px rgb(255 236 200 / 0.12), inset 0 0 46px 6px rgb(255 214 160 / 0.22);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.film-projecting .film-edge-glow {
+  animation: film-edge-breathe 5.5s ease-in-out infinite;
+}
+@keyframes film-edge-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+/* 日影字幕：细衬线白字 + 轻微描边阴影，任何天空下都读得清 */
+.cine-subtitle {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.75), 0 0 14px rgb(0 0 0 / 0.45);
+}
+/* 90 年代傻瓜机石英日期戳：发光橙红七段数字 */
+.date-stamp {
+  color: #ff6b35;
+  font-weight: 600;
+  opacity: 0.92;
+  text-shadow: 0 0 2px #ff6b35, 0 0 8px rgb(255 107 53 / 0.75), 0 0 18px rgb(255 107 53 / 0.35);
+  font-variant-numeric: tabular-nums;
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-projecting .film-edge-glow {
+    animation: none;
+    opacity: 0.8;
+  }
+}
 /* 导览层（固定夜色）里嵌入的组件：文字令牌固定为夜色下的浅色 */
 .dark-portal {
   --color-foam: #e3ecf4;

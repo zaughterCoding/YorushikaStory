@@ -9,7 +9,8 @@ import { natsuTourStops } from '../../data/arcs/natsukusa/tourStops'
 import { playNatsuSong, useNatsuPlaying, useNatsuStore } from '../../store/useNatsuStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
 import { FutureEchoPortal } from './FutureEchoPortal'
-import { FILM_GRAIN, filmFace } from './meta'
+import { DATE_STAMP, FilmImage } from './FilmImage'
+import { FILM_GRAIN } from './meta'
 
 /** 导览层固定为夏夜放映室配色，与站点主题无关 */
 const SKY = '#58c4e8'
@@ -144,26 +145,37 @@ function ScreenFrame({ songId }: { songId: string }) {
     <figure className="mx-auto w-full max-w-[640px]">
       <div className="rounded-lg bg-[#05080d] p-2 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.95)] ring-1 ring-white/5">
         <Holes />
-        <div className={`relative isolate my-2 flex min-h-[clamp(220px,34vw,360px)] flex-col justify-end overflow-hidden rounded-[3px] ${playing ? 'film-projecting' : ''}`} style={{ background: filmFace(song.filmTone) }}>
-          <div aria-hidden className="absolute inset-0 opacity-40 mix-blend-overlay" style={{ backgroundImage: FILM_GRAIN }} />
-          <div aria-hidden className="film-glow absolute -left-[10%] -top-[30%] h-[110%] w-[80%] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.55),transparent_62%)]" />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-          <div className="relative px-5 pb-5 pt-12 text-white">
-            {song.quoteJa ? (
-              <p lang="ja" className="font-serif text-[17px] leading-relaxed drop-shadow md:text-lg">
-                「{song.quoteJa}」
-              </p>
-            ) : null}
-            {song.quoteZh && <p className="mt-1 text-[13px] text-white/80">{song.quoteZh}</p>}
-            <p lang="ja" className="mt-3 font-serif text-[26px] font-semibold leading-tight drop-shadow-md md:text-3xl">
-              {song.titleJa}
-            </p>
-            <p className="text-sm text-white/75">{song.titleZh}</p>
-          </div>
+        <div className={`relative isolate my-2 aspect-[3/2] overflow-hidden rounded-[3px] ${playing ? 'film-projecting' : ''}`}>
+          <FilmImage song={song} />
+          <div aria-hidden className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: FILM_GRAIN }} />
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.4)_100%)]" />
+          <div aria-hidden className="film-edge-glow pointer-events-none absolute inset-0" />
+          {(song.quoteJa || song.quoteZh) && (
+            <>
+              <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-8 text-center text-white">
+                {song.quoteJa && (
+                  <p lang="ja" className="cine-subtitle font-serif text-[15px] font-light leading-relaxed tracking-[0.06em] md:text-[17px]">
+                    {song.quoteJa}
+                  </p>
+                )}
+                {song.quoteZh && <p className="cine-subtitle mt-0.5 text-[12px] text-white/85 md:text-[13px]">{song.quoteZh}</p>}
+              </div>
+            </>
+          )}
+          <span aria-hidden className="date-stamp pointer-events-none absolute bottom-2.5 right-3 font-mono text-[13px] tracking-[0.12em] md:text-[15px]">
+            {DATE_STAMP[song.roll]}
+          </span>
         </div>
         <Holes />
       </div>
-      <figcaption className="mt-2 flex justify-between px-1 font-mono text-[10px] tracking-[0.25em] text-white/45">
+      <p lang="ja" className="mt-3 px-1 font-serif text-2xl font-semibold leading-tight text-white md:text-[28px]">
+        {song.titleJa}
+        <span lang="zh" className="ml-2 align-middle font-sans text-sm font-normal text-white/60">
+          {song.titleZh}
+        </span>
+      </p>
+      <figcaption className="mt-1.5 flex justify-between px-1 font-mono text-[10px] tracking-[0.25em] text-white/45">
         <span>
           ROLL 0{roll.no} · ▶{song.frameCode}
         </span>

@@ -26,6 +26,8 @@ interface NatsuState {
   originFilter: NatsuOriginFilter
   /** 初夏胶片导览：当前站序号；null = 未在导览 */
   tourIndex: number | null
+  /** 胶片大图灯箱：正在放大欣赏的曲目；null = 关闭 */
+  lightboxSongId: string | null
 
   setView: (view: NatsuViewId) => void
   setRollFilter: (f: NatsuRollFilter) => void
@@ -39,6 +41,8 @@ interface NatsuState {
   setOriginFilter: (f: NatsuOriginFilter) => void
   /** 从其他子视图跳回「胶片放映」并聚焦某一帧 */
   showInProjector: (id: string) => void
+  openLightbox: (songId: string) => void
+  closeLightbox: () => void
   /** 初夏胶片导览：开始 / 跳到某站 / 结束（背后的放映厅同步对准本站这一帧） */
   startTour: () => void
   goTourStop: (index: number) => void
@@ -56,6 +60,7 @@ export const useNatsuStore = create<NatsuState>()((set, get) => ({
   motifDrawerOpen: false,
   originFilter: 'all',
   tourIndex: null,
+  lightboxSongId: null,
 
   setView: (view) => set({ view }),
   setRollFilter: (rollFilter) => {
@@ -86,6 +91,8 @@ export const useNatsuStore = create<NatsuState>()((set, get) => ({
     set({ view: 'projector' })
     get().focusSong(id)
   },
+  openLightbox: (lightboxSongId) => set({ lightboxSongId }),
+  closeLightbox: () => set({ lightboxSongId: null }),
   startTour: () => get().goTourStop(0),
   goTourStop: (index) => {
     const i = Math.max(0, Math.min(natsuTourStops.length - 1, index))
