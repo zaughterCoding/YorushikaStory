@@ -9,12 +9,14 @@
 //   #/arc/gentou/<view>         Part 4 · 幻燈画廊（view = gallery | library | catalogue）
 //   #/arc/nininshou/<view>      Part 5 · 二人称（view = letters | quotes | tracks）
 //   #/arc/natsukusa/<view>      Part 1 · 夏草与败犬（view = projector | origins | rolls）
+//   #/arc/extras/<view>         Part 6 · 拾遗馆（view = listening | origins | chronology）
 //   #/letters 等 v1.0 旧链接     自动重定向到 #/arc/amy-elma/<view>
 //   #/arc/<未开放篇章>           回到大厅并打开该篇章的预告浮层
 //   其他任意 hash               回到大厅（绝不 404）
 import { create } from 'zustand'
 import { arcById, DEFAULT_ARC_ID } from '../config/arcs'
-import type { GentouViewId, NatsuViewId, NininViewId, PlagiarismViewId, ViewId } from '../types'
+import type { ExtrasViewId, GentouViewId, NatsuViewId, NininViewId, PlagiarismViewId, ViewId } from '../types'
+import { isExtrasView } from './useExtrasStore'
 import { isGentouView } from './useGentouStore'
 import { isNatsuView } from './useNatsuStore'
 import { isNininView } from './useNininStore'
@@ -37,6 +39,8 @@ export interface ParsedHash {
   nininView?: NininViewId
   /** Part 1 篇章内视图；undefined 表示沿用当前视图 */
   natsuView?: NatsuViewId
+  /** Part 6 篇章内视图；undefined 表示沿用当前视图 */
+  extrasView?: ExtrasViewId
   /** 未开放篇章：在大厅上打开预告浮层 */
   previewArcId?: string
 }
@@ -54,6 +58,7 @@ export function parseHash(hash: string): ParsedHash {
       if (arc.id === 'gentou') return { route, gentouView: isGentouView(parts[2]) ? parts[2] : undefined }
       if (arc.id === 'nininshou') return { route, nininView: isNininView(parts[2]) ? parts[2] : undefined }
       if (arc.id === 'natsukusa') return { route, natsuView: isNatsuView(parts[2]) ? parts[2] : undefined }
+      if (arc.id === 'extras') return { route, extrasView: isExtrasView(parts[2]) ? parts[2] : undefined }
       return { route, view: isView(parts[2]) ? parts[2] : undefined }
     }
     if (arc) return { route: { name: 'home' }, previewArcId: arc.id }
@@ -64,7 +69,7 @@ export function parseHash(hash: string): ParsedHash {
 /** 规范化 hash：大厅为 #/，篇章为 #/arc/<id>/<该篇章的当前子视图> */
 export const canonicalHash = (
   route: Route,
-  views: { view: ViewId; plagView: PlagiarismViewId; gentouView: GentouViewId; nininView: NininViewId; natsuView: NatsuViewId },
+  views: { view: ViewId; plagView: PlagiarismViewId; gentouView: GentouViewId; nininView: NininViewId; natsuView: NatsuViewId; extrasView: ExtrasViewId },
 ) => {
   if (route.name === 'home') return '#/'
   const sub =
@@ -76,7 +81,9 @@ export const canonicalHash = (
           ? views.nininView
           : route.arcId === 'natsukusa'
             ? views.natsuView
-            : views.view
+            : route.arcId === 'extras'
+              ? views.extrasView
+              : views.view
   return `#/arc/${route.arcId}/${sub}`
 }
 

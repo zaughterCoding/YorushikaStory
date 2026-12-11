@@ -20,6 +20,7 @@ import { usePlagiarismStore } from './store/usePlagiarismStore'
 import { useGentouStore } from './store/useGentouStore'
 import { useNininStore } from './store/useNininStore'
 import { useNatsuStore } from './store/useNatsuStore'
+import { EXTRAS_DEFAULT_SONG_ID, useExtrasStore } from './store/useExtrasStore'
 import { usePlayerStore } from './store/usePlayerStore'
 import { gentouSongById, gentouSongs, letterById, natsuSongById, natsuSongs, nininLetterById, plagChapterById, songArcId } from './data'
 import { useTourStore } from './store/useTourStore'
@@ -32,22 +33,25 @@ import { PlagiarismArc } from './views/plagiarism/PlagiarismArc'
 import { GentouArc } from './views/gentou/GentouArc'
 import { NininArc } from './views/nininshou/NininArc'
 import { NatsuArc } from './views/natsukusa/NatsuArc'
+import { ExtrasArc } from './views/extras/ExtrasArc'
 
 /** 把 hash 应用到路由 / 视图状态；非规范 hash（旧链接、未知路径）就地改写，不新增历史记录 */
 function applyHash() {
-  const { route, view, plagView, gentouView, nininView, natsuView, previewArcId } = parseHash(window.location.hash)
+  const { route, view, plagView, gentouView, nininView, natsuView, extrasView, previewArcId } = parseHash(window.location.hash)
   useRouteStore.setState({ route, previewArcId: previewArcId ?? null })
   if (view) useArchiveStore.setState({ view })
   if (plagView) usePlagiarismStore.setState({ view: plagView })
   if (gentouView) useGentouStore.setState({ view: gentouView })
   if (nininView) useNininStore.setState({ view: nininView })
   if (natsuView) useNatsuStore.setState({ view: natsuView })
+  if (extrasView) useExtrasStore.setState({ view: extrasView })
   const canonical = canonicalHash(route, {
     view: useArchiveStore.getState().view,
     plagView: usePlagiarismStore.getState().view,
     gentouView: useGentouStore.getState().view,
     nininView: useNininStore.getState().view,
     natsuView: useNatsuStore.getState().view,
+    extrasView: useExtrasStore.getState().view,
   })
   if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical)
 }
@@ -63,14 +67,15 @@ function useHashRoute() {
   const gentouView = useGentouStore((s) => s.view)
   const nininView = useNininStore((s) => s.view)
   const natsuView = useNatsuStore((s) => s.view)
+  const extrasView = useExtrasStore((s) => s.view)
   useEffect(() => {
     window.addEventListener('hashchange', applyHash)
     return () => window.removeEventListener('hashchange', applyHash)
   }, [])
   useEffect(() => {
-    const next = canonicalHash(route, { view, plagView, gentouView, nininView, natsuView })
+    const next = canonicalHash(route, { view, plagView, gentouView, nininView, natsuView, extrasView })
     if (window.location.hash !== next) window.history.pushState(null, '', next)
-  }, [route, view, plagView, gentouView, nininView, natsuView])
+  }, [route, view, plagView, gentouView, nininView, natsuView, extrasView])
 }
 
 /**
@@ -104,6 +109,8 @@ function useArcLifecycle() {
       useArchiveStore.setState({ activeSongId: letter?.relatedSongIds[0] ?? null })
     } else if (arcId === 'natsukusa') {
       useArchiveStore.setState({ activeSongId: natsuSongs[0].id })
+    } else if (arcId === 'extras') {
+      useArchiveStore.setState({ activeSongId: EXTRAS_DEFAULT_SONG_ID })
     }
   }, [arcId])
 }
@@ -175,6 +182,17 @@ export default function App() {
             transition={{ duration: 0.35 }}
           >
             <NatsuArc />
+          </motion.div>
+        ) : arcId === 'extras' ? (
+          <motion.div
+            key="arc-extras"
+            className="flex min-h-full flex-1 flex-col max-md:min-h-dvh lg:h-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <ExtrasArc />
           </motion.div>
         ) : (
           <motion.div

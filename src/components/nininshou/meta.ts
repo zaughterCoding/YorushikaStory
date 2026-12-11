@@ -3,6 +3,7 @@ import { allSongById } from '../../data'
 import { useArchiveStore } from '../../store/useArchiveStore'
 import { useGentouStore } from '../../store/useGentouStore'
 import { useNatsuStore } from '../../store/useNatsuStore'
+import { useExtrasStore } from '../../store/useExtrasStore'
 import { useNininStore } from '../../store/useNininStore'
 import { usePlagiarismStore } from '../../store/usePlagiarismStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
@@ -38,6 +39,7 @@ export function jumpToArcSong(songId: string) {
   else if (s.arc === 'gentou') useGentouStore.getState().showInGallery(songId)
   else if (s.arc === 'nininshou') useNininStore.getState().focusSong(songId)
   else if (s.arc === 'natsukusa') useNatsuStore.getState().showInProjector(songId)
+  else if (s.arc === 'extras') useExtrasStore.getState().showOnTurntable(songId)
   // 已在目标展厅时只聚焦，不重新进入（避免滚回顶部）
   const route = useRouteStore.getState().route
   if (route.name !== 'arc' || route.arcId !== s.arc) useRouteStore.getState().enterArc(s.arc)

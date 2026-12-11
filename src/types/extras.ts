@@ -33,3 +33,6 @@ export interface ExtraSong extends BaseSong {
   /** 篇章内的呼应曲目 */
   relatedSongIds: string[]
 }
+
+/** Part 6 展厅的三个子视图：黑胶试听 / 联动与出处 / 发行年表 */
+export type ExtrasViewId = 'listening' | 'origins' | 'chronology'
