@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
 import { EXTRA_CATEGORY_LABEL, extraSongs } from '../../data'
 import { crateFor, useExtraPlaying, useExtrasActiveSongId, useExtrasStore } from '../../store/useExtrasStore'
 import type { ExtraSong } from '../../types'
-import { SleeveArt } from './SleeveArt'
+import { SleeveCover } from './SleeveCover'
 import { VinylDisc } from './VinylDisc'
 import { catalogNo } from './meta'
 
@@ -85,7 +85,7 @@ function CrateSlot({ song, active }: { song: ExtraSong; active: boolean }) {
                 : '0 1px 0 rgba(255,255,255,0.4) inset, 0 10px 22px -14px rgba(0,0,0,0.5)',
             }}
           >
-            <SleeveArt song={song} />
+            <SleeveCover song={song} />
           </div>
           {playing && (
             <span className="absolute right-1 top-1 flex items-center gap-1 rounded-full bg-[var(--vinyl)] px-1.5 py-0.5 text-[10px] text-[var(--lamp)]">

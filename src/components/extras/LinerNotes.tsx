@@ -3,7 +3,7 @@ import { Clapperboard, Disc3, Mic2 } from 'lucide-react'
 import { EXTRA_CATEGORY_LABEL, extraSongById } from '../../data'
 import { useExtrasStore } from '../../store/useExtrasStore'
 import type { ExtraSong } from '../../types'
-import { SleeveArt } from './SleeveArt'
+import { SleeveCover } from './SleeveCover'
 import { catalogNo, labelColor } from './meta'
 
 const fmtDate = (d: string) => {
@@ -70,7 +70,7 @@ export function LinerNotes({ song }: { song: ExtraSong }) {
                   className="flex items-center gap-1.5 rounded-full border border-veil/10 py-0.5 pl-0.5 pr-2 text-[11.5px] transition hover:bg-veil/5"
                 >
                   <span className="size-4 overflow-hidden rounded-[2px]">
-                    <SleeveArt song={r} mini />
+                    <SleeveCover song={r} mini />
                   </span>
                   <span lang="ja" className="font-serif text-foam">
                     {r.titleJa}

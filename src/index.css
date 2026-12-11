@@ -1031,6 +1031,21 @@
 }
 
 /* 黑胶转盘：45 RPM（每圈 1.333s）；暂停时停在当前角度，不回弹 */
+/* 官方封面载入后的淡入（只在首次解码时播放） */
+.cover-fade {
+  animation: cover-fade 0.4s ease-out both;
+}
+@keyframes cover-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-fade {
+    animation: none;
+  }
+}
+
 .vinyl-spin {
   animation: vinyl-spin 1.333s linear infinite;
   animation-play-state: paused;

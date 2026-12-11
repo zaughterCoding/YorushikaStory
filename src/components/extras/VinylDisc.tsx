@@ -1,7 +1,9 @@
 // 7 寸黑胶唱片：哑光黑胶 + 同心细纹 + 彩色圆标（圆标色取自封套）。
 // 光泽高光不随唱片旋转：由 <VinylSheen /> 作为静止叠层单独绘制。
+// detailed 唱片有官方封面时，圆标换成微缩封面圆图 + 一圈极细的标色环；缺图时保持纯色刻字圆标。
 import type { ExtraSong } from '../../types'
 import { inkOn, labelColor } from './meta'
+import { useCoverSrc } from './useCover'
 
 interface Props {
   song: ExtraSong
@@ -16,6 +18,9 @@ export function VinylDisc({ song, detailed = false, className = '' }: Props) {
   const label = labelColor(song)
   const ink = inkOn(label)
   const title = song.titleJa.length > 10 ? `${song.titleJa.slice(0, 9)}…` : song.titleJa
+  const cover = useCoverSrc(song.id)
+  const showCover = detailed && !!cover
+  const clip = `disc-label-${song.id}`
   return (
     <svg viewBox="0 0 100 100" className={`block size-full ${className}`} aria-hidden>
       <circle cx="50" cy="50" r="49.5" fill="var(--vinyl)" />
@@ -27,7 +32,19 @@ export function VinylDisc({ song, detailed = false, className = '' }: Props) {
       <circle cx="50" cy="50" r="31" fill="none" stroke="var(--vinyl)" strokeWidth="1.2" />
       <circle cx="50" cy="50" r="18" fill={label} />
       <circle cx="50" cy="50" r="18" fill="none" stroke="#000" strokeOpacity="0.18" strokeWidth="0.4" />
-      {detailed ? (
+      {showCover ? (
+        <>
+          <defs>
+            <clipPath id={clip}>
+              <circle cx="50" cy="50" r="16.9" />
+            </clipPath>
+          </defs>
+          <image href={cover} x="33.1" y="33.1" width="33.8" height="33.8" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
+          {/* 印刷圆标的压纹：内圈暗线 + 中心轴环 */}
+          <circle cx="50" cy="50" r="16.9" fill="none" stroke="#000" strokeOpacity="0.22" strokeWidth="0.3" />
+          <circle cx="50" cy="50" r="3.4" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="0.35" />
+        </>
+      ) : detailed ? (
         <g fill={ink}>
           <text x="50" y="40.5" fontSize="2.3" textAnchor="middle" fontFamily="ui-monospace, monospace" letterSpacing="0.5" opacity="0.8">
             YORUSHIKA EXTRAS

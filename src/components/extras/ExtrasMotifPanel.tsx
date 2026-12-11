@@ -6,7 +6,7 @@ import { extraMotifById, extraMotifGraph, extraSharedMotifParts, extraSongById, 
 import { useExtrasActiveSongId, useExtrasMotifFocus, useExtrasStore } from '../../store/useExtrasStore'
 import { SharedMotifBadge } from '../gentou/GentouMotifPanel'
 import { MotifGraphCanvas } from '../motifs/MotifGraph'
-import { SleeveArt } from './SleeveArt'
+import { SleeveCover } from './SleeveCover'
 import { labelColor } from './meta'
 
 const CATEGORY = { season: '季节', color: '色彩', object: '物象', concept: '概念', emotion: '情感' } as const
@@ -94,7 +94,7 @@ function MotifSongs({ motifId }: { motifId: string }) {
           className="flex items-center gap-1 rounded border border-veil/10 py-px pl-px pr-1.5 font-serif text-[11px] text-foam transition hover:bg-veil/5"
         >
           <span className="size-3.5 overflow-hidden rounded-[1px]">
-            <SleeveArt song={s} mini />
+            <SleeveCover song={s} mini />
           </span>
           {s.titleJa}
         </button>

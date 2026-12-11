@@ -9,7 +9,7 @@ import { extrasTourStops } from '../../data/arcs/extras/tourStops'
 import { toggleExtraSong, useExtraPlaying, useExtrasStore } from '../../store/useExtrasStore'
 import type { ExtraSong } from '../../types'
 import { FutureEchoPortal } from '../natsukusa/FutureEchoPortal'
-import { SleeveArt } from './SleeveArt'
+import { SleeveCover } from './SleeveCover'
 import { VinylDisc } from './VinylDisc'
 import { labelColor } from './meta'
 
@@ -152,7 +152,7 @@ function RecordPull({ song }: { song: ExtraSong }) {
           </div>
         </motion.div>
         <div className="absolute left-0 top-0 aspect-square w-[66%] overflow-hidden rounded-[4px] shadow-[0_30px_60px_-24px_rgba(0,0,0,0.95)] ring-1 ring-white/10">
-          <SleeveArt song={song} />
+          <SleeveCover song={song} />
         </div>
       </div>
       <p lang="ja" className="mt-4 px-1 font-serif text-2xl font-semibold leading-tight text-white md:text-[28px]">

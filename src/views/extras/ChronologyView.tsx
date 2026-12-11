@@ -2,7 +2,7 @@
 // 每条：精确日期、迷你 7 寸封套、联动标签、一键播放；点击条目把这张单曲放回「黑胶试听」的唱机上。
 import { AudioLines, Disc3, Pause, Play } from 'lucide-react'
 import { EXTRA_CATEGORY_LABEL, extraSongsByYear, extraYears } from '../../data'
-import { SleeveArt } from '../../components/extras/SleeveArt'
+import { SleeveCover } from '../../components/extras/SleeveCover'
 import { catalogNo, labelColor } from '../../components/extras/meta'
 import { toggleExtraSong, useExtraPlaying, useExtrasActiveSongId, useExtrasStore } from '../../store/useExtrasStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
@@ -72,7 +72,7 @@ function Entry({ song }: { song: ExtraSong }) {
         </time>
         <button onClick={() => showOnTurntable(song.id)} className="group flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={`把《${song.titleJa}》放上唱机`}>
           <span className="size-14 shrink-0 overflow-hidden rounded-[3px] shadow-[0_6px_14px_-8px_rgba(0,0,0,0.6)] transition group-hover:-translate-y-0.5 max-sm:size-12">
-            <SleeveArt song={song} mini />
+            <SleeveCover song={song} mini />
           </span>
           <span className="min-w-0">
             <span lang="ja" className="block truncate font-serif text-[16px] font-semibold text-foam max-sm:text-[15px]">

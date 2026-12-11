@@ -5,7 +5,7 @@ import { allSongById, extraMotifById, extraSongById } from '../../data'
 import { useExtrasStore } from '../../store/useExtrasStore'
 import type { Intertextuality, IntertextType } from '../../types'
 import { FutureEchoPortal } from '../natsukusa/FutureEchoPortal'
-import { SleeveArt } from './SleeveArt'
+import { SleeveCover } from './SleeveCover'
 
 export const EXTRA_INTERTEXT_LABEL: Partial<Record<IntertextType, string>> = {
   literature: '文学原型',
@@ -52,7 +52,7 @@ export function ExtraOriginCard({ inter, activeSongId, compact = false }: Props)
               className={`flex items-center gap-1.5 rounded-full border py-0.5 pl-0.5 pr-2 text-[11.5px] transition ${on ? 'border-veil/30 bg-veil/[0.06]' : 'border-veil/10 hover:bg-veil/5'}`}
             >
               <span className="size-4 overflow-hidden rounded-[2px]">
-                <SleeveArt song={s} mini />
+                <SleeveCover song={s} mini />
               </span>
               <span lang="ja" className="font-serif text-foam">
                 {s.titleJa}
