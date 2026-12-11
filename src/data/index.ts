@@ -259,11 +259,13 @@ export const extraSongById = byId(extraSongs)
 export const extraIntertextById = byId(extraIntertexts)
 export const extraMotifById: Map<string, MotifNode> = byId(extraMotifGraph.nodes)
 
-export const EXTRA_CATEGORIES: ExtraCategory[] = ['anime_tiein', 'drama_movie', 'tribute_cover']
-export const EXTRA_CATEGORY_LABEL: Record<ExtraCategory, { zh: string; en: string }> = {
-  anime_tiein: { zh: '动画联动单曲', en: 'ANIME TIE-IN' },
-  drama_movie: { zh: '剧场版主题曲', en: 'FILM THEME' },
-  tribute_cover: { zh: '致敬翻唱企划', en: 'TRIBUTE COVER' },
+export const EXTRA_CATEGORIES: ExtraCategory[] = ['anime_tiein', 'drama_movie', 'tribute_cover', 'standalone']
+/** zh：完整分类名；short：单曲架筛选胶囊；en：封套微标 */
+export const EXTRA_CATEGORY_LABEL: Record<ExtraCategory, { zh: string; short: string; en: string }> = {
+  anime_tiein: { zh: '动画联动单曲', short: '动画联动', en: 'ANIME TIE-IN' },
+  drama_movie: { zh: '剧场版主题曲', short: '影视・CM', en: 'FILM · CM' },
+  tribute_cover: { zh: '致敬翻唱企划', short: '致敬翻唱', en: 'TRIBUTE' },
+  standalone: { zh: '独立新单', short: '独立新单', en: 'NEW SINGLE' },
 }
 export const extraSongsByCategory = (category: ExtraCategory) => extraSongs.filter((s) => s.category === category)
 /** 按发行年份分组（升序），单曲架的年份隔板使用 */

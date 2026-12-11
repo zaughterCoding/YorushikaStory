@@ -27,7 +27,7 @@ function Row({ song, active }: { song: ExtraSong; active: boolean }) {
             {song.titleJa}
           </p>
           <p className="truncate text-xs text-mist">
-            {song.releaseDate} · {EXTRA_CATEGORY_LABEL[song.category].zh} · {song.tieIn.workTitleZh}
+            {song.releaseDate} · {EXTRA_CATEGORY_LABEL[song.category].zh} · {song.tieIn?.workTitleZh ?? "原创单曲"}
           </p>
         </div>
         <button

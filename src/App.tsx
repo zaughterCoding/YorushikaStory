@@ -22,7 +22,7 @@ import { useNininStore } from './store/useNininStore'
 import { useNatsuStore } from './store/useNatsuStore'
 import { EXTRAS_DEFAULT_SONG_ID, useExtrasStore } from './store/useExtrasStore'
 import { usePlayerStore } from './store/usePlayerStore'
-import { gentouSongById, gentouSongs, letterById, natsuSongById, natsuSongs, nininLetterById, plagChapterById, songArcId } from './data'
+import { extraSongById, gentouSongById, gentouSongs, letterById, natsuSongById, natsuSongs, nininLetterById, plagChapterById, songArcId } from './data'
 import { useTourStore } from './store/useTourStore'
 import { ArchiveView } from './views/ArchiveView'
 import { HomeView } from './views/HomeView'
@@ -229,6 +229,7 @@ function Backdrop({ inArc }: { inArc: boolean }) {
   const hallArcId = useRouteStore((s) => s.previewArcId ?? s.ambientArcId)
   const side = usePlagiarismStore((s) => s.side)
   const rolling = usePlayerStore((s) => s.playing && songArcId(s.loadedSongId) === 'plagiarism')
+  const extrasSpinning = usePlayerStore((s) => s.playing && songArcId(s.loadedSongId) === 'extras')
   const theme = useTheme()
   const redPen = useNininStore((s) => s.redPen)
   if (arcId === 'natsukusa') {
@@ -259,6 +260,20 @@ function Backdrop({ inArc }: { inArc: boolean }) {
         tone="manuscript"
         breath={redPen ? red : null}
         mood={{ colors, intensity: (theme === 'light' ? 1.05 : 1.2) * (redPen ? 1.15 : 1), transition: 1.4 }}
+      />
+    )
+  }
+  if (arcId === 'extras') {
+    // Part 6：唱片行的光晕漫反射当前单曲封套的 sleevePalette；落针播放时更亮一些
+    const song = extraSongById.get(activeSongId ?? '') ?? extraSongById.get(EXTRAS_DEFAULT_SONG_ID)!
+    const [base, main, dot] = song.sleevePalette
+    return (
+      <AmbientBackdrop
+        activeSongId={activeSongId}
+        activeMotifIds={[]}
+        perspective="amy"
+        tone="vinyl"
+        mood={{ colors: [main, dot, base, main], intensity: (theme === 'light' ? 1.1 : 1.3) * (extrasSpinning ? 1.15 : 1), transition: 1.4 }}
       />
     )
   }

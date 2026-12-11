@@ -910,7 +910,7 @@ if (Object.values(p6).every(Boolean)) {
     for (const x of list ?? []) arcOf.set(x.id, { arc, song: x })
   for (const id of xSong.keys()) if (arcOf.has(id)) err(`[${F('songs.json')}] id ${id} 与其他篇章曲目冲突`)
 
-  const CATEGORIES = ['tribute_cover', 'anime_tiein', 'drama_movie']
+  const CATEGORIES = ['tribute_cover', 'anime_tiein', 'drama_movie', 'standalone']
   const HEX = /^#[0-9a-fA-F]{6}$/
   const DATE = /^\d{4}-\d{2}-\d{2}$/
   {
@@ -923,8 +923,9 @@ if (Object.values(p6).every(Boolean)) {
       for (const k of ['titleJa', 'titleZh', 'storySummaryZh', 'categoryLabelZh', 'linerNoteZh']) if (!s[k]) err(`[${f}] ${s.id}.${k} 为空`)
       if (!DATE.test(s.releaseDate ?? '') || Number.isNaN(Date.parse(s.releaseDate))) err(`[${f}] ${s.id}.releaseDate 应为 YYYY-MM-DD`)
       else if (Number(s.releaseDate.slice(0, 4)) !== s.year) err(`[${f}] ${s.id}.year = ${s.year}，与 releaseDate ${s.releaseDate} 不符`)
+      // 独立新单没有联动出处，tieIn 可为 null；其余分类必须有出处卡片
       const t = s.tieIn
-      if (!t) err(`[${f}] ${s.id}.tieIn 缺失`)
+      if (!t && s.category !== 'standalone') err(`[${f}] ${s.id}.tieIn 缺失`)
       else for (const k of ['workTitleJa', 'workTitleZh', 'roleZh', 'connectionZh']) if (!t[k]) err(`[${f}] ${s.id}.tieIn.${k} 为空`)
       if (!Array.isArray(s.sleevePalette) || s.sleevePalette.length !== 3 || !s.sleevePalette.every((c) => HEX.test(c)))
         err(`[${f}] ${s.id}.sleevePalette 应为三个 #RRGGBB 色值`)

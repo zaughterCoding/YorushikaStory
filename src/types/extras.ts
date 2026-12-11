@@ -1,8 +1,11 @@
 // Part 6 · 拾遗馆：未收录进专辑的单曲、影视联动与致敬翻唱（src/data/arcs/extras/*.json）
 import type { BaseSong } from './index'
 
-/** 单曲类别：致敬翻唱企划 / 动画联动单曲 / 剧场版（影视）主题曲 */
-export type ExtraCategory = 'tribute_cover' | 'anime_tiein' | 'drama_movie'
+/**
+ * 单曲类别：致敬翻唱企划 / 动画联动单曲 / 剧场版（影视・CM）主题曲 / 独立新单（无联动的原创单曲）。
+ * standalone 目前尚无数据，单曲架上的「独立新单」筛选显示为 0 张、不可点。
+ */
+export type ExtraCategory = 'tribute_cover' | 'anime_tiein' | 'drama_movie' | 'standalone'
 
 /** 联动 / 致敬的出处卡片 */
 export interface ExtraTieIn {
@@ -25,7 +28,8 @@ export interface ExtraSong extends BaseSong {
   /** 歌词切片；空字符串 = 尚未补录（界面不渲染） */
   quoteJa: string
   quoteZh: string
-  tieIn: ExtraTieIn
+  /** 联动 / 致敬出处；独立新单为 null */
+  tieIn: ExtraTieIn | null
   /** 唱片内页式的策展短评 */
   linerNoteZh: string
   /** 黑胶封套三色：[底色, 主色, 点缀色]，均为 #RRGGBB */

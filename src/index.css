@@ -476,6 +476,13 @@
   [data-theme='dark'][data-arc='natsukusa'] .glass-panel {
     @apply border-white/[0.08] bg-[#131d2b]/70 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.75)];
   }
+  /* Part 6：亮色面板是唱片行的亚麻卡纸，深色是试听室的炭黑哑光 */
+  [data-arc='extras'] .glass-panel {
+    @apply border-[#e0ddd5] bg-[#faf9f6]/85 shadow-[0_10px_40px_-18px_rgba(26,27,30,0.25)];
+  }
+  [data-theme='dark'][data-arc='extras'] .glass-panel {
+    @apply border-white/[0.07] bg-[#171a20]/75 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)];
+  }
   /*
    * 日式 400 字原稿纸：20 × 20 方格（每格 --genko-cell），格与格之间留细行距；
    * 中央一道淡朱「版心」折线。只作底纹，正文照常横排。
@@ -955,6 +962,98 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .tape-reel {
+    animation: none;
+  }
+}
+
+/* ===== Part 6 · 拾遗馆：<html data-arc="extras"> =====
+ * 亮色「午后独立唱片行」：石膏 / 亚麻灰白底 × 哑光黑胶 × 拉丝银灰金属细节；各单曲封套以 sleevePalette 点缀
+ * 深色「深夜黑胶试听室」：深炭黑胶底 × 微暖琥珀转速指示灯
+ */
+:root[data-arc='extras'] {
+  --color-abyss: #f4f3ef;
+  --color-deep: #faf9f6;
+  --color-tide: #eae8e2;
+  --color-mist: #646b76;
+  --color-foam: #1a1b1e;
+  --color-veil: #1a1b1e;
+  --color-parchment: #faf9f6;
+  --color-parchment-ink: #1a1b1e;
+  --color-amy: #475569;
+  --color-elma: #b7791f;
+  --color-both: #64748b;
+  --color-accent: #3f4a5a;
+  --color-on-accent: #ffffff;
+  --graph-link: #cfccc4;
+  --graph-pill: rgb(250 249 246 / 0.95);
+  --graph-pill-stroke: rgb(63 74 90 / 0.35);
+  /* 唱机材质 */
+  --vinyl: #1a1b1e;
+  --vinyl-groove: rgb(255 255 255 / 0.06);
+  --vinyl-sheen: rgb(255 255 255 / 0.07);
+  --metal: #64748b;
+  --metal-hi: #cbd2db;
+  --metal-lo: #475569;
+  --plinth: #eae8e2;
+  --plinth-edge: #d9d6ce;
+  --platter: #2a2c31;
+  --lamp: #d9952f;
+  --lamp-off: #c9c4b8;
+}
+:root[data-theme='dark'][data-arc='extras'] {
+  --color-abyss: #0e1013;
+  --color-deep: #171a20;
+  --color-tide: #1f232b;
+  --color-mist: #8d95a3;
+  --color-foam: #e8e9ec;
+  --color-veil: #ffffff;
+  --color-parchment: #171a20;
+  --color-parchment-ink: #e8e9ec;
+  --color-amy: #b9c4d4;
+  --color-elma: #e5a952;
+  --color-both: #8d95a3;
+  --color-accent: #e5a952;
+  --color-on-accent: #0e1013;
+  --graph-link: #2b303a;
+  --graph-pill: rgb(23 26 32 / 0.92);
+  --graph-pill-stroke: rgb(229 169 82 / 0.4);
+  --vinyl: #0a0b0d;
+  --vinyl-groove: rgb(255 255 255 / 0.05);
+  --vinyl-sheen: rgb(255 255 255 / 0.06);
+  --metal: #8a94a3;
+  --metal-hi: #d5dbe3;
+  --metal-lo: #4b5361;
+  --plinth: #1b1e25;
+  --plinth-edge: #2a2e37;
+  --platter: #0f1115;
+  --lamp: #e5a952;
+  --lamp-off: #3a3428;
+}
+
+/* 黑胶转盘：45 RPM（每圈 1.333s）；暂停时停在当前角度，不回弹 */
+.vinyl-spin {
+  animation: vinyl-spin 1.333s linear infinite;
+  animation-play-state: paused;
+}
+.vinyl-spin.is-spinning {
+  animation-play-state: running;
+}
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* 转速指示灯：播放时微暖琥珀色轻呼吸 */
+.turntable-lamp.is-on {
+  animation: turntable-lamp 2.4s ease-in-out infinite;
+}
+@keyframes turntable-lamp {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spin,
+  .turntable-lamp.is-on {
     animation: none;
   }
 }
