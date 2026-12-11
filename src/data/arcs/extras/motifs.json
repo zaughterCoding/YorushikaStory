@@ -1,0 +1,224 @@
+{
+  "nodes": [
+    {
+      "id": "motif-sunset",
+      "labelJa": "斜陽",
+      "labelZh": "斜阳与余晖",
+      "category": "season",
+      "descriptionZh": "放学后倾斜洒进教室与街角的黄昏余晖，在《斜陽》与《茜》中承载着青春期藏匿的悸动与转瞬即逝的温柔。",
+      "weight": 9
+    },
+    {
+      "id": "motif-crimson",
+      "labelJa": "茜",
+      "labelZh": "茜色与晚霞",
+      "category": "color",
+      "descriptionZh": "比斜阳更为浓烈深沉的暮色茜红，象征心意逐渐明朗后染遍天际与记忆的温柔晚霞。",
+      "weight": 8
+    },
+    {
+      "id": "motif-bubble",
+      "labelJa": "あぶく・泡",
+      "labelZh": "泡沫与虚实",
+      "category": "object",
+      "descriptionZh": "《あぶく》的核心意象，喻指在心理博弈与同语反复间浮沉不定、一触即破的谎言与人心试探。",
+      "weight": 8
+    },
+    {
+      "id": "motif-tribute",
+      "labelJa": "トリビュート",
+      "labelZh": "致敬与重塑",
+      "category": "concept",
+      "descriptionZh": "串联井上阳水、CreepHyp 与 RADWIMPS 三首官方翻唱曲的核心命题，见证夜鹿以自身美学重塑经典的创作力。",
+      "weight": 9
+    },
+    {
+      "id": "motif-night",
+      "labelJa": "夜",
+      "labelZh": "黑夜",
+      "category": "object",
+      "descriptionZh": "《Make-up Shadow》中冷冽通透的昭和都市暗夜底色，映衬克制而妖冶的成人乐队质感。",
+      "weight": 6
+    },
+    {
+      "id": "motif-imitation",
+      "labelJa": "模倣",
+      "labelZh": "模仿与复制",
+      "category": "concept",
+      "descriptionZh": "贯通全站创作论的共享母题，在拾遗馆的致敬企划中转化为“跳出机械复刻、赋予原作新生命”的现实实践。",
+      "weight": 7
+    },
+    {
+      "id": "motif-art",
+      "labelJa": "芸術・創作",
+      "labelZh": "艺术与创作",
+      "category": "concept",
+      "descriptionZh": "无论在商业联动还是致敬翻唱中，始终保持独立审美与文学性的创作自觉。",
+      "weight": 8
+    },
+    {
+      "id": "motif-snow",
+      "labelJa": "雪・冬",
+      "labelZh": "雪与冬",
+      "category": "season",
+      "descriptionZh": "《テレパス》中覆盖无垠末世的苍茫雪海，在清脆轻盈的编曲里透出跨越寒风的温柔力量。",
+      "weight": 7
+    },
+    {
+      "id": "motif-wind",
+      "labelJa": "風",
+      "labelZh": "风",
+      "category": "object",
+      "descriptionZh": "既吹拂在《テレパス》的高空树冠，也托举着《雲を抜け風下へ私だけ》迎风穿云的孤勇身影。",
+      "weight": 9
+    },
+    {
+      "id": "motif-voice",
+      "labelJa": "声",
+      "labelZh": "声音",
+      "category": "concept",
+      "descriptionZh": "超越言语隔阂的心灵感应与跨越雪海寻找同类回音的微弱呼唤。",
+      "weight": 7
+    },
+    {
+      "id": "motif-journey",
+      "labelJa": "旅",
+      "labelZh": "旅途与逃亡",
+      "category": "concept",
+      "descriptionZh": "从《テレパス》穿越高空雪海的探索，到《雲を抜け風下へ私だけ》独自穿行原野与云海的洒脱远行。",
+      "weight": 8
+    },
+    {
+      "id": "motif-youth",
+      "labelJa": "少年・青春",
+      "labelZh": "少年与青春",
+      "category": "concept",
+      "descriptionZh": "贯穿《斜陽》与《茜》的青涩心动底色，记录少年少女在黄昏微光下笨拙而真挚的情感成长。",
+      "weight": 8
+    },
+    {
+      "id": "motif-summer",
+      "labelJa": "夏",
+      "labelZh": "夏天",
+      "category": "season",
+      "descriptionZh": "连接《斜陽》的放学黄昏与《憂、燦々》炽热眩晕的盛夏午后，延续夜鹿最鲜明的季节印记。",
+      "weight": 8
+    },
+    {
+      "id": "motif-book",
+      "labelJa": "本・文学",
+      "labelZh": "书页与阅读",
+      "category": "object",
+      "descriptionZh": "即便在独立联动单曲中依然未曾缺席的文学锚点，借太宰治《斜阳》为现代青春注入古典诗意。",
+      "weight": 7
+    },
+    {
+      "id": "motif-sun",
+      "labelJa": "太陽・晴れ",
+      "labelZh": "晴空与太阳",
+      "category": "object",
+      "descriptionZh": "在《憂、燦々》中耀眼倾泻的盛夏日光，让忧郁与灿烂在同一片明朗声场中交汇。",
+      "weight": 7
+    },
+    {
+      "id": "motif-music",
+      "labelJa": "音楽",
+      "labelZh": "音乐",
+      "category": "concept",
+      "descriptionZh": "借由官方致敬合辑与其他世代日本摇滚乐队展开的纯粹乐队编曲对话。",
+      "weight": 8
+    },
+    {
+      "id": "motif-rebellion",
+      "labelJa": "反抗・問い",
+      "labelZh": "反叛与质问",
+      "category": "concept",
+      "descriptionZh": "在《DARMA GRAND PRIX》中彻底释放的辛辣反讽与疾走硬核摇滚锋芒。",
+      "weight": 7
+    },
+    {
+      "id": "motif-fire",
+      "labelJa": "火",
+      "labelZh": "火焰与焚烧",
+      "category": "object",
+      "descriptionZh": "致敬翻唱中罕见燃起的激烈摇滚能量与极具戏剧张力的炽热律动。",
+      "weight": 6
+    },
+    {
+      "id": "motif-memory",
+      "labelJa": "記憶",
+      "labelZh": "记忆与遗忘",
+      "category": "emotion",
+      "descriptionZh": "在《茜》的浓烈晚霞里被温柔珍藏、跨越三年时光迎来圆满回响的青春记忆。",
+      "weight": 7
+    },
+    {
+      "id": "motif-lie",
+      "labelJa": "嘘",
+      "labelZh": "谎言与伪装",
+      "category": "concept",
+      "descriptionZh": "《あぶく》中层层嵌套的欺诈博弈与真假难辨的试探，与 Part 3、Part 5 的谎言母题隔空呼应。",
+      "weight": 8
+    },
+    {
+      "id": "motif-sea",
+      "labelJa": "海・水",
+      "labelZh": "海与水",
+      "category": "object",
+      "descriptionZh": "承载浮沉泡沫的深蓝水面，映照出虚实交错的微光与暗流。",
+      "weight": 6
+    },
+    {
+      "id": "motif-quotation",
+      "labelJa": "引用",
+      "labelZh": "引用与转述",
+      "category": "concept",
+      "descriptionZh": "承接《二人称》语词思辨的余韵，在《あぶく》中演化为极具知性戏谑感的同语反复修辞。",
+      "weight": 7
+    },
+    {
+      "id": "motif-cloud",
+      "labelJa": "雲",
+      "labelZh": "夏云与远方",
+      "category": "object",
+      "descriptionZh": "从早期仰望停驻的白云，蜕变为《雲を抜け風下へ私だけ》中迎风穿行而过的辽阔云海。",
+      "weight": 8
+    },
+    {
+      "id": "motif-flower",
+      "labelJa": "花",
+      "labelZh": "花",
+      "category": "object",
+      "descriptionZh": "掠过原野与疾风时擦肩而过的鲜活花丛，点亮独行旅途中的五感复苏。",
+      "weight": 6
+    }
+  ],
+  "links": [
+    { "source": "motif-sunset", "target": "motif-crimson", "relationZh": "从倾斜斜阳加深为满天茜色暮光" },
+    { "source": "motif-sunset", "target": "motif-youth", "relationZh": "以黄昏余晖映照青春期藏匿的心动" },
+    { "source": "motif-sunset", "target": "motif-book", "relationZh": "化用太宰治名作《斜阳》的文学转译" },
+    { "source": "motif-crimson", "target": "motif-memory", "relationZh": "将晚霞余晖封存进珍贵的青春记忆" },
+    { "source": "motif-tribute", "target": "motif-imitation", "relationZh": "在致敬翻唱中以自身美学重塑经典" },
+    { "source": "motif-tribute", "target": "motif-music", "relationZh": "跨越世代的日本摇滚与民谣音乐对话" },
+    { "source": "motif-imitation", "target": "motif-art", "relationZh": "跳出机械复刻、赋予原作新生命的艺术重塑" },
+    { "source": "motif-night", "target": "motif-art", "relationZh": "昭和都市暗夜与克制冷冽的编曲美学" },
+    { "source": "motif-snow", "target": "motif-wind", "relationZh": "掠过无垠雪海与高空巨树的凛冽寒风" },
+    { "source": "motif-voice", "target": "motif-journey", "relationZh": "跨越孤寂旅途、无需言语的心灵回音" },
+    { "source": "motif-summer", "target": "motif-sun", "relationZh": "盛夏午后灿烂又带着眩晕感的日光" },
+    { "source": "motif-rebellion", "target": "motif-fire", "relationZh": "疾走反讽与迸发而出的硬核摇滚火焰" },
+    { "source": "motif-bubble", "target": "motif-lie", "relationZh": "水面浮沉、一触即破的谎言与心理博弈" },
+    { "source": "motif-bubble", "target": "motif-sea", "relationZh": "浮沉于深蓝水面之上的透明泡沫" },
+    { "source": "motif-lie", "target": "motif-quotation", "relationZh": "同语反复的文字游戏与虚实辩证" },
+    { "source": "motif-cloud", "target": "motif-wind", "relationZh": "穿云而过、迎风独行的辽阔气流" },
+    { "source": "motif-wind", "target": "motif-flower", "relationZh": "迎风穿过花丛与原野的清爽生命力" },
+    { "source": "motif-cloud", "target": "motif-journey", "relationZh": "不被流俗束缚、独自穿行云海的孤勇旅途" },
+    { "source": "motif-tribute", "target": "song-extra-01", "relationZh": "以冷冽乐队质感重塑井上阳水经典" },
+    { "source": "motif-snow", "target": "song-extra-02", "relationZh": "跨越无垠雪海高空的心灵感应" },
+    { "source": "motif-sunset", "target": "song-extra-03", "relationZh": "以倾斜黄昏日光比喻藏匿的青春心意" },
+    { "source": "motif-sun", "target": "song-extra-04", "relationZh": "忧郁与灿烂交织的盛夏致敬翻唱" },
+    { "source": "motif-rebellion", "target": "song-extra-05", "relationZh": "释放硬核摇滚张力的疾走致敬演绎" },
+    { "source": "motif-crimson", "target": "song-extra-06", "relationZh": "将黄昏悸动染成满天茜色的剧场版回响" },
+    { "source": "motif-bubble", "target": "song-extra-07", "relationZh": "同语反复与谎言博弈间浮沉的透明泡沫" },
+    { "source": "motif-cloud", "target": "song-extra-08", "relationZh": "迎风穿云、凭五感独自破局的孤勇旅途" }
+  ]
+}

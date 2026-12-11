@@ -1,0 +1,282 @@
+[
+  {
+    "id": "inter-extra-01",
+    "arc": "extras",
+    "type": "literature",
+    "titleZh": "《斜陽》× 太宰治《斜阳》：没落美学与青春微光的温柔转译",
+    "references": [
+      {
+        "songId": "song-extra-03",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "太宰治",
+      "workTitle": "《斜阳》",
+      "originalQuote": "人是为了恋爱与革命而生的。",
+      "connectionZh": "歌曲借用太宰治笔下象征贵族没落的“斜阳”意象，剥离战后颓废的沉重底色，将其轻柔改写为放学后倾斜洒进教室、令人不敢直视的青春心动。"
+    },
+    "analysisZh": "太宰治的《斜阳》以沉郁笔触书写旧时代崩塌与飞蛾扑火般的恋爱；n-buna 在联动《我心里危险的东西》时保留了“黄昏余晖”的微妙晕眩感，却用明朗摇曳的吉他把没落感化作少年少女试探彼此心意时的羞涩与微光，完成了一次极其轻盈的古典文学现代转译。",
+    "motifIds": ["motif-sunset", "motif-youth", "motif-book", "motif-summer"]
+  },
+  {
+    "id": "inter-extra-02",
+    "arc": "extras",
+    "type": "tie_in",
+    "titleZh": "《斜陽》×《茜》：《我心里危险的东西》跨越三年的黄昏色彩双部曲",
+    "references": [
+      {
+        "songId": "song-extra-03",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-extra-06",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "2023 年 TV 第 1 季片头曲《斜陽》捕捉的是尚在试探、微微刺眼的午后斜阳；三年后为剧场版写下的主题曲《茜》，则将这抹光色进一步沉淀为浓烈而坦率的满天茜色晚霞。两首未收录进正式概念专辑的单曲，在银幕内外自然拼合出一段从青涩试探到心意相通的色彩成长史。",
+    "motifIds": ["motif-sunset", "motif-crimson", "motif-youth", "motif-memory"]
+  },
+  {
+    "id": "inter-extra-03",
+    "arc": "extras",
+    "type": "tie_in",
+    "titleZh": "《テレパス》×《大雪海的卡纳》：雪海高空的无声心灵感应",
+    "references": [
+      {
+        "songId": "song-extra-02",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "面对贰瓶勉原作中寂寥宏大、被巨树与无垠雪海隔绝的末世世界观，n-buna 没有采用厚重史诗配器，而是以清脆拨弦与跳跃打击乐模拟高空寒风的通透回响。以“心灵感应（Telepath）”为核，歌曲将人与人跨越隔阂、无需言语便能确认彼此存在的微弱羁绊温柔托起。",
+    "motifIds": ["motif-snow", "motif-wind", "motif-voice", "motif-journey"]
+  },
+  {
+    "id": "inter-extra-04",
+    "arc": "extras",
+    "type": "tie_in",
+    "titleZh": "《あぶく》×《LIAR GAME》：同语反复与谎言博弈的透明泡沫",
+    "references": [
+      {
+        "songId": "song-extra-07",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "为 TV 动画《欺诈游戏》量身打造的《あぶく》，巧妙借用逻辑学与修辞中的“同语反复（Tautology）”作为结构核心。在诡谲灵巧的节拍中，层层嵌套的谎言、心理试探与自我证明如同水面浮沉的泡沫，既折射出博弈场的锋利张力，又暗含一触即破的虚妄反讽。",
+    "motifIds": ["motif-bubble", "motif-lie", "motif-quotation", "motif-sea"]
+  },
+  {
+    "id": "inter-extra-05",
+    "arc": "extras",
+    "type": "literature",
+    "titleZh": "《雲を抜け風下へ私だけ》× 庄子“浑沌”寓言与《药屋少女的呢喃》",
+    "references": [
+      {
+        "songId": "song-extra-08",
+        "lyricJa": "風を受け、花を抜け 雲を抜け風下へ私だけ",
+        "lyricZh": "迎着风、穿过花丛，穿过云层、风下唯有我一人",
+        "timestampSec": null
+      }
+    ],
+    "literature": {
+      "author": "庄子",
+      "workTitle": "《庄子·应帝王》",
+      "originalQuote": "日凿一窍，七日而浑沌死。",
+      "connectionZh": "歌曲以中国古代神话中无七窍的“浑沌”为创作构想，反其道而行之，描绘旅人在穿云迎风的独行中逐步找回五感、以澄澈感官重新拥抱世界的过程。"
+    },
+    "analysisZh": "作为《药屋少女的呢喃》第 3 季片头曲，歌曲将古典季语与疾走清爽的乐队声景融为一体。孤身穿行原野与骤雨、凭敏锐感官洞察万物而不被流俗束缚的旅人姿态，既是对“浑沌开窍”寓言的诗意改写，也与猫猫在迷雾中独自破局的鲜活灵魂严丝合缝。",
+    "motifIds": ["motif-cloud", "motif-wind", "motif-journey", "motif-flower"]
+  },
+  {
+    "id": "inter-extra-06",
+    "arc": "extras",
+    "type": "tribute",
+    "titleZh": "《Make-up Shadow》× 井上阳水：昭和都市暗夜的冷冽重塑",
+    "references": [
+      {
+        "songId": "song-extra-01",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "井上阳水 1993 年的原曲以浓郁粘稠的昭和成人都市感著称；夜鹿在致敬合辑中大刀阔斧地抽离了原曲的厚重暖调，换上干净利落的现代吉他层次与 suis 克制冷冽的声线。一次看似颠覆的留白改编，反而把歌中隐藏的都市疏离与暗夜阴影衬托得更加锐利。",
+    "motifIds": ["motif-tribute", "motif-night", "motif-imitation", "motif-art"]
+  },
+  {
+    "id": "inter-extra-07",
+    "arc": "extras",
+    "type": "tribute",
+    "titleZh": "《憂、燦々》× CreepHyp：夏日眩晕感的两代独立摇滚对话",
+    "references": [
+      {
+        "songId": "song-extra-04",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "CreepHyp 原曲以尾崎世界观极具辨识度的尖锐假音唱出黏稠躁动的盛夏爱恋；夜鹿的翻唱版本则保留了原曲跃动的夏日脉搏，同时注入 n-buna 标志性的青蓝透明感与清亮吉他声场，让“忧郁”与“灿烂”在盛夏午后的微风里达成奇妙平衡。",
+    "motifIds": ["motif-tribute", "motif-sun", "motif-summer", "motif-music"]
+  },
+  {
+    "id": "inter-extra-08",
+    "arc": "extras",
+    "type": "tribute",
+    "titleZh": "《DARMA GRAND PRIX》× RADWIMPS：疾走反讽与硬核摇滚张力",
+    "references": [
+      {
+        "songId": "song-extra-05",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "受邀参与 RADWIMPS 出道 20 周年致敬专辑时，夜鹿刻意避开抒情金曲，挑中节奏刁钻、充满辛辣反讽的《DARMA GRAND PRIX》。凌厉密集的器乐编排与极具戏剧张力的演绎，展现出夜鹿在文雅抒情之外潜藏的硬核摇滚爆发力。",
+    "motifIds": ["motif-tribute", "motif-rebellion", "motif-music", "motif-fire"]
+  },
+  {
+    "id": "inter-extra-09",
+    "arc": "cross-arc",
+    "type": "cross_arc",
+    "titleZh": "跨篇章冬雪谱系：《テレパス》× Part 4《雪国》与 Part 1《冬眠》",
+    "references": [
+      {
+        "songId": "song-extra-02",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-gentou-05",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-makeinu-08",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "在以盛夏为底色的夜鹿曲库中，每一首“雪与冬”的作品都弥足珍贵：Part 1《冬眠》是躲入寒冬蛰伏避世，Part 4《雪国》是穿过隧道后的洁白物哀，而拾遗馆的《テレパス》则把冰雪意象拓展至辽阔高空，用轻盈清澈的旋律赋予凛冬前所未有的前行温度。",
+    "motifIds": ["motif-snow", "motif-wind", "motif-journey"]
+  },
+  {
+    "id": "inter-extra-10",
+    "arc": "cross-arc",
+    "type": "cross_arc",
+    "titleZh": "跨篇章谎言谱系：《あぶく》× Part 5《へび》与 Part 3《嘘月》",
+    "references": [
+      {
+        "songId": "song-extra-07",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-15",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-sousaku-05",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "“谎言”在夜鹿宇宙中呈现出多面棱镜般的质感：在 Part 3《嘘月》里它是包裹告别的温柔善意，在 Part 5《へび》中它是书信悬疑里令人战栗的隐瞒裂痕，到了后《二人称》时代的《あぶく》，则升格为借同语反复把玩虚实边界的知性博弈泡沫。",
+    "motifIds": ["motif-bubble", "motif-lie", "motif-quotation"]
+  },
+  {
+    "id": "inter-extra-11",
+    "arc": "cross-arc",
+    "type": "cross_arc",
+    "titleZh": "跨篇章行云谱系：《雲を抜け風下へ私だけ》× Part 1《雲と幽霊》× Part 5《雲になる》",
+    "references": [
+      {
+        "songId": "song-extra-08",
+        "lyricJa": "風を受け、花を抜け 雲を抜け風下へ私だけ",
+        "lyricZh": "迎着风、穿过花丛，穿过云层、风下唯有我一人",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-natsukusa-07",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-nininshou-02",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "从 2017 年《雲と幽霊》里静静仰望白云的透明忧伤，到 2026 年初《雲になる》中借流云试探远方的少年诗稿，再到同年秋季《雲を抜け風下へ私だけ》直接迎风穿云、独自疾行于原野之上——横跨近十年的“云”意象，清晰勾勒出夜鹿从仰望停留走向自由穿行的视野蜕变。",
+    "motifIds": ["motif-cloud", "motif-wind", "motif-flower"]
+  },
+  {
+    "id": "inter-extra-12",
+    "arc": "cross-arc",
+    "type": "cross_arc",
+    "titleZh": "跨篇章创作论：三首致敬翻唱 × Part 2《歩く》与 Part 3《盗作》的重塑之道",
+    "references": [
+      {
+        "songId": "song-extra-01",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-extra-04",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-extra-05",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-elma-08",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      },
+      {
+        "songId": "song-tousaku-09",
+        "lyricJa": "",
+        "lyricZh": "",
+        "timestampSec": null
+      }
+    ],
+    "literature": null,
+    "analysisZh": "夜鹿在 Part 2 与 Part 3 中反复探讨“模仿、盗作与自我表达”的哲学边界；而拾遗馆中横跨 2019 至 2025 年的三首官方致敬翻唱，恰恰构成了这套创作论在现实音乐工业中的最佳注脚——唯有真正消化前辈经典并注入自身心跳，翻唱才能成为极具生命力的二次创作。",
+    "motifIds": ["motif-tribute", "motif-imitation", "motif-art", "motif-music"]
+  }
+]
