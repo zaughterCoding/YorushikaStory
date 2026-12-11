@@ -2,7 +2,7 @@
 import { create } from 'zustand'
 import type { Location, LocationPhoto } from '../../types'
 
-export const REPO_URL = 'https://github.com/zaughterCoding/YorushikaStory'
+export const REPO_URL = 'https://github.com/zaughterCoding/YorushikaArchive'
 
 /** 本地 WebP 的完整地址：BASE_URL 在 GitHub Pages（base: './'）与本地开发下都正确 */
 export const photoSrc = (photo: LocationPhoto) => `${import.meta.env.BASE_URL}${photo.url.replace(/^\/+/, '')}`

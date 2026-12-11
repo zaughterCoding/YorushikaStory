@@ -24,7 +24,7 @@ const PUBLIC_SUBDIR = 'images/arcs/gentou/artworks'
 const OUT_DIR = join(ROOT, 'public', ...PUBLIC_SUBDIR.split('/'))
 const TMP_DIR = join(ROOT, 'node_modules', '.cache', 'gentou-artworks')
 const API = 'https://commons.wikimedia.org/w/api.php'
-const UA = 'YorushikaArchive-ArtworkFetcher/1.0 (https://github.com/zaughterCoding/YorushikaStory)'
+const UA = 'YorushikaArchive-ArtworkFetcher/1.0 (https://github.com/zaughterCoding/YorushikaArchive)'
 
 /** 长边上限与单张体积目标：聚焦大画框 ~640px 宽，按 2x 屏取 1400 */
 const MAX_EDGE = 1400

@@ -1,66 +1,95 @@
-# YORUSHIKA ARCHIVE：时空书信与文学宇宙
+# YORUSHIKA ARCHIVE · ヨルシカ文学・音楽アーカイブ
 
-以 ヨルシカ《だから僕は音楽を辞めた》《エルマ》为核心的非盈利同人考据 Web 应用：在 2.5D 瑞典地图上跟随艾米与艾尔玛的双视角旅程，阅读书信与日记，追溯曲目之间、曲目与文学之间的互文。
+> **六间展厅，一座为夜鹿而设的交互式文学与音乐虚拟博物馆（2017–2026 · 118 曲全归档）**
 
-## 功能
+以 **极简日系当代美术馆 × 实体媒介拟物美学** 为设计语言，将ヨルシカ（Yorushika）自 2017 年出道至 2026 年的六大时代作品，转化为六种截然不同的可交互实体艺术载体；支持全局 **「☀ 夏日白昼」/「☾ 八月月光」** 双主题无缝切换，兼容桌面端与移动端（`< 768px`）。
 
-**故事导览**：首次访问会弹出序章卡片，可一键开启 7 站沉浸式导览——全屏地图随剧情飞往每一处圣地，解说卡片附带「播放这一幕的曲目」与可展开的文学 / 互文彩蛋；顶栏「开启导览」可随时重看。导览脚本见 `src/data/tourStops.ts`（引用同样由 `npm run validate` 检查）。
+---
 
-| 视图 | 内容 |
-|---|---|
-| 時空の書信 | 2.5D 暗色地图（艾米暖金虚线 / 艾尔玛青色实线路线）、叙事时间轴与镜头 `flyTo` 双向联动；羊皮纸信笺阅读器与呼应篇跳转；多对多互文共鸣卡与文学溯源；d3-force 意象星图与全局高亮 |
-| 文学の交点 | 全部互文条目索引，可按类型 / 文学源流 / 意象筛选 |
-| 聖地巡礼 | 按区域分组的圣地清单：考据置信度、取景提示、外部地图链接 |
-| 考証図鑑 | 双专辑逐轨对照图鉴，可搜索与按意象筛选 |
+## 六つの展示室（六大常设展厅）
 
-顶部可在「☀ 夏日白昼」（默认亮色，CartoDB Positron 底图）与「☾ 八月月光」（深色，CartoDB Dark Matter 底图）之间切换，选择会记在本地。
+每一间展厅都依据对应专辑的实体特典与核心气质，独立打造了专属交互媒介、故事导览与多个考据子视图：
 
-右上角胶囊播放器（手机端为底部迷你播放条）：全站音频统一托管在 **Cloudflare R2**，按 `${VITE_AUDIO_BASE_URL}/${song.id}.m4a` 直链播放，由 Web Audio API 驱动音波动画。播放器是全局单例，在 Home 与各展厅之间切换时不会中断；尚未上传的曲目会提示「音源暂未归档」。
+| 展厅 | 时代 / 收录作品 | 实体载体与核心交互 | 子视图与曲目 |
+| :--- | :--- | :--- | :--- |
+| **Part 01 · 夏草と負け犬** | 2017–2018<br>《夏草が邪魔をする》<br>《負け犬にアンコールはいらない》 | **35mm 胶片放映室**：带齿孔的横向胶片轨、透光大放映窗、复古橙红发行日期戳（`'17 06 28` / `'18 05 09`）、日影字幕金句与大图灯箱 | 16 曲（含 5 首纯音乐）<br>胶片放映 · 意象萌芽 · 双专胶卷 · 5 站导览 |
+| **Part 02 · 時空の書信** | 2019<br>《だから僕は音楽を辞めた》<br>《エルマ》 | **2.5D 瑞典地图与木箱书信**：MapLibre 斯德哥尔摩 / 维斯比圣地地图、Amy/Elma 双视角时间轴联动、圆形邮戳羊皮纸信笺与实景照片灯箱 | 28 曲（含 8 首纯音乐）<br>時空の書信 · 文学の交点 · 聖地巡礼 · 考証図鑑 · 7 站导览 |
+| **Part 03 · 盗作と創作** | 2020–2021<br>《盗作》<br>《創作》 | **双面旧卡带与小说档案**：可翻面 3D 卡带（Side A 深沉暗调 ⇄ Side B 留白暖白）、播放联动卷轴旋转、12 章小说阅读器与《創作》Type-B「无 CD 空盒」留白彩蛋 | 19 曲（含 5 首纯音乐）<br>双面卡带 · 盗作与溯源 · 曲目陈列 · 5 站导览 |
+| **Part 04 · 幻燈** | 2023<br>《幻燈》 | **纯白线上美术馆**：25 幅配对世界名画画廊、程序化画框、一键进入全屏暗室的 **「熄灯赏画模式」**（画作 `palette` 环境柔光 + 画集限定展品徽标）与 14 部世界文学名著书架 | 25 曲（含 9 首纯音乐）<br>画廊 · 文学书架 · 画集图鉴 · 6 站导览 |
+| **Part 05 · 二人称** | 2026<br>《二人称》 | **胡桃木书桌与茶封筒**：可拆封棉绳牛皮纸信封、对折日式 400 字原稿纸、按 `R` 键触发 **「先生の朱筆添削」**（红笔错峰描红动画、跨中缝手绘红线与朱砂方印落印） | 22 曲（含 2 首纯音乐）<br>书简原稿 · 引用与互文 · 全曲目目录 · 6 站导览 |
+| **Part 06 · 拾遺館** | 2019–2026<br>影视联动单曲与致敬翻唱 | **7 寸黑胶抽片架与交互式唱机**：点击「落针试听」触发唱臂旋转落盘与黑胶转动、与全局播放器双向同步，配 `ADMIT ONE` 影视联动票根与发行年表 | 8 曲（持续更新）<br>黑胶唱机 · 联动与出处 · 发行年表 · 5 站导览 |
 
-### 音源配置
+---
 
-1. 复制 `.env.example` 为 `.env.local`，把 `VITE_AUDIO_BASE_URL` 改成 R2 桶的公开访问地址（自定义域名或 `r2.dev` 子域名）。
-2. R2 桶需配置 CORS：允许站点域名（及本地开发的 `http://localhost:5173`）以 `GET` / `HEAD` 访问，并允许 `Range` 请求头。频谱动画依赖跨域音频，缺少 CORS 时音频会加载失败。
-3. GitHub Pages 构建时从仓库变量读取：在 **Settings → Secrets and variables → Actions → Variables** 新建 `VITE_AUDIO_BASE_URL`。
+## 核心特色与全站功能
 
-## 技术栈
+- **全宇宙意象星图（2017–2026）**：在 Home 总大厅串联 6 大展厅的跨篇章共通母题（夏、花、月、夜、海、幽灵等），悬停/点击点亮跨展厅渐变发光贝塞尔轨迹，按年代展示同一意象在十年间的语义流变并一键直达展厅或试听。
+- **跨时代重录曲目 A/B 时空对比听**：精选三首跨越数年的重录名曲——《靴の花火》（2017 ⇄ 2023）、《爆弾魔》（2018 ⇄ 2020）、《ヒッチコック》（2018 ⇄ 2026），支持在首页陈列架与播放器浮窗中**同步当前播放进度一键无缝切听**，直听编曲与声线的时光质变。
+- **全站 `⌘K` / `Ctrl+K` 档案馆检索**：零依赖前端毫秒级模糊检索（兼容全半角、拉丁变音符与假名转换），覆盖全部 118 曲、世界文学原著与作家、瑞典地标及跨篇章意象；支持直接试听与跨展厅精准高亮空降。
+- **跨展厅全局音频播放器**：原生 HTML5 `<audio>` 单例 + Web Audio API 实时频谱动画，跨大厅与展厅续播不中断；支持 `Space` 全局播放/暂停、`展厅顺序 / 单曲循环 / 全馆随机漫游` 三种播放模式、可折叠播放队列、一键回跳所属展厅，以及互文卡片的一键试听与时间戳精准空降（`playSongAt`）。
+- **夜鹿美术馆集章观展票根**：纯本地持久化记录 6 枚定制 SVG 展厅印章与听歌足迹，集齐 6/6 解锁金色「全馆巡礼达成」徽标，并支持零外部依赖的 **2x Retina 高清纪念票根 PNG 导出**；另藏有 8 月 31 日 / 深夜开馆限定问候等克制彩蛋。
 
-Vite 6 · React 19 · TypeScript · Tailwind CSS 4 · Zustand · MapLibre GL（CartoDB Dark Matter 底图，免 Key）· d3-force · framer-motion · lucide-react
+---
 
-## 开发
+## 技术栈与目录结构
+
+- **核心技术栈**：Vite 6 · React 19 · TypeScript · Tailwind CSS v4 · Zustand · Framer Motion · MapLibre GL JS · D3-force · Lucide React
+- **音频架构**：原生 `<audio>` + Web Audio `AnalyserNode`（`crossOrigin="anonymous"`），全站音频由 `VITE_AUDIO_BASE_URL` 驱动按 `${baseUrl}/${song.id}.m4a` 直链加载，托管于 Cloudflare R2。
+
+```text
+YorushikaArchive/
+├── public/images/
+│   ├── covers/          # 官方专辑高清封面（WebP）
+│   ├── extras/          # Part 6 单曲高清封面（WebP）
+│   ├── gentou/          # Part 4 配对公版世界名画（WebP）
+│   ├── locations/       # Part 2 瑞典圣地实景照片（WebP）
+│   └── natsukusa/       # Part 1 专属 16 帧 35mm 胶片空镜（WebP）
+├── scripts/             # 数据校验（validate-data.mjs）与静态资源抓取脚本
+└── src/
+    ├── audio/           # 全局单例音频引擎与 Web Audio 频谱分析
+    ├── components/      # 六大展厅实体拟物组件、播放器、星图、检索、观展票根
+    ├── config/arcs.ts   # 六大展厅元数据与路由注册表
+    ├── data/
+    │   ├── arcs/        # 六大展厅独立结构化 JSON 档案（118 曲）
+    │   ├── globalMotifs.ts   # 跨篇章全宇宙意象聚合
+    │   ├── rerecordings.ts   # 三组跨时代重录曲对照配置
+    │   └── index.ts     # 全局统一数据导出
+    ├── store/           # Zustand 状态管理（路由、播放器、检索、集章护照与各展厅状态）
+    └── views/           # Home 总大厅与 6 大展厅主视图
+```
+
+---
+
+## 本地开发与二次部署
+
+需要 **Node.js 20+**。
 
 ```bash
 npm install
-npm run dev        # 本地开发
-npm run validate   # 数据体检：JSON 语法、ID 断链、双向引用一致性
-npm run build      # 体检 + 类型检查 + 生产构建
-npm run preview    # 预览生产构建
+npm run dev        # 启动本地开发服务器
+npm run typecheck  # TypeScript 类型检查
+npm run validate   # 全站数据体检（JSON 语法、ID 断链、双向引用一致性）
+npm run build      # 生产构建
+npm run preview    # 预览生产构建产物
 ```
 
-需要 Node.js 20+。
+### 音频源配置（`VITE_AUDIO_BASE_URL`）
 
-## 部署（GitHub Pages）
+1. 复制 `.env.example` 为 `.env.local`，填写您自己的音频托管根路径（支持 Cloudflare R2 自定义域名、对象存储或静态文件服务），音频文件按 `<song.id>.m4a` 命名存放。
+2. 若使用跨源对象存储（如 Cloudflare R2），请为存储桶配置 CORS 规则，允许站点域名（及本地开发 `http://localhost:5173`）的 `GET`、`HEAD` 方法与 `Range` 请求头，以支持拖动进度与 Web Audio 频谱动画。
+3. **GitHub Pages 自动部署**：仓库内置 `.github/workflows/deploy.yml` 且 `vite.config.ts` 使用相对路径 `base: './'`。在仓库 **Settings → Secrets and variables → Actions → Variables** 配置 `VITE_AUDIO_BASE_URL`，并在 **Settings → Pages** 选择 **GitHub Actions** 即可在每次推送 `main` 时自动构建发布。
 
-仓库已包含 `.github/workflows/deploy.yml`。首次使用：在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，之后每次推送到 `main` 都会自动构建并部署。`vite.config.ts` 使用 `base: './'`，部署在任意子路径下都无需修改配置；视图通过 URL hash 切换，可直接分享：`#/` 为 Home 档案总大厅，Part 2 位于 `#/arc/amy-elma/<view>`（如 `#/arc/amy-elma/pilgrimage`）；v1.0 旧链接 `#/letters`、`#/pilgrimage` 等会自动重定向，未知路径回到大厅。篇章注册表见 `src/config/arcs.ts`，篇章数据目录规范见 `src/data/arcs/README.md`。
+---
 
-## 数据
+## 开源协议与版权声明 (License)
 
-Part 2 的 5 个 JSON 位于 `src/data/arcs/amy-elma/`，是唯一数据源（统一经 `src/data/index.ts` 导出），类型契约见 `src/types/index.ts`：
+本项目对程序代码、整理数据与视觉素材采用分层说明：
 
-| 文件 | 内容 |
-|---|---|
-| `songs.json` | 双专 28 首曲目，含视角、取景地、意象（音频按曲目 `id` 对应 R2 上的 `<id>.m4a`） |
-| `locations.json` | 瑞典圣地坐标与考据置信度 |
-| `letters.json` | 艾米书信 / 艾尔玛日记，`echoLetterIds` 指向另一视角的呼应篇 |
-| `intertextuality.json` | 多对多互文条目，`literature` 可为 `null` |
-| `motifs.json` | 意象图谱（节点 + 意象↔意象 / 意象↔曲目连线） |
-
-所有核心实体带 `arc` 字段，为扩展至夜鹿全专辑预留。新增曲目时把音频以 `<id>.m4a` 上传到 R2 即可播放；修改数据后运行 `npm run validate` 检查引用完整性。
-
-### 扩展插槽
-
-`<AmbientBackdrop activeSongId activeMotifIds perspective renderer />` 位于所有面板之下（`fixed inset-0 -z-10`）。v1.0 为氛围光晕渐变；v2.0 可将 `renderer` 切换为 `canvas` / `webgl`，在 `SceneSlot` 中挂载生成式夏日风景，而无需改动其他组件。
-
-## 声明
-
-本项目为非盈利粉丝同人考据，与 ヨルシカ / n-buna / suis 及其所属公司无任何关联。歌词片段、曲名等著作权归原权利人所有，仅作评论与研究引用；地点考据含推测成分，仅供参考。
+- **程序源代码（`src/` 等前端代码与样式）**：采用 [GNU AGPL-3.0](LICENSE) 协议开源。
+  - 允许自由学习、修改与非商用部署；若您将本项目（或修改后的版本）部署为在线服务，**必须保留代码原作者署名，并将修改后的源代码以相同协议开源**。
+- **考据文本与结构化数据（`src/data/`）**：**不主张版权与署名权（参考 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans) 开放）**。
+  - 本部分为基于公开发行信息、文学作品脉络、粉丝社区常见解读及 AI 辅助整理而成的非营利汇总，可能包含主观解读或疏漏，欢迎提交 Issue 或 PR 勘误。
+- **展厅氛围配图（如 `public/images/natsukusa/` 等）**：**由 AI 辅助生成，不主张版权（CC0）**。
+  - 仅用于营造展厅视觉氛围，**并非ヨルシカ官方美术作品**。
+- **第三方版权说明**：本项目涉及的ヨルシカ（Yorushika）音乐、官方专辑/单曲封面及文学原著版权均归原权利方所有，本站仅作非营利性艺术归档与爱好者交流之用。
+- **音频资源说明**：本站音频托管于个人 Cloudflare R2 并开启了防盗链保护，二次部署时请自行配置您合法持有的本地或云端音源（`VITE_AUDIO_BASE_URL`）。

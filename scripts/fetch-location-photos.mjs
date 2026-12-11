@@ -21,7 +21,7 @@ const OUT_DIR = join(ROOT, 'public', 'images', 'locations')
 const TMP_DIR = join(ROOT, 'node_modules', '.cache', 'location-photos')
 const API = 'https://commons.wikimedia.org/w/api.php'
 // Wikimedia 要求自动化客户端带可识别的 User-Agent
-const UA = 'YorushikaArchive-PhotoFetcher/1.0 (https://github.com/zaughterCoding/YorushikaStory)'
+const UA = 'YorushikaArchive-PhotoFetcher/1.0 (https://github.com/zaughterCoding/YorushikaArchive)'
 
 const MAX_EDGE = 1000
 const MAX_BYTES = 150 * 1024
