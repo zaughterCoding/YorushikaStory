@@ -24,9 +24,15 @@ export function ExtrasArc() {
   return (
     <div className="flex min-h-full flex-1 flex-col lg:h-full" style={{ '--arc-accent': 'var(--color-accent)' } as React.CSSProperties}>
       <ExtrasTopNav extra={<ExtrasTourButton />} />
-      <main className="mx-auto w-full max-w-[1920px] flex-1 px-4 py-4 lg:min-h-0 lg:overflow-y-auto lg:px-8 lg:py-6">
+      {/* 黑胶试听在桌面端由左右两栏各自滚动（见 ListeningView），main 本身不再滚动 */}
+      <main
+        className={`mx-auto w-full max-w-[1920px] flex-1 px-4 py-4 lg:min-h-0 lg:px-8 lg:py-6 ${view === 'listening' ? 'lg:flex lg:flex-col lg:overflow-hidden' : 'lg:overflow-y-auto'}`}
+      >
         <AnimatePresence mode="wait">
-          <motion.div key={view} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
+          <motion.div
+            key={view}
+            className={view === 'listening' ? 'lg:flex lg:min-h-0 lg:flex-1 lg:flex-col' : undefined}
+            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
             {view === 'listening' && <ListeningView />}
             {view === 'origins' && <OriginsView />}
             {view === 'chronology' && <ChronologyView />}

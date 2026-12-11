@@ -14,20 +14,28 @@ import { VinylCrate } from '../../components/extras/VinylCrate'
 import { VinylTurntable } from '../../components/extras/VinylTurntable'
 import { useExtrasActiveSongId, useExtrasStore } from '../../store/useExtrasStore'
 
+/** 独立滚动区：滚到头不把滚动链传给外层，细滚动条 */
+const SCROLL_PANE = 'overscroll-contain [scrollbar-width:thin]'
+/** 桌面双栏下的单栏滚动区：撑满行高、自己滚；-m-2 p-2 给面板阴影留出不被裁切的余量 */
+const COLUMN_PANE = `lg:@4xl:static lg:@4xl:-m-2 lg:@4xl:min-h-0 lg:@4xl:self-stretch lg:@4xl:overflow-y-auto lg:@4xl:p-2 ${SCROLL_PANE}`
+
 export function ListeningView() {
   const drawerOpen = useExtrasStore((s) => s.motifDrawerOpen)
   return (
-    <div className={`space-y-4 transition-[padding] duration-300 lg:space-y-5 ${drawerOpen ? 'md:pr-[400px] xl:pr-[440px]' : ''}`}>
+    <div className={`space-y-4 transition-[padding] duration-300 lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:space-y-5 ${drawerOpen ? 'md:pr-[400px] xl:pr-[440px]' : ''}`}>
       <FilterBar />
       <div className="md:hidden">
         <ExtrasMotifChips />
       </div>
-      <div className="@container">
-        <div className="grid gap-4 @4xl:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] @4xl:gap-5">
-          <div className="min-w-0 @4xl:sticky @4xl:top-0 @4xl:self-start">
+      {/* 桌面端：单栏时整块内容区滚动；双栏时左右两栏各自独立滚动，滚轮只作用于指针所在的一侧 */}
+      <div className={`@container lg:-m-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:p-2 ${SCROLL_PANE}`}>
+        <div className="grid gap-4 @4xl:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] @4xl:gap-5 lg:@4xl:h-full lg:@4xl:grid-rows-[minmax(0,1fr)]">
+          <div className={`min-w-0 @4xl:sticky @4xl:top-0 @4xl:self-start ${COLUMN_PANE}`}>
             <VinylCrate />
           </div>
-          <ListeningColumn />
+          <div className={`min-w-0 ${COLUMN_PANE}`}>
+            <ListeningColumn />
+          </div>
         </div>
       </div>
       <MotifDrawer />
