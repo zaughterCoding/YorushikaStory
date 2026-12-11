@@ -1,5 +1,17 @@
 @import 'tailwindcss';
 
+/* 展厅卡片橱窗：悬停（有指针的设备）或键盘聚焦卡片时触发的微动效 */
+@custom-variant lit {
+  @media (hover: hover) {
+    &:is(:where(.group):hover *) {
+      @slot;
+    }
+  }
+  &:is(:where(.group):focus-visible *) {
+    @slot;
+  }
+}
+
 /* ===== 主题令牌 =====
  * 默认「夏日白昼」：亚麻白 × 雾空淡蓝 × 信纸米白，艾米晴空靛蓝 / 艾尔玛日光暖杏
  * [data-theme='dark']「八月月光」：暗夜深海蓝 × 羊皮纸 × 暖金 / 透明青
@@ -1031,6 +1043,33 @@
 }
 
 /* 黑胶转盘：45 RPM（每圈 1.333s）；暂停时停在当前角度，不回弹 */
+/* Home 展厅卡片的陈列橱窗：浅色展台渐变 + 底部台面；深色为柔和深灰展台，避免刺眼白块。
+   --arc 由卡片提供，只在顶部掺一缕篇章色。 */
+.exhibit-showcase {
+  background:
+    radial-gradient(70% 60% at 50% 18%, color-mix(in srgb, var(--arc) 9%, transparent), transparent 70%),
+    linear-gradient(180deg, #fbfaf7 0%, #f1eee8 62%, #e6e2da 62%, #ebe7df 100%);
+  box-shadow: inset 0 -1px 0 rgb(15 23 42 / 0.06);
+}
+.exhibit-showcase::before {
+  /* 台面前沿的一道高光 */
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 62%;
+  height: 1px;
+  background: rgb(255 255 255 / 0.85);
+}
+[data-theme='dark'] .exhibit-showcase {
+  background:
+    radial-gradient(70% 60% at 50% 18%, color-mix(in srgb, var(--arc) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, #262a31 0%, #1f2228 62%, #181a1f 62%, #1b1d22 100%);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.05);
+}
+[data-theme='dark'] .exhibit-showcase::before {
+  background: rgb(255 255 255 / 0.07);
+}
+
 /* 官方封面载入后的淡入（只在首次解码时播放） */
 .cover-fade {
   animation: cover-fade 0.4s ease-out both;

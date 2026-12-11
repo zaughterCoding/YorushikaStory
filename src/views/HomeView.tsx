@@ -1,18 +1,26 @@
 // Home 档案总大厅（#/）：日本当代美术馆入口式的策展总览。
-// 六间展厅以「平面图」式的发丝线网格陈列：悬停 / 聚焦时氛围背景换成该展厅的色调；
+// 六间展厅以「平面图」式的发丝线网格陈列：卡片上半部是陈列官方专辑封面 / 标志性载体的橱窗（ExhibitShowcase），
+// 悬停 / 聚焦时橱窗展品做各自的微动效，氛围背景换成该展厅的色调；
 // 可探索的篇章直接进入，其余打开「展厅预告浮层」。手机端为单栏卡片流，Part 2 置顶并标注「推荐先看」。
-import { motion } from 'framer-motion'
-import { ArrowRight, MailPlus } from 'lucide-react'
-import { CarrierGlyph } from '../components/home/CarrierGlyph'
-import { useArcAccent } from '../components/layout/ArcSwitcher'
-import { Footer } from '../components/layout/Footer'
-import { LogoMark, ThemeToggle } from '../components/layout/TopNav'
-import { REPO_URL } from '../components/photo/photo'
-import { PlayerCapsule } from '../components/player/PlayerCapsule'
-import { ARCS, DEFAULT_ARC_ID, partLabel, STATUS_LABEL_ZH, type ArcMeta } from '../config/arcs'
-import { useRouteStore } from '../store/useRouteStore'
+import { motion } from "framer-motion";
+import { ArrowRight, MailPlus } from "lucide-react";
+import { ExhibitShowcase } from "../components/home/ExhibitShowcase";
+import { useArcAccent } from "../components/layout/ArcSwitcher";
+import { Footer } from "../components/layout/Footer";
+import { LogoMark, ThemeToggle } from "../components/layout/TopNav";
+import { REPO_URL } from "../components/photo/photo";
+import { PlayerCapsule } from "../components/player/PlayerCapsule";
+import {
+  ARCS,
+  DEFAULT_ARC_ID,
+  partLabel,
+  STATUS_LABEL_ZH,
+  type ArcMeta,
+} from "../config/arcs";
+import { useRouteStore } from "../store/useRouteStore";
 
-const count = (s: ArcMeta['status']) => ARCS.filter((a) => a.status === s).length
+const count = (s: ArcMeta["status"]) =>
+  ARCS.filter((a) => a.status === s).length;
 
 export function HomeView() {
   return (
@@ -25,7 +33,7 @@ export function HomeView() {
       </main>
       <Footer />
     </>
-  )
+  );
 }
 
 function HomeHeader() {
@@ -34,8 +42,12 @@ function HomeHeader() {
       <div className="mx-auto flex max-w-[1240px] items-center gap-3 px-5 py-3 sm:px-8 lg:px-12 lg:py-4">
         <LogoMark />
         <div className="leading-tight">
-          <p className="whitespace-nowrap font-display text-[17px] font-semibold tracking-wide text-foam sm:text-xl">YORUSHIKA ARCHIVE</p>
-          <p className="whitespace-nowrap font-serif text-[11px] text-foam/65 sm:text-xs">ヨルシカ文学・音楽アーカイブ</p>
+          <p className="whitespace-nowrap font-display text-[17px] font-semibold tracking-wide text-foam sm:text-xl">
+            YORUSHIKA ARCHIVE
+          </p>
+          <p className="whitespace-nowrap font-serif text-[11px] text-foam/65 sm:text-xs">
+            ヨルシカ文学・音楽アーカイブ
+          </p>
         </div>
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
@@ -46,30 +58,41 @@ function HomeHeader() {
         </div>
       </div>
     </header>
-  )
+  );
 }
 
 function Hero() {
   return (
     <section className="pb-10 pt-10 sm:pt-16 lg:pb-14 lg:pt-24">
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      >
         <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.32em] text-mist">
           <span className="h-px w-8 bg-mist/50" aria-hidden />
           The Archive · 档案总大厅
         </p>
-        <h1 className="mt-6 font-serif text-[34px] font-medium leading-tight tracking-[0.06em] text-foam sm:text-5xl lg:text-[56px]" lang="ja">
+        <h1
+          className="mt-6 font-serif text-[34px] font-medium leading-tight tracking-[0.06em] text-foam sm:text-5xl lg:text-[56px]"
+          lang="ja"
+        >
           六つの展示室
         </h1>
-        <p className="mt-3 font-serif text-lg text-foam/75 sm:text-xl">六间展厅，一座为夜鹿而设的文学档案馆</p>
+        <p className="mt-3 font-serif text-lg text-foam/75 sm:text-xl">
+          六间展厅，一座为夜鹿而设的文学档案馆
+        </p>
         <p className="mt-6 max-w-xl text-[14px] leading-[1.95] text-foam/70 sm:text-[15px]">
-          以发行年份为序，把 ヨルシカ 的作品陈列为六间展厅。每一间都换一种「载体」重述它的故事——胶片、木箱、卡带、画廊、邮筒与唱片架。
+          以发行年份为序，把 ヨルシカ
+          的作品陈列为六间展厅。每一间都换一种「载体」重述它的故事——胶片、木箱、卡带、画廊、邮筒与唱片架。
         </p>
         <p className="mt-6 font-mono text-[11px] tracking-wider text-mist">
-          {count('available')} 间开放 · {count('in_progress')} 间筹备中 · {count('coming_soon')} 间敬请期待
+          {count("available")} 间开放 · {count("in_progress")} 间筹备中 ·{" "}
+          {count("coming_soon")} 间敬请期待
         </p>
       </motion.div>
     </section>
-  )
+  );
 }
 
 function ExhibitGrid() {
@@ -79,28 +102,37 @@ function ExhibitGrid() {
       className="grid gap-px overflow-hidden rounded-2xl border border-veil/10 bg-veil/10 shadow-[0_24px_60px_-40px_rgb(15_23_42/0.45)] md:grid-cols-2 lg:grid-cols-3"
       initial="hidden"
       animate="show"
-      variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.25 } } }}
+      variants={{
+        show: { transition: { staggerChildren: 0.07, delayChildren: 0.25 } },
+      }}
     >
       {ARCS.map((a) => (
         <ExhibitCard key={a.id} arc={a} />
       ))}
     </motion.ul>
-  )
+  );
 }
 
 function ExhibitCard({ arc }: { arc: ArcMeta }) {
-  const enterArc = useRouteStore((s) => s.enterArc)
-  const setAmbient = useRouteStore((s) => s.setAmbientArc)
-  const ambientArcId = useRouteStore((s) => s.ambientArcId)
-  const accent = useArcAccent()(arc)
-  const open = arc.status === 'available'
-  const featured = arc.id === DEFAULT_ARC_ID
-  const lit = ambientArcId === arc.id
+  const enterArc = useRouteStore((s) => s.enterArc);
+  const setAmbient = useRouteStore((s) => s.setAmbientArc);
+  const ambientArcId = useRouteStore((s) => s.ambientArcId);
+  const accent = useArcAccent()(arc);
+  const open = arc.status === "available";
+  const featured = arc.id === DEFAULT_ARC_ID;
+  const lit = ambientArcId === arc.id;
 
   return (
     <motion.li
-      className={featured ? 'max-md:order-first' : ''}
-      variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } }}
+      className={featured ? "max-md:order-first" : ""}
+      variants={{
+        hidden: { opacity: 0, y: 14 },
+        show: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+        },
+      }}
     >
       <button
         type="button"
@@ -109,33 +141,40 @@ function ExhibitCard({ arc }: { arc: ArcMeta }) {
         onMouseLeave={() => setAmbient(null)}
         onFocus={() => setAmbient(arc.id)}
         onBlur={() => setAmbient(null)}
-        aria-label={`${partLabel(arc)} ${arc.titleJa}（${arc.titleZh}）· ${open ? '进入展厅' : `${STATUS_LABEL_ZH[arc.status]}，查看展厅预告`}`}
-        className="group relative flex h-full w-full flex-col bg-deep/80 p-6 text-left transition-colors duration-500 hover:bg-deep/55 focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--arc)] sm:p-7 md:min-h-[380px] lg:p-8 [[data-theme=dark]_&]:bg-deep/60 [[data-theme=dark]_&]:hover:bg-deep/35"
-        style={{ '--arc': accent } as React.CSSProperties}
+        aria-label={`${partLabel(arc)} ${arc.titleJa}（${arc.titleZh}）· ${open ? "进入展厅" : `${STATUS_LABEL_ZH[arc.status]}，查看展厅预告`}`}
+        className="group relative flex h-full w-full flex-col bg-deep/80 text-left transition-colors duration-500 hover:bg-deep/55 focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--arc)] [[data-theme=dark]_&]:bg-deep/60 [[data-theme=dark]_&]:hover:bg-deep/35"
+        style={{ "--arc": accent } as React.CSSProperties}
       >
+        {/* 陈列橱窗：PART 编号与状态胶囊浮在橱窗上方两角 */}
+        <div className="relative">
+          <ExhibitShowcase arcId={arc.id} />
+          <div className="absolute inset-x-0 top-0 flex items-center gap-2 px-6 pt-4 sm:px-7 lg:px-8">
+            <span className="font-mono text-[11px] tracking-[0.2em] text-[var(--arc)]">
+              {partLabel(arc)}
+            </span>
+            {featured && (
+              <span className="rounded-full border border-[var(--arc)]/40 px-2 py-px text-[10px] text-[var(--arc)] md:hidden">
+                推荐先看
+              </span>
+            )}
+            <span className="ml-auto">
+              <StatusBadge arc={arc} />
+            </span>
+          </div>
+        </div>
+
         {/* 顶部强调线：悬停时从左向右展开 */}
         <span
           aria-hidden
-          className={`absolute inset-x-0 top-0 h-0.5 origin-left bg-[var(--arc)] transition-transform duration-500 ${lit ? 'scale-x-100' : 'scale-x-0'} group-hover:scale-x-100`}
+          className={`absolute inset-x-0 top-0 z-10 h-0.5 origin-left bg-[var(--arc)] transition-transform duration-500 ${lit ? "scale-x-100" : "scale-x-0"} group-hover:scale-x-100`}
         />
 
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] tracking-[0.2em] text-[var(--arc)]">{partLabel(arc)}</span>
-          {featured && (
-            <span className="rounded-full border border-[var(--arc)]/40 px-2 py-px text-[10px] text-[var(--arc)] md:hidden">推荐先看</span>
-          )}
-          <span className="ml-auto">
-            <StatusBadge arc={arc} />
-          </span>
-        </div>
-
-        <div className="mt-5 flex items-start gap-4 md:mt-8 md:block">
-          <CarrierGlyph
-            arcId={arc.id}
-            className={`size-12 shrink-0 transition-colors duration-500 md:size-14 ${open ? 'text-[var(--arc)]' : 'text-mist/70 group-hover:text-[var(--arc)]'} max-md:order-last max-md:ml-auto`}
-          />
-          <div className="min-w-0 md:mt-6">
-            <h2 lang="ja" className="font-serif text-[26px] font-medium leading-snug tracking-wide text-foam lg:text-[28px]">
+        <div className="flex flex-1 flex-col p-6 pt-5 sm:p-7 sm:pt-6 lg:p-8 lg:pt-6">
+          <div className="min-w-0">
+            <h2
+              lang="ja"
+              className="font-serif text-[26px] font-medium leading-snug tracking-wide text-foam lg:text-[28px]"
+            >
               {arc.titleJa}
             </h2>
             <p className="mt-1 text-sm text-foam/70">
@@ -143,54 +182,68 @@ function ExhibitCard({ arc }: { arc: ArcMeta }) {
               <span className="text-mist"> · {arc.years}</span>
             </p>
           </div>
-        </div>
 
-        <p className="mt-4 text-[13px] leading-relaxed text-mist">{arc.subtitleZh}</p>
+          <p className="mt-4 text-[13px] leading-relaxed text-mist">
+            {arc.subtitleZh}
+          </p>
 
-        {arc.albums.length > 0 && (
-          <ul className="mt-5 space-y-1 md:mt-auto md:pt-6">
-            {arc.albums.map((al) => (
-              <li key={al.titleJa} className="flex items-baseline gap-2 text-[12.5px]">
-                <span lang="ja" className="min-w-0 truncate font-serif text-foam/85">
-                  『{al.titleJa}』
-                </span>
-                <span className="ml-auto shrink-0 font-mono text-[11px] text-mist">{al.year}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        {arc.albums.length === 0 && <p className="mt-5 text-[12.5px] text-foam/60 md:mt-auto md:pt-6">未收录单曲 · 影视联动作品</p>}
+          {arc.albums.length > 0 && (
+            <ul className="mt-5 space-y-1 md:mt-auto md:pt-6">
+              {arc.albums.map((al) => (
+                <li
+                  key={al.titleJa}
+                  className="flex items-baseline gap-2 text-[12.5px]"
+                >
+                  <span
+                    lang="ja"
+                    className="min-w-0 truncate font-serif text-foam/85"
+                  >
+                    『{al.titleJa}』
+                  </span>
+                  <span className="ml-auto shrink-0 font-mono text-[11px] text-mist">
+                    {al.year}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {arc.albums.length === 0 && (
+            <p className="mt-5 text-[12.5px] text-foam/60 md:mt-auto md:pt-6">
+              未收录单曲 · 影视联动作品
+            </p>
+          )}
 
-        <div className="mt-5 flex items-center gap-3 border-t border-veil/10 pt-4">
-          <span className="text-[12px] text-mist">
-            <span className="mr-1.5 text-mist/70">载体</span>
-            {arc.carrierLabelZh}
-          </span>
-          <span
-            className={`ml-auto inline-flex shrink-0 items-center gap-1 text-[12px] transition-transform duration-300 ${open ? 'font-medium text-[var(--arc)] group-hover:translate-x-0.5' : 'text-mist group-hover:text-foam/80'}`}
-          >
-            {open ? (
-              <>
-                进入展厅 <ArrowRight className="size-3.5" />
-              </>
-            ) : (
-              '查看预告'
-            )}
-          </span>
+          <div className="mt-5 flex items-center gap-3 border-t border-veil/10 pt-4">
+            <span className="text-[12px] text-mist">
+              <span className="mr-1.5 text-mist/70">载体</span>
+              {arc.carrierLabelZh}
+            </span>
+            <span
+              className={`ml-auto inline-flex shrink-0 items-center gap-1 text-[12px] transition-transform duration-300 ${open ? "font-medium text-[var(--arc)] group-hover:translate-x-0.5" : "text-mist group-hover:text-foam/80"}`}
+            >
+              {open ? (
+                <>
+                  进入展厅 <ArrowRight className="size-3.5" />
+                </>
+              ) : (
+                "查看预告"
+              )}
+            </span>
+          </div>
         </div>
       </button>
     </motion.li>
-  )
+  );
 }
 
 function StatusBadge({ arc }: { arc: ArcMeta }) {
-  if (arc.status === 'available')
+  if (arc.status === "available")
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-[var(--arc)] px-2.5 py-0.5 text-[11px] font-medium text-on-accent">
         可探索 <ArrowRight className="size-3" />
       </span>
-    )
-  if (arc.status === 'in_progress')
+    );
+  if (arc.status === "in_progress")
     return (
       <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--arc)]/50 px-2.5 py-0.5 text-[11px] text-[var(--arc)]">
         <span className="relative flex size-1.5">
@@ -199,8 +252,12 @@ function StatusBadge({ arc }: { arc: ArcMeta }) {
         </span>
         {STATUS_LABEL_ZH[arc.status]}
       </span>
-    )
-  return <span className="rounded-full border border-veil/10 px-2.5 py-0.5 text-[11px] text-mist">{STATUS_LABEL_ZH[arc.status]}</span>
+    );
+  return (
+    <span className="rounded-full border border-veil/10 px-2.5 py-0.5 text-[11px] text-mist">
+      {STATUS_LABEL_ZH[arc.status]}
+    </span>
+  );
 }
 
 /** 展馆说明：开源共创入口 */
@@ -210,7 +267,8 @@ function Colophon() {
       <p className="text-[11px] uppercase tracking-[0.3em]">Colophon</p>
       <div className="max-w-2xl space-y-2">
         <p>
-          每间展厅的数据都是公开的 JSON 文件：曲目、书信、互文与圣地坐标都可以逐条核对。展厅按策展进度陆续开放，未开放的展厅可以点开查看预告。
+          每间展厅的数据都是公开的 JSON
+          文件：曲目、书信、互文与圣地坐标都可以逐条核对。展厅按策展进度陆续开放，未开放的展厅可以点开查看预告。
         </p>
         <a
           href={REPO_URL}
@@ -222,5 +280,5 @@ function Colophon() {
         </a>
       </div>
     </section>
-  )
+  );
 }
