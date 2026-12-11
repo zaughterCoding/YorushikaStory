@@ -56,7 +56,7 @@ export function SourcesView() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, delay: Math.min(n, 8) * 0.03 }}
           >
-            <EvidenceCard inter={i} activeSongId={activeSongId} />
+            <EvidenceCard inter={i} activeSongId={activeSongId} anchored />
           </motion.div>
         ))}
       </div>

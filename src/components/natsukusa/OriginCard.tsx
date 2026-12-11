@@ -3,6 +3,7 @@ import { BookOpen, Orbit, Repeat2 } from 'lucide-react'
 import { allSongById, natsuMotifById, natsuSongById } from '../../data'
 import { useNatsuStore } from '../../store/useNatsuStore'
 import type { Intertextuality } from '../../types'
+import { ReferencePlay } from '../player/ReferencePlay'
 import { FutureEchoPortal } from './FutureEchoPortal'
 import { FilmImage } from './FilmImage'
 import { intertextLabel, isCrossArc, ROLL_COLOR } from './meta'
@@ -25,7 +26,7 @@ export function OriginCard({ inter, activeSongId, compact = false }: Props) {
   const lyric = inter.references.find((r) => r.lyricJa)
 
   return (
-    <article className={`rounded-xl border border-veil/10 bg-deep/60 ${compact ? 'p-3.5' : 'p-4 lg:p-5'}`}>
+    <article data-anchor={compact ? undefined : `inter-${inter.id}`} className={`rounded-xl border border-veil/10 bg-deep/60 ${compact ? 'p-3.5' : 'p-4 lg:p-5'}`}>
       <p className={`flex items-center gap-1.5 text-[11px] tracking-wider ${cross ? 'text-elma' : 'text-amy'}`}>
         <Icon className="size-3.5" />
         {intertextLabel(inter)}
@@ -37,24 +38,29 @@ export function OriginCard({ inter, activeSongId, compact = false }: Props) {
           const s = natsuSongById.get(r.songId)!
           const on = r.songId === activeSongId
           return (
-            <button
-              key={r.songId}
-              onClick={() => showInProjector(r.songId)}
-              className={`flex items-center gap-1.5 rounded-full border py-0.5 pl-0.5 pr-2 text-[11.5px] transition ${on ? 'bg-veil/[0.06]' : 'hover:bg-veil/5'}`}
-              style={{ borderColor: `color-mix(in oklab, ${ROLL_COLOR[s.roll]} ${on ? 75 : 35}%, transparent)` }}
-            >
-              <span className="relative size-4 overflow-hidden rounded-full">
-                <FilmImage song={s} size="sm" decorative />
-              </span>
-              <span className="font-mono text-[9.5px] text-mist">{s.frameCode}</span>
-              <span lang="ja" className="font-serif text-foam">
-                {s.titleJa}
-              </span>
-            </button>
+            <span key={r.songId} className="inline-flex items-center gap-1">
+              <button
+                onClick={() => showInProjector(r.songId)}
+                className={`flex items-center gap-1.5 rounded-full border py-0.5 pl-0.5 pr-2 text-[11.5px] transition ${on ? 'bg-veil/[0.06]' : 'hover:bg-veil/5'}`}
+                style={{ borderColor: `color-mix(in oklab, ${ROLL_COLOR[s.roll]} ${on ? 75 : 35}%, transparent)` }}
+              >
+                <span className="relative size-4 overflow-hidden rounded-full">
+                  <FilmImage song={s} size="sm" decorative />
+                </span>
+                <span className="font-mono text-[9.5px] text-mist">{s.frameCode}</span>
+                <span lang="ja" className="font-serif text-foam">
+                  {s.titleJa}
+                </span>
+              </button>
+              <ReferencePlay songId={r.songId} timestampSec={r.timestampSec} color={ROLL_COLOR[s.roll]} />
+            </span>
           )
         })}
         {others.map((r) => (
-          <FutureEchoPortal key={r.songId} targetSongId={r.songId} compact />
+          <span key={r.songId} className="inline-flex items-center gap-1">
+            <FutureEchoPortal targetSongId={r.songId} compact />
+            <ReferencePlay songId={r.songId} timestampSec={r.timestampSec} />
+          </span>
         ))}
       </div>
 

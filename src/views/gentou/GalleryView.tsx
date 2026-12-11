@@ -19,7 +19,6 @@ import {
   gentouSongs,
 } from '../../data'
 import { useFooterClearance } from '../../hooks/useFooterClearance'
-import { useArchiveStore } from '../../store/useArchiveStore'
 import {
   playGentouSong,
   useGallerySongs,
@@ -29,9 +28,9 @@ import {
   useGentouStore,
   type GentouChapterFilter,
 } from '../../store/useGentouStore'
-import { usePlagiarismStore } from '../../store/usePlagiarismStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
-import { useRouteStore } from '../../store/useRouteStore'
+import { jumpToSong } from '../../utils/navigateToItem'
+import { ReferencePlay } from '../../components/player/ReferencePlay'
 import type { GentouSong, Intertextuality, LiteraryWork } from '../../types'
 
 export function GalleryView() {
@@ -399,15 +398,6 @@ const TYPE_LABEL: Record<string, string> = {
   classical_homage: '古典致敬',
 }
 
-/** 跳到其他篇章的曲目：先在该篇章聚焦，再进入展厅 */
-function jumpToSong(id: string) {
-  const s = allSongById.get(id)
-  if (!s) return
-  if (s.arc === 'plagiarism') usePlagiarismStore.getState().focusSong(id)
-  else if (s.arc === 'amy-elma') useArchiveStore.getState().focusSong(id)
-  useRouteStore.getState().enterArc(s.arc)
-}
-
 function IntertextNote({ inter, currentId }: { inter: Intertextuality; currentId: string }) {
   const focusSong = useGentouStore((s) => s.focusSong)
   return (
@@ -447,6 +437,7 @@ function IntertextNote({ inter, currentId }: { inter: Intertextuality; currentId
               )}
               {s.isInstrumental && <InstrumentalMark />}
               {own && !s.isInstrumental && <ReleaseBadge song={own} className="scale-90" />}
+              <ReferencePlay songId={s.id} timestampSec={r.timestampSec} className="ml-auto self-center" />
               {r.lyricJa ? (
                 <span lang="ja" className="w-full font-serif text-foam/80">
                   「{r.lyricJa}」<span className="ml-1 font-sans text-mist">{r.lyricZh}</span>

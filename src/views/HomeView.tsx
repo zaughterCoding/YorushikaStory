@@ -10,6 +10,7 @@ import { Footer } from "../components/layout/Footer";
 import { LogoMark, ThemeToggle } from "../components/layout/TopNav";
 import { REPO_URL } from "../components/photo/photo";
 import { PlayerCapsule } from "../components/player/PlayerCapsule";
+import { SearchButton } from "../components/search/SearchButton";
 import {
   ARCS,
   DEFAULT_ARC_ID,
@@ -53,6 +54,7 @@ function HomeHeader() {
           </p>
         </div>
         <div className="ml-auto flex items-center gap-2">
+          <SearchButton wide />
           <ThemeToggle />
           {/* 全局迷你播放器：在大厅与展厅之间切换时音乐不中断（手机端为吸底播放条） */}
           <div className="max-md:hidden">

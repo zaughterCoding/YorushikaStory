@@ -48,7 +48,7 @@ export function LibraryView() {
       </header>
       <ul className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {works.map((w, i) => (
-          <motion.li key={w.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04 }}>
+          <motion.li key={w.id} data-anchor={`lit-${w.id}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.04 }}>
             <Bookplate work={w} />
           </motion.li>
         ))}

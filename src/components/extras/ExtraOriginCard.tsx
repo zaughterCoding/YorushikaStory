@@ -5,6 +5,7 @@ import { allSongById, extraMotifById, extraSongById } from '../../data'
 import { useExtrasStore } from '../../store/useExtrasStore'
 import type { Intertextuality, IntertextType } from '../../types'
 import { FutureEchoPortal } from '../natsukusa/FutureEchoPortal'
+import { ReferencePlay } from '../player/ReferencePlay'
 import { SleeveCover } from './SleeveCover'
 
 export const EXTRA_INTERTEXT_LABEL: Partial<Record<IntertextType, string>> = {
@@ -34,7 +35,7 @@ export function ExtraOriginCard({ inter, activeSongId, compact = false }: Props)
   const lit = inter.literature
 
   return (
-    <article className={`rounded-xl border border-veil/10 bg-deep/60 ${compact ? 'p-3.5' : 'p-4 lg:p-5'}`}>
+    <article data-anchor={compact ? undefined : `inter-${inter.id}`} className={`rounded-xl border border-veil/10 bg-deep/60 ${compact ? 'p-3.5' : 'p-4 lg:p-5'}`}>
       <p className={`flex items-center gap-1.5 text-[11px] tracking-wider ${cross ? 'text-elma' : 'text-amy'}`}>
         <Icon className="size-3.5" />
         {EXTRA_INTERTEXT_LABEL[inter.type] ?? inter.type}
@@ -46,22 +47,27 @@ export function ExtraOriginCard({ inter, activeSongId, compact = false }: Props)
           const s = extraSongById.get(r.songId)!
           const on = r.songId === activeSongId
           return (
-            <button
-              key={r.songId}
-              onClick={() => showOnTurntable(r.songId)}
-              className={`flex items-center gap-1.5 rounded-full border py-0.5 pl-0.5 pr-2 text-[11.5px] transition ${on ? 'border-veil/30 bg-veil/[0.06]' : 'border-veil/10 hover:bg-veil/5'}`}
-            >
-              <span className="size-4 overflow-hidden rounded-[2px]">
-                <SleeveCover song={s} mini />
-              </span>
-              <span lang="ja" className="font-serif text-foam">
-                {s.titleJa}
-              </span>
-            </button>
+            <span key={r.songId} className="inline-flex items-center gap-1">
+              <button
+                onClick={() => showOnTurntable(r.songId)}
+                className={`flex items-center gap-1.5 rounded-full border py-0.5 pl-0.5 pr-2 text-[11.5px] transition ${on ? 'border-veil/30 bg-veil/[0.06]' : 'border-veil/10 hover:bg-veil/5'}`}
+              >
+                <span className="size-4 overflow-hidden rounded-[2px]">
+                  <SleeveCover song={s} mini />
+                </span>
+                <span lang="ja" className="font-serif text-foam">
+                  {s.titleJa}
+                </span>
+              </button>
+              <ReferencePlay songId={r.songId} timestampSec={r.timestampSec} color={s.sleevePalette[1]} />
+            </span>
           )
         })}
         {others.map((r) => (
-          <FutureEchoPortal key={r.songId} targetSongId={r.songId} compact />
+          <span key={r.songId} className="inline-flex items-center gap-1">
+            <FutureEchoPortal targetSongId={r.songId} compact />
+            <ReferencePlay songId={r.songId} timestampSec={r.timestampSec} />
+          </span>
         ))}
       </div>
 

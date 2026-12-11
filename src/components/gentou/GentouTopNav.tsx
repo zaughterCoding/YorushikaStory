@@ -4,6 +4,7 @@ import { useGentouStore } from '../../store/useGentouStore'
 import type { GentouViewId } from '../../types'
 import { Logo, ThemeToggle } from '../layout/TopNav'
 import { PlayerCapsule } from '../player/PlayerCapsule'
+import { SearchButton } from '../search/SearchButton'
 
 export const GENTOU_TABS: {
   id: GentouViewId
@@ -44,8 +45,9 @@ export function GentouTopNav({ extra }: { extra?: ReactNode }) {
             )
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="ml-auto flex items-center gap-2 max-md:gap-1.5 lg:ml-0">
           {extra}
+          <SearchButton />
           <ThemeToggle />
           <div className="max-md:hidden">
             <PlayerCapsule />

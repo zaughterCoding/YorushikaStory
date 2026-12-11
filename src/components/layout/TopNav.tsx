@@ -5,6 +5,7 @@ import { useTourStore } from '../../store/useTourStore'
 import { useThemeStore } from '../../theme'
 import type { ViewId } from '../../types'
 import { PlayerCapsule } from '../player/PlayerCapsule'
+import { SearchButton } from '../search/SearchButton'
 import { ArcSwitcher } from './ArcSwitcher'
 
 const TABS: { id: ViewId; ja: string; en: string }[] = [
@@ -41,8 +42,9 @@ export function TopNav() {
             )
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="ml-auto flex items-center gap-2 max-md:gap-1.5 lg:ml-0">
           <TourButton />
+          <SearchButton />
           <ThemeToggle />
           {/* 手机端改为吸底迷你播放条（MobileMiniPlayer） */}
           <div className="max-md:hidden">

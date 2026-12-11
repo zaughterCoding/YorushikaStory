@@ -3,6 +3,7 @@ import { usePlagiarismStore } from '../../store/usePlagiarismStore'
 import type { PlagiarismViewId } from '../../types'
 import { Logo, ThemeToggle } from '../layout/TopNav'
 import { PlayerCapsule } from '../player/PlayerCapsule'
+import { SearchButton } from '../search/SearchButton'
 import type { ReactNode } from 'react'
 
 export const PLAG_TABS: { id: PlagiarismViewId; ja: string; zh: string; en: string; icon: string }[] = [
@@ -44,8 +45,9 @@ export function PlagTopNav({ extra }: { extra?: ReactNode }) {
             )
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-2 md:ml-0">
+        <div className="ml-auto flex items-center gap-2 max-md:gap-1.5 md:ml-0">
           {extra}
+          <SearchButton />
           <ThemeToggle />
           <div className="max-md:hidden">
             <PlayerCapsule />

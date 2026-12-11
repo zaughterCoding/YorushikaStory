@@ -1160,3 +1160,60 @@
   --color-mist: #8d95a3;
   --color-veil: #ffffff;
 }
+
+/* —— 播放器胶囊：长曲名的横移（PlayerCapsule 的 MarqueeTitle） ——
+   放不下时右缘淡出；悬停 / 键盘聚焦胶囊、或正在播放时，缓缓横移露出全名后再折返。 */
+.marquee[data-overflow] {
+  mask-image: linear-gradient(90deg, #000 calc(100% - 1.25rem), transparent);
+}
+.marquee-host:hover .marquee[data-overflow],
+.marquee-host:focus-visible .marquee[data-overflow],
+.marquee[data-running] {
+  mask-image: linear-gradient(90deg, #000 calc(100% - 0.5rem), transparent);
+}
+.marquee-host:hover .marquee[data-overflow] .marquee-track,
+.marquee-host:focus-visible .marquee[data-overflow] .marquee-track,
+.marquee[data-running] .marquee-track {
+  animation: marquee-slide var(--marquee-duration, 8s) ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes marquee-slide {
+  0%, 18% { transform: translateX(0); }
+  82%, 100% { transform: translateX(calc(var(--marquee-shift, 0px) - 0.75rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-host:hover .marquee[data-overflow] .marquee-track,
+  .marquee-host:focus-visible .marquee[data-overflow] .marquee-track,
+  .marquee[data-running] .marquee-track {
+    animation: none;
+  }
+  .marquee-host:hover .marquee[data-overflow],
+  .marquee-host:focus-visible .marquee[data-overflow],
+  .marquee[data-running] {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 1.25rem), transparent);
+  }
+}
+
+/* —— 全馆检索落点：被定位的条目短暂描一道强调色光圈 —— */
+.search-flash {
+  animation: search-flash 1.8s ease-out;
+}
+@keyframes search-flash {
+  0%, 35% { box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-accent) 70%, transparent), 0 0 28px -6px var(--color-accent); }
+  100% { box-shadow: 0 0 0 2px transparent, 0 0 28px -6px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-flash {
+    animation: none;
+    outline: 2px solid color-mix(in oklab, var(--color-accent) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+/* 检索结果中的命中片段 */
+.search-hit {
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+  color: inherit;
+  padding: 0 1px;
+}

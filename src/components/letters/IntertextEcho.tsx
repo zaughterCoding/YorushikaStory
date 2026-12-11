@@ -7,6 +7,7 @@ import { intertextualities, letterById, motifById, songById } from '../../data'
 import { selectActiveMotifIds, selectFocusedMotifId, useArchiveStore } from '../../store/useArchiveStore'
 import type { Intertextuality, IntertextType, SongReference } from '../../types'
 import { PERSPECTIVE_COLOR } from '../map/geo'
+import { ReferencePlay } from '../player/ReferencePlay'
 import { alpha } from '../../theme'
 
 const TYPE_LABEL: Record<IntertextType, string> = { song_echo: '曲目互文', literature: '文学互文', both: '曲目 × 文学', classical_homage: '古典乐致敬', tie_in: '影视联动', tribute: '致敬翻唱', cross_arc: '跨篇章谱系' }
@@ -100,16 +101,25 @@ function ReferenceCard({ reference }: { reference: SongReference }) {
   const ts = reference.timestampSec
   const instrumental = ts === null && reference.lyricJa.startsWith('（')
 
+  // 卡片内嵌播放按钮，外层不能再是 <button>：改用 role="button"，键盘 Enter / Space 同样可选中
   return (
-    <button
+    <div
+      role="button"
+      tabIndex={0}
+      aria-pressed={on}
       onClick={() => selectSong(song.id)}
-      className="group rounded-xl border bg-veil/[0.03] p-3.5 text-left transition hover:bg-veil/[0.06]"
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return
+        e.preventDefault()
+        selectSong(song.id)
+      }}
+      className="group cursor-pointer rounded-xl border bg-veil/[0.03] p-3.5 text-left transition hover:bg-veil/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-elma"
       style={{ borderColor: on ? `${alpha(c, 0.67)}` : alpha('var(--color-veil)', 0.1), boxShadow: on ? `0 0 22px -8px ${c}` : undefined }}
     >
       <p className="flex items-center gap-1.5 text-xs text-mist">
         <Music className="size-3.5" style={{ color: c }} />
         {song.perspective === 'amy' ? "Amy's song" : "Elma's song"}
-        {ts !== null && <span className="ml-auto rounded bg-veil/5 px-1.5 font-mono text-[10px]">{fmt(ts)}</span>}
+        <ReferencePlay songId={song.id} timestampSec={ts} color={c} className="ml-auto" />
       </p>
       <p lang="ja" className="mt-1 font-serif text-base font-semibold text-foam">{song.titleJa}</p>
       <p className="mt-2 font-serif text-[13px] leading-relaxed">
@@ -119,7 +129,7 @@ function ReferenceCard({ reference }: { reference: SongReference }) {
         {reference.lyricVerified === false && <UnverifiedTag />}
       </p>
       <p className="mt-1 text-xs leading-relaxed text-mist">{reference.lyricZh}</p>
-    </button>
+    </div>
   )
 }
 
@@ -185,5 +195,3 @@ function SourceBlock({ item }: { item: Intertextuality }) {
     </div>
   )
 }
-
-const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`

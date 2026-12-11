@@ -4,6 +4,7 @@ import { useNininStore } from '../../store/useNininStore'
 import type { NininViewId } from '../../types'
 import { Logo, ThemeToggle } from '../layout/TopNav'
 import { PlayerCapsule } from '../player/PlayerCapsule'
+import { SearchButton } from '../search/SearchButton'
 
 export const NININ_TABS: { id: NininViewId; ja: string; zh: string; en: string }[] = [
   { id: 'letters', ja: '書簡と原稿', zh: '书简与原稿', en: 'Letters' },
@@ -39,8 +40,9 @@ export function NininTopNav({ extra }: { extra?: ReactNode }) {
             )
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="ml-auto flex items-center gap-2 max-md:gap-1.5 lg:ml-0">
           {extra}
+          <SearchButton />
           <ThemeToggle />
           <div className="max-md:hidden">
             <PlayerCapsule />

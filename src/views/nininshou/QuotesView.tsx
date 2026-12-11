@@ -66,7 +66,7 @@ export function QuotesView() {
       >
         {list.map((i, n) => (
           <div key={i.id} className="break-inside-avoid pb-3 pt-1">
-            <CitationCard inter={i} index={n} />
+            <CitationCard inter={i} index={n} anchored />
           </div>
         ))}
       </motion.div>

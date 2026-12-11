@@ -4,6 +4,7 @@ import { useExtrasStore } from '../../store/useExtrasStore'
 import type { ExtrasViewId } from '../../types'
 import { Logo, ThemeToggle } from '../layout/TopNav'
 import { PlayerCapsule } from '../player/PlayerCapsule'
+import { SearchButton } from '../search/SearchButton'
 
 export const EXTRAS_TABS: { id: ExtrasViewId; ja: string; zh: string; en: string }[] = [
   { id: 'listening', ja: 'レコード試聴', zh: '黑胶试听', en: 'Listening Booth' },
@@ -38,8 +39,9 @@ export function ExtrasTopNav({ extra }: { extra?: ReactNode }) {
             )
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="ml-auto flex items-center gap-2 max-md:gap-1.5 lg:ml-0">
           {extra}
+          <SearchButton />
           <ThemeToggle />
           <div className="max-md:hidden">
             <PlayerCapsule />

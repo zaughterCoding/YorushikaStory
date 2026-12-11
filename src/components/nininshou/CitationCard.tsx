@@ -5,6 +5,7 @@ import { arcById } from '../../config/arcs'
 import { allSongById, nininSongById } from '../../data'
 import { useNininStore } from '../../store/useNininStore'
 import type { Intertextuality } from '../../types'
+import { ReferencePlay } from '../player/ReferencePlay'
 import { INTERTEXT_TYPE_LABEL, jumpToArcSong } from './meta'
 
 /** 书名号：数据里已带《》的原样保留，否则补上 */
@@ -13,7 +14,8 @@ const bookTitle = (s: string) => (s.includes('《') ? s : `《${s}》`)
 /** 角落朱印的两个字，按考据类型取 */
 const SEAL_TEXT: Record<string, string> = { literature: '引用', both: '引用', song_echo: '互文' }
 
-export function CitationCard({ inter, index }: { inter: Intertextuality; index: number }) {
+/** anchored：作为全馆检索的落点（只在「引用与互文」总览中开启，避免与书简页的同名卡片重复） */
+export function CitationCard({ inter, index, anchored = false }: { inter: Intertextuality; index: number; anchored?: boolean }) {
   const focusSong = useNininStore((s) => s.focusSong)
   const cross = inter.arc === 'cross-arc'
   const lit = inter.literature
@@ -21,7 +23,7 @@ export function CitationCard({ inter, index }: { inter: Intertextuality; index: 
   // 纯音乐的「歌词」栏只是说明文字，不当作摘录
   const lyric = inter.references.find((r) => r.lyricJa || (r.lyricZh && !allSongById.get(r.songId)?.isInstrumental))
   return (
-    <article className="library-card mt-5 px-6 pb-5 pt-5 max-sm:px-4" style={{ rotate: index % 2 ? '0.35deg' : '-0.3deg' }}>
+    <article data-anchor={anchored ? `inter-${inter.id}` : undefined} className="library-card mt-5 px-6 pb-5 pt-5 max-sm:px-4" style={{ rotate: index % 2 ? '0.35deg' : '-0.3deg' }}>
       <PaperClip />
 
       <p className="flex flex-wrap items-center gap-2 pr-12 text-[10px] tracking-[0.2em] text-mist">
@@ -51,18 +53,21 @@ export function CitationCard({ inter, index }: { inter: Intertextuality; index: 
           const own = nininSongById.has(r.songId)
           const arc = arcById.get(s!.arc)
           return (
-            <button
-              key={r.songId}
-              onClick={() => (own ? focusSong(r.songId) : jumpToArcSong(r.songId))}
-              title={own ? '在本展厅聚焦' : `前往 Part ${arc?.partNumber} ${arc?.titleZh}`}
-              className="inline-flex items-center gap-1 rounded-full border border-veil/15 bg-[var(--genko-paper)]/60 px-2.5 py-0.5 text-[12px] text-[var(--ink-blue)] transition hover:border-[var(--redpen)]/60"
-            >
-              {!own && <span className="text-[10px] text-[var(--redpen)]">P{arc?.partNumber}</span>}
-              <span lang="ja" className="font-serif">
-                {String(s!.trackNumber).padStart(2, '0')}. {s!.titleJa}
-              </span>
-              {!own && <ArrowUpRight className="size-3 text-mist" />}
-            </button>
+            <span key={r.songId} className="inline-flex items-center gap-1">
+              <button
+                onClick={() => (own ? focusSong(r.songId) : jumpToArcSong(r.songId))}
+                title={own ? '在本展厅聚焦' : `前往 Part ${arc?.partNumber} ${arc?.titleZh}`}
+                className="inline-flex items-center gap-1 rounded-full border border-veil/15 bg-[var(--genko-paper)]/60 px-2.5 py-0.5 text-[12px] text-[var(--ink-blue)] transition hover:border-[var(--redpen)]/60"
+              >
+                {!own && <span className="text-[10px] text-[var(--redpen)]">P{arc?.partNumber}</span>}
+                <span lang="ja" className="font-serif">
+                  {String(s!.trackNumber).padStart(2, '0')}. {s!.titleJa}
+                </span>
+                {!own && <ArrowUpRight className="size-3 text-mist" />}
+              </button>
+              {/* 一键试听：不离开本展厅 */}
+              <ReferencePlay songId={r.songId} timestampSec={r.timestampSec} color="var(--ink-blue)" />
+            </span>
           )
         })}
       </div>

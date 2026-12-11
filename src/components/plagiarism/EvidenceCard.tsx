@@ -1,11 +1,12 @@
 // 盗作与互文证物卡：古典乐致敬（乐谱 / 黑胶内页注释样式）、文学原型（书页引文）、歌词切片对照。
 // 「磁带与档案」下半部与「盗作与溯源」画廊共用。
-import { BookOpen, Clock } from 'lucide-react'
+import { BookOpen } from 'lucide-react'
 import { allSongById, isPlagiarismSong, plagMotifById } from '../../data'
 import { usePlagiarismStore } from '../../store/usePlagiarismStore'
 import type { ClassicalSource, Intertextuality, IntertextType, LiteratureSource } from '../../types'
 import { UnverifiedTag } from '../letters/IntertextEcho'
 import { songColor } from '../map/geo'
+import { ReferencePlay } from '../player/ReferencePlay'
 
 export const EVIDENCE_TYPE_LABEL: Record<IntertextType, string> = {
   classical_homage: '古典乐致敬',
@@ -17,14 +18,23 @@ export const EVIDENCE_TYPE_LABEL: Record<IntertextType, string> = {
   cross_arc: '跨篇章谱系',
 }
 
-const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
-
-export function EvidenceCard({ inter, activeSongId, compact = false }: { inter: Intertextuality; activeSongId?: string | null; compact?: boolean }) {
+/** anchored：作为全馆检索的落点（只在「盗作与溯源」画廊中开启，避免与磁带档案页的同名证物重复） */
+export function EvidenceCard({
+  inter,
+  activeSongId,
+  compact = false,
+  anchored = false,
+}: {
+  inter: Intertextuality
+  activeSongId?: string | null
+  compact?: boolean
+  anchored?: boolean
+}) {
   const focusSong = usePlagiarismStore((s) => s.focusSong)
   const selectMotif = usePlagiarismStore((s) => s.selectMotif)
   const cross = inter.arc === 'cross-arc'
   return (
-    <article className="glass-panel overflow-hidden !rounded-xl p-4">
+    <article data-anchor={anchored ? `inter-${inter.id}` : undefined} className="glass-panel overflow-hidden !rounded-xl p-4">
       <header className="flex flex-wrap items-center gap-1.5">
         <span className="rounded-sm bg-veil/[0.06] px-1.5 py-px text-[10px] tracking-widest text-mist">{EVIDENCE_TYPE_LABEL[inter.type]}</span>
         {cross && (
@@ -59,12 +69,7 @@ export function EvidenceCard({ inter, activeSongId, compact = false }: { inter: 
                   {s?.titleJa ?? r.songId}
                 </button>
                 {!p3 && <span className="text-[10px] text-mist">Part 2</span>}
-                {r.timestampSec != null && (
-                  <span className="ml-auto inline-flex items-center gap-0.5 font-mono text-[10px] text-mist">
-                    <Clock className="size-3" />
-                    {fmt(r.timestampSec)}
-                  </span>
-                )}
+                {s && <ReferencePlay songId={r.songId} timestampSec={r.timestampSec} color={c} className="ml-auto" />}
               </div>
               {r.lyricJa && (
                 <p lang="ja" className="mt-0.5 font-serif text-[13px] leading-relaxed text-foam/90">

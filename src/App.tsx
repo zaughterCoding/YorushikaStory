@@ -9,7 +9,9 @@ import { PhotoLightbox } from './components/photo/PhotoLightbox'
 import { MINI_PLAYER_H, MobileMiniPlayer } from './components/player/MobileMiniPlayer'
 import { PlayerPopover } from './components/player/PlayerPopover'
 import { usePlayerFollow } from './components/player/usePlayerFollow'
+import { GlobalSearchModal } from './components/search/GlobalSearchModal'
 import { TourView } from './components/tour/TourView'
+import { useGlobalShortcuts } from './hooks/useGlobalShortcuts'
 import { WelcomeOverlay } from './components/tour/WelcomeOverlay'
 import { arcById, DEFAULT_ARC_ID } from './config/arcs'
 import { ArcPreviewOverlay } from './components/home/ArcPreviewOverlay'
@@ -120,13 +122,15 @@ export default function App() {
   useHashRoute()
   useArcLifecycle()
   usePlayerFollow()
+  useGlobalShortcuts()
 
   return (
     <div className="flex min-h-full flex-col max-md:min-h-dvh max-md:overflow-x-clip lg:h-full">
       <Backdrop inArc={!!arcId} />
-      {/* 全局层：播放器（跨大厅 / 篇章持续播放）与实景大图 */}
+      {/* 全局层：播放器（跨大厅 / 篇章持续播放）、实景大图与全馆检索（⌘K / Ctrl+K） */}
       <PlayerPopover />
       <PhotoLightbox />
+      <GlobalSearchModal />
       <AnimatePresence mode="wait">
         {arcId === DEFAULT_ARC_ID ? (
           <motion.div
