@@ -2,6 +2,7 @@
 // 与 Part 2~5 的 store 分离；「当前曲目」写回 useArchiveStore.activeSongId，让全局播放器跨篇章共用。
 import { create } from 'zustand'
 import { natsuSongById, natsuSongs } from '../data'
+import { natsuTourStops } from '../data/arcs/natsukusa/tourStops'
 import type { NatsuRoll, NatsuViewId } from '../types'
 import { useArchiveStore } from './useArchiveStore'
 import { usePlayerStore } from './usePlayerStore'
@@ -38,7 +39,10 @@ interface NatsuState {
   setOriginFilter: (f: NatsuOriginFilter) => void
   /** 从其他子视图跳回「胶片放映」并聚焦某一帧 */
   showInProjector: (id: string) => void
-  setTourIndex: (index: number | null) => void
+  /** 初夏胶片导览：开始 / 跳到某站 / 结束（背后的放映厅同步对准本站这一帧） */
+  startTour: () => void
+  goTourStop: (index: number) => void
+  endTour: () => void
 }
 
 /** 当前筛选下胶片轨上的帧 */
@@ -82,7 +86,13 @@ export const useNatsuStore = create<NatsuState>()((set, get) => ({
     set({ view: 'projector' })
     get().focusSong(id)
   },
-  setTourIndex: (tourIndex) => set({ tourIndex }),
+  startTour: () => get().goTourStop(0),
+  goTourStop: (index) => {
+    const i = Math.max(0, Math.min(natsuTourStops.length - 1, index))
+    set({ tourIndex: i })
+    get().showInProjector(natsuTourStops[i].songId)
+  },
+  endTour: () => set({ tourIndex: null }),
 }))
 
 /** 意象聚焦：悬停优先于选中 */

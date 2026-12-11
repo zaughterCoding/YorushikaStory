@@ -5,11 +5,12 @@
 ```
 src/data/arcs/
 ├── README.md
-├── natsukusa/           # Part 1 · 夏草与败犬（数据就位，视图待建）
+├── natsukusa/           # Part 1 · 夏草与败犬（已开放）
 │   ├── songs.json       # 16 曲：Roll 01《夏草が邪魔をする》7 + Roll 02《負け犬にアンコールはいらない》9
 │   ├── scenes.json      # 11 格 35mm 夏日胶片场景，含指向 Part 2~5 的 futureEcho
 │   ├── intertextuality.json
-│   └── motifs.json
+│   ├── motifs.json
+│   └── tourStops.ts     # 初夏胶片导览（5 站）
 ├── amy-elma/            # Part 2 · 时空书信（已开放）
 │   ├── songs.json
 │   ├── locations.json

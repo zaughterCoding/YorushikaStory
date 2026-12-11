@@ -849,6 +849,38 @@ if (Object.values(p1).every(Boolean)) {
     for (const m of p1.motifs.nodes) if (!tUsed.has(m.id)) warn(`[覆盖] Part 1 意象 ${m.id} 未被任何曲目 / 互文引用`)
   }
 
+  // Part 1 初夏胶片导览（存在时才检查）
+  const tTourFile = join(P1_DIR, 'tourStops.ts')
+  if (existsSync(tTourFile)) {
+    const src = readFileSync(tTourFile, 'utf8')
+    const tInter = new Map(p1.inters.map((i) => [i.id, i]))
+    const blocks = src.split(/\bid:\s*'(tour-[\w-]+)'/).slice(1)
+    const T = 'natsukusa/tourStops.ts'
+    if (!blocks.length) err(`[${T}] 未解析到任何导览站`)
+    for (let i = 0; i < blocks.length; i += 2) {
+      const id = blocks[i]
+      const body = blocks[i + 1]
+      const field = (key) => body.match(new RegExp(`\\b${key}:\\s*'([^']+)'`))?.[1]
+      const songId = field('songId')
+      const sceneId = field('sceneId')
+      const intertextId = field('intertextId')
+      if (!songId) err(`[${T}] ${id} 缺少 songId`)
+      else ref(T, id, 'songId', songId, tSong, F('songs.json'))
+      if (!sceneId) err(`[${T}] ${id} 缺少 sceneId`)
+      else {
+        ref(T, id, 'sceneId', sceneId, tScene, F('scenes.json'))
+        const sc = tScene.get(sceneId)
+        if (sc && songId && !sc.relatedSongIds.includes(songId)) warn(`[${T}] ${id}：曲目 ${songId} 不属于场景 ${sceneId}`)
+      }
+      if (intertextId) {
+        ref(T, id, 'intertextId', intertextId, tInter, F('intertextuality.json'))
+        const it = tInter.get(intertextId)
+        if (it && songId && !it.references.some((r) => r.songId === songId)) warn(`[${T}] ${id}：考据 ${intertextId} 未引用曲目 ${songId}`)
+      }
+    }
+    infos.push(`Part 1 初夏胶片导览：${blocks.length / 2} 站`)
+  }
+
   const p2345 = new Set(
     [motifs, p3.motifs, p4.motifs, p5.motifs].flatMap((g) => (g?.nodes ?? []).map((m) => m.id)),
   )

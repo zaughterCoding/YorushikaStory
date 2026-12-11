@@ -358,6 +358,11 @@
   0%, 100% { opacity: 0.38; transform: translate(0, 0) scale(1); }
   50% { opacity: 0.62; transform: translate(1.5%, 1%) scale(1.04); }
 }
+/* 导览层（固定夜色）里嵌入的组件：文字令牌固定为夜色下的浅色 */
+.dark-portal {
+  --color-foam: #e3ecf4;
+  --color-mist: #8ea3b8;
+}
 /* 宇宙伏笔传送门：外圈一圈缓慢流转的微光 */
 @keyframes portal-sheen {
   to { transform: rotate(1turn); }
