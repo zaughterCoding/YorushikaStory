@@ -12,6 +12,9 @@ export const EVIDENCE_TYPE_LABEL: Record<IntertextType, string> = {
   literature: '文学原型',
   both: '曲目 × 文学',
   song_echo: '曲目互文',
+  tie_in: '影视联动',
+  tribute: '致敬翻唱',
+  cross_arc: '跨篇章谱系',
 }
 
 const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`

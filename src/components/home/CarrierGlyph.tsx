@@ -10,7 +10,7 @@ const COMMON = {
 export function CarrierGlyph({ arcId, className = 'size-16' }: { arcId: string; className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden {...COMMON}>
-      {GLYPHS[arcId] ?? GLYPHS.singles}
+      {GLYPHS[arcId] ?? GLYPHS.extras}
     </svg>
   )
 }
@@ -77,7 +77,7 @@ const GLYPHS: Record<string, React.ReactNode> = {
     </>
   ),
   // 黑胶：唱片 + 唱臂
-  singles: (
+  extras: (
     <>
       <circle cx="28" cy="34" r="20" />
       <circle cx="28" cy="34" r="14" opacity=".45" />

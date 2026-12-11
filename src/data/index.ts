@@ -5,10 +5,13 @@
 //   · Part 4（gentou）以 gentou* 前缀导出：gentouSongs / gentouLiteraryWorks / gentouIntertexts / gentouMotifGraph …（曲目并入 allSongs）
 //   · Part 5（nininshou）以 ninin* 前缀导出：nininSongs / nininLetters / nininIntertexts / nininMotifGraph …（曲目并入 allSongs）
 //   · Part 1（natsukusa）以 natsu* 前缀导出：natsuSongs / natsuScenes / natsuIntertexts / natsuMotifGraph …（曲目并入 allSongs，排在最前）
+//   · Part 6（extras）以 extra* 前缀导出：extraSongs / extraIntertexts / extraMotifGraph …（曲目并入 allSongs，排在最后）
 //   · 全局播放器、氛围背景等跨篇章组件使用 allSongs / allSongById / songArcId。
 import type {
   BaseSong,
   Correspondence,
+  ExtraCategory,
+  ExtraSong,
   GentouChapter,
   GentouArtwork,
   GentouSong,
@@ -50,6 +53,9 @@ import natsuSongsJson from './arcs/natsukusa/songs.json'
 import natsuScenesJson from './arcs/natsukusa/scenes.json'
 import natsuIntertextJson from './arcs/natsukusa/intertextuality.json'
 import natsuMotifsJson from './arcs/natsukusa/motifs.json'
+import extraSongsJson from './arcs/extras/songs.json'
+import extraIntertextJson from './arcs/extras/intertextuality.json'
+import extraMotifsJson from './arcs/extras/motifs.json'
 
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]))
 
@@ -240,12 +246,58 @@ export const natsuSharedMotifParts: ReadonlyMap<string, string[]> = new Map(
     .filter(([, parts]) => parts.length > 0),
 )
 
+// ———————— Part 6 · 拾遗馆 ————————
+
+/** 按发行日期排列（trackNumber 与之同序）：单曲架从左到右直接使用 */
+export const extraSongs = [...(extraSongsJson as ExtraSong[])].sort(
+  (a, b) => a.releaseDate.localeCompare(b.releaseDate) || a.trackNumber - b.trackNumber,
+)
+export const extraIntertexts = extraIntertextJson as Intertextuality[]
+export const extraMotifGraph = extraMotifsJson as MotifGraph
+
+export const extraSongById = byId(extraSongs)
+export const extraIntertextById = byId(extraIntertexts)
+export const extraMotifById: Map<string, MotifNode> = byId(extraMotifGraph.nodes)
+
+export const EXTRA_CATEGORIES: ExtraCategory[] = ['anime_tiein', 'drama_movie', 'tribute_cover']
+export const EXTRA_CATEGORY_LABEL: Record<ExtraCategory, { zh: string; en: string }> = {
+  anime_tiein: { zh: '动画联动单曲', en: 'ANIME TIE-IN' },
+  drama_movie: { zh: '剧场版主题曲', en: 'FILM THEME' },
+  tribute_cover: { zh: '致敬翻唱企划', en: 'TRIBUTE COVER' },
+}
+export const extraSongsByCategory = (category: ExtraCategory) => extraSongs.filter((s) => s.category === category)
+/** 按发行年份分组（升序），单曲架的年份隔板使用 */
+export const extraYears: number[] = [...new Set(extraSongs.map((s) => s.year))].sort((a, b) => a - b)
+export const extraSongsByYear = (year: number) => extraSongs.filter((s) => s.year === year)
+/** 某曲目参与的互文条目（含跨篇章条目） */
+export const extraIntertextsBySong = (songId: string) =>
+  extraIntertexts.filter((i) => i.references.some((r) => r.songId === songId))
+export const extraSongsByMotif = (motifId: string) => extraSongs.filter((s) => s.motifIds.includes(motifId))
+/** Part 6 与 Part 1~5 共享的意象 id → 出现的篇章 */
+export const extraSharedMotifParts: ReadonlyMap<string, string[]> = new Map(
+  extraMotifGraph.nodes
+    .map(
+      (m) =>
+        [
+          m.id,
+          [
+            natsuMotifById.has(m.id) && 'Part 1',
+            motifById.has(m.id) && 'Part 2',
+            plagMotifById.has(m.id) && 'Part 3',
+            gentouMotifById.has(m.id) && 'Part 4',
+            nininMotifById.has(m.id) && 'Part 5',
+          ].filter(Boolean) as string[],
+        ] as const,
+    )
+    .filter(([, parts]) => parts.length > 0),
+)
+
 // ———————— 跨篇章聚合（全局播放器） ————————
 
-export type AnySong = NatsuSong | Song | PlagiarismSong | GentouSong | NininSong
+export type AnySong = NatsuSong | Song | PlagiarismSong | GentouSong | NininSong | ExtraSong
 
-/** 全部篇章的曲目，按篇章顺序（Part 1 → Part 5）与曲序排列；播放器续播也按此顺序 */
-export const allSongs: AnySong[] = [...natsuSongs, ...songs, ...plagSongs, ...gentouSongs, ...nininSongs]
+/** 全部篇章的曲目，按篇章顺序（Part 1 → Part 6）与曲序排列；播放器续播也按此顺序 */
+export const allSongs: AnySong[] = [...natsuSongs, ...songs, ...plagSongs, ...gentouSongs, ...nininSongs, ...extraSongs]
 export const allSongById = byId<AnySong>(allSongs)
 
 /** 曲目所属篇章 id（未知曲目为 null） */
@@ -258,6 +310,7 @@ export const isPlagiarismSong = (s: BaseSong | null | undefined): s is Plagiaris
 export const isGentouSong = (s: BaseSong | null | undefined): s is GentouSong => s?.arc === 'gentou'
 export const isNininSong = (s: BaseSong | null | undefined): s is NininSong => s?.arc === 'nininshou'
 export const isNatsuSong = (s: BaseSong | null | undefined): s is NatsuSong => s?.arc === 'natsukusa'
+export const isExtraSong = (s: BaseSong | null | undefined): s is ExtraSong => s?.arc === 'extras'
 
 /** Part 4 两章的日文章名 */
 export const GENTOU_CHAPTER_LABEL: Record<GentouChapter, { ja: string; zh: string; no: number }> = {
@@ -274,8 +327,9 @@ const ALBUM_LABEL_JA: Record<string, string> = {
   creation: '『創作』',
   gentou: '『幻燈』',
   nininshou: '『二人称』',
+  extras: '「拾遗单曲」',
 }
-/** 曲目所属专辑的日文书名号标签；Part 3 附带卡带面，如「『盗作』Side A」；Part 4 附带章名，如「『幻燈』夏の肖像」 */
+/** 曲目所属专辑的日文书名号标签；Part 3 附带卡带面，如「『盗作』Side A」；Part 4 附带章名，如「『幻燈』夏の肖像」；Part 6 统一为「拾遗单曲」 */
 export const albumLabelJa = (s: AnySong) => {
   const label = ALBUM_LABEL_JA[s.album] ?? s.album
   if (isPlagiarismSong(s)) return `${label} Side ${s.side}`

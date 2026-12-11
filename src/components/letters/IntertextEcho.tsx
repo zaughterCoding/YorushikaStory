@@ -9,7 +9,7 @@ import type { Intertextuality, IntertextType, SongReference } from '../../types'
 import { PERSPECTIVE_COLOR } from '../map/geo'
 import { alpha } from '../../theme'
 
-const TYPE_LABEL: Record<IntertextType, string> = { song_echo: '曲目互文', literature: '文学互文', both: '曲目 × 文学', classical_homage: '古典乐致敬' }
+const TYPE_LABEL: Record<IntertextType, string> = { song_echo: '曲目互文', literature: '文学互文', both: '曲目 × 文学', classical_homage: '古典乐致敬', tie_in: '影视联动', tribute: '致敬翻唱', cross_arc: '跨篇章谱系' }
 
 /** 候选互文：引用当前曲目者优先，其次引用当前书信任一曲目者 */
 function useCandidates() {

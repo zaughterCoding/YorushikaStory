@@ -157,7 +157,7 @@ export const ARCS: ArcMeta[] = [
     dataDir: 'arcs/nininshou',
   },
   {
-    id: 'singles',
+    id: 'extras',
     partNumber: 6,
     titleJa: '拾遺館',
     titleZh: '拾遗馆',
@@ -173,7 +173,7 @@ export const ARCS: ArcMeta[] = [
     carrierShortZh: '黑胶单曲架',
     introZh: '未收录单曲与影视联动作品，一张张插在单曲架上，随时补充。',
     plannedFeaturesZh: ['按发行时间排列的单曲架', '影视联动作品的出处卡片', '与各篇章的意象交叉索引'],
-    dataDir: 'arcs/singles',
+    dataDir: 'arcs/extras',
   },
 ]
 

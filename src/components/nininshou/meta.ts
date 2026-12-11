@@ -21,6 +21,9 @@ export const INTERTEXT_TYPE_LABEL: Record<IntertextType, string> = {
   both: '曲目互文 × 文学引用',
   song_echo: '曲目互文',
   classical_homage: '古典致敬',
+  tie_in: '影视联动',
+  tribute: '致敬翻唱',
+  cross_arc: '跨篇章谱系',
 }
 
 /**

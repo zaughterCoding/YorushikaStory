@@ -15,6 +15,9 @@ export const INTERTEXT_TYPE_LABEL: Record<IntertextType, string> = {
   both: '跨篇章回收 × 文学原型',
   song_echo: '曲目互文',
   classical_homage: '古典致敬',
+  tie_in: '影视联动',
+  tribute: '致敬翻唱',
+  cross_arc: '跨篇章谱系',
 }
 
 /** 条目是否是指向 Part 2~5 的跨篇章伏笔 */
