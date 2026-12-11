@@ -34,10 +34,11 @@ src/data/arcs/
 │   ├── intertextuality.json
 │   ├── motifs.json
 │   └── tourStops.ts     # 拆信导览（6 站）
-├── extras/              # Part 6 · 拾遗馆（数据就位，展厅待开放）
+├── extras/              # Part 6 · 拾遗馆（已开放）
 │   ├── songs.json       # 8 首未收录单曲，按发行日期排列；album 统一为 "extras"（显示为「拾遗单曲」）
 │   ├── intertextuality.json # 12 组：文学 / 影视联动（tie_in）/ 致敬翻唱（tribute）/ 跨篇章谱系（cross_arc）
-│   └── motifs.json
+│   ├── motifs.json
+│   └── tourStops.ts     # 拾遗导览（5 站）
 └── <arcId>/
 ```
 

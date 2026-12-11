@@ -53,6 +53,7 @@ function FilterBar() {
               aria-checked={on}
               disabled={empty}
               title={empty ? '暂无这一类单曲，新单发行后会出现在这里' : undefined}
+              aria-label={empty ? `${f.label}（暂无单曲）` : undefined}
               onClick={() => setFilter(f.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] transition disabled:cursor-not-allowed disabled:opacity-40 ${
                 on ? 'border-accent/60 bg-accent/10 text-accent' : 'border-veil/10 text-foam/75 enabled:hover:bg-veil/5'

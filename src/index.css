@@ -1057,3 +1057,13 @@
     animation: none;
   }
 }
+/* Part 6 拾遗导览：导览层固定为深夜试听室配色（唱片 / 传送门芯片不随站点主题变色） */
+.extras-night {
+  --vinyl: #0a0b0d;
+  --vinyl-groove: rgb(255 255 255 / 0.06);
+  --vinyl-sheen: rgb(255 255 255 / 0.06);
+  --color-abyss: #0b0c0f;
+  --color-foam: #e8e9ec;
+  --color-mist: #8d95a3;
+  --color-veil: #ffffff;
+}

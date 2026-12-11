@@ -992,6 +992,36 @@ if (Object.values(p6).every(Boolean)) {
     for (const m of p6.motifs.nodes) if (!xUsed.has(m.id)) warn(`[覆盖] Part 6 意象 ${m.id} 未被任何曲目 / 互文引用`)
   }
 
+  // Part 6 拾遗导览（存在时才检查）
+  const xTourFile = join(P6_DIR, 'tourStops.ts')
+  if (existsSync(xTourFile)) {
+    const src = readFileSync(xTourFile, 'utf8')
+    const xInter = new Map(p6.inters.map((i) => [i.id, i]))
+    const blocks = src.split(/\bid:\s*'(tour-[\w-]+)'/).slice(1)
+    const T = 'extras/tourStops.ts'
+    if (!blocks.length) err(`[${T}] 未解析到任何导览站`)
+    const seen = new Set()
+    for (let i = 0; i < blocks.length; i += 2) {
+      const id = blocks[i]
+      const body = blocks[i + 1]
+      const field = (key) => body.match(new RegExp(`\\b${key}:\\s*'([^']+)'`))?.[1]
+      const songId = field('songId')
+      const intertextId = field('intertextId')
+      if (!songId) err(`[${T}] ${id} 缺少 songId`)
+      else {
+        ref(T, id, 'songId', songId, xSong, F('songs.json'))
+        if (seen.has(songId)) warn(`[${T}] ${id}：曲目 ${songId} 在导览中重复出现`)
+        seen.add(songId)
+      }
+      if (intertextId) {
+        ref(T, id, 'intertextId', intertextId, xInter, F('intertextuality.json'))
+        const it = xInter.get(intertextId)
+        if (it && songId && !it.references.some((r) => r.songId === songId)) warn(`[${T}] ${id}：考据 ${intertextId} 未引用曲目 ${songId}`)
+      }
+    }
+    infos.push(`Part 6 拾遗导览：${blocks.length / 2} 站`)
+  }
+
   const p12345 = new Set([p1.motifs, motifs, p3.motifs, p4.motifs, p5.motifs].flatMap((g) => (g?.nodes ?? []).map((m) => m.id)))
   const vocal = p6.songs.filter((s) => !s.isInstrumental)
   infos.push(

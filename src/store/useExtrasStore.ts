@@ -2,6 +2,7 @@
 // 与 Part 1~5 的 store 分离；「当前曲目」写回 useArchiveStore.activeSongId，让全局播放器跨篇章共用。
 import { create } from 'zustand'
 import { extraSongById, extraSongs } from '../data'
+import { extrasTourStops } from '../data/arcs/extras/tourStops'
 import type { ExtraCategory, ExtrasViewId } from '../types'
 import { useArchiveStore } from './useArchiveStore'
 import { usePlayerStore } from './usePlayerStore'
@@ -11,6 +12,8 @@ export const isExtrasView = (v: string | undefined): v is ExtrasViewId => !!v &&
 
 /** 单曲架筛选：全部 / 某一分类 */
 export type ExtrasCrateFilter = 'all' | ExtraCategory
+/** 「联动与出处」筛选：全部 / 文学原型 / 影视动画联动 / 致敬与跨篇 */
+export type ExtrasOriginFilter = 'all' | 'literature' | 'tie_in' | 'tribute_cross'
 
 /** 进入展厅时默认放上唱机的单曲：最新一张 */
 export const EXTRAS_DEFAULT_SONG_ID = extraSongs[extraSongs.length - 1].id
@@ -23,6 +26,9 @@ interface ExtrasState {
   hoveredMotifId: string | null
   /** 「黑胶试听」的意象星图抽屉（默认收起，保持唱片行的留白） */
   motifDrawerOpen: boolean
+  originFilter: ExtrasOriginFilter
+  /** 拾遗导览：当前站序号；null = 未在导览 */
+  tourIndex: number | null
 
   setView: (view: ExtrasViewId) => void
   setCrateFilter: (f: ExtrasCrateFilter) => void
@@ -33,6 +39,11 @@ interface ExtrasState {
   setMotifDrawerOpen: (open: boolean) => void
   /** 从其他子视图跳回「黑胶试听」并放上某张单曲 */
   showOnTurntable: (id: string) => void
+  setOriginFilter: (f: ExtrasOriginFilter) => void
+  /** 拾遗导览：开始 / 跳到某站 / 结束（背后的唱机同步放上本站单曲） */
+  startTour: () => void
+  goTourStop: (index: number) => void
+  endTour: () => void
 }
 
 /** 当前筛选下单曲架上的单曲（按发行日期） */
@@ -44,6 +55,8 @@ export const useExtrasStore = create<ExtrasState>()((set, get) => ({
   selectedMotifId: null,
   hoveredMotifId: null,
   motifDrawerOpen: false,
+  originFilter: 'all',
+  tourIndex: null,
 
   setView: (view) => set({ view }),
   setCrateFilter: (crateFilter) => {
@@ -67,6 +80,14 @@ export const useExtrasStore = create<ExtrasState>()((set, get) => ({
     set({ view: 'listening' })
     get().focusSong(id)
   },
+  setOriginFilter: (originFilter) => set({ originFilter }),
+  startTour: () => get().goTourStop(0),
+  goTourStop: (index) => {
+    const i = Math.max(0, Math.min(extrasTourStops.length - 1, index))
+    set({ tourIndex: i })
+    get().showOnTurntable(extrasTourStops[i].songId)
+  },
+  endTour: () => set({ tourIndex: null }),
 }))
 
 /** 意象聚焦：悬停优先于选中 */
