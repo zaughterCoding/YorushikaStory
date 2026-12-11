@@ -12,6 +12,7 @@ import { EvidenceList } from '../../components/plagiarism/EvidenceList'
 import { SIDE_META } from '../../components/plagiarism/meta'
 import { NovelReader } from '../../components/plagiarism/NovelReader'
 import { SharedMotifBadge } from '../../components/plagiarism/PlagMotifPanel'
+import { TypeBNote } from '../../components/plagiarism/TypeBNote'
 import { playPlagSong, usePlagActiveSongId, usePlagiarismStore, usePlagTapeRolling, type PlagMobilePane } from '../../store/usePlagiarismStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
 import { alpha } from '../../theme'
@@ -55,6 +56,7 @@ export function MobileTape() {
         <MotifDetail />
         {pane === 'novel' ? (
           <>
+            <TypeBNote className="mb-3" />
             <NovelReader />
             <section className="mt-5" aria-label="盗作与互文证物">
               <h3 className="mb-2 px-1 font-serif text-[15px] text-foam/90">盗作与互文证物</h3>

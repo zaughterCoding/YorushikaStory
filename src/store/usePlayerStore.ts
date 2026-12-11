@@ -4,6 +4,7 @@ import { create } from 'zustand'
 import { audioEngine, audioUrl } from '../audio/audioEngine'
 import { allSongById, allSongs, songsInArc } from '../data'
 import { useArchiveStore } from './useArchiveStore'
+import { usePassportStore } from './usePassportStore'
 
 /** 404 / 网络异常 / 解码失败的统一提示 */
 export const MSG_NOT_ARCHIVED = '音源暂未归档'
@@ -243,7 +244,11 @@ usePlayerStore.subscribe((s, prev) => {
 // —— <audio> 事件 → Store ——
 const a = audioEngine.audio
 a.addEventListener('play', () => usePlayerStore.setState({ playing: true }))
-a.addEventListener('playing', () => usePlayerStore.setState({ playing: true, loading: false }))
+a.addEventListener('playing', () => {
+  usePlayerStore.setState({ playing: true, loading: false })
+  // 观展集章：曲目真正响起才记为「已聆听」（被拦截 / 未归档的不算）
+  usePassportStore.getState().recordSongListen(usePlayerStore.getState().loadedSongId)
+})
 a.addEventListener('pause', () => usePlayerStore.setState({ playing: false, loading: false }))
 a.addEventListener('waiting', () => usePlayerStore.setState({ loading: true }))
 a.addEventListener('timeupdate', () => usePlayerStore.setState({ time: a.currentTime }))

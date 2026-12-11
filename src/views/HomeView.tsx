@@ -3,7 +3,8 @@
 // 悬停 / 聚焦时橱窗展品做各自的微动效，氛围背景换成该展厅的色调；
 // 可探索的篇章直接进入，其余打开「展厅预告浮层」。手机端为单栏卡片流，Part 2 置顶并标注「推荐先看」。
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, MailPlus } from "lucide-react";
+import { ArrowDown, ArrowRight, MailPlus, Ticket } from "lucide-react";
+import { useState } from "react";
 import { ExhibitShowcase } from "../components/home/ExhibitShowcase";
 import { UniverseConstellation } from "../components/home/UniverseConstellation";
 import { useArcAccent } from "../components/layout/ArcSwitcher";
@@ -21,6 +22,7 @@ import {
   type ArcMeta,
 } from "../config/arcs";
 import { allSongs } from "../data";
+import { usePassportStore } from "../store/usePassportStore";
 import { useRouteStore } from "../store/useRouteStore";
 
 const count = (s: ArcMeta["status"]) =>
@@ -108,22 +110,69 @@ function Hero() {
             </>
           )}
         </p>
-        {/* 哈希路由下不能用 href="#…"：改为按钮平滑滚动到星图 */}
-        <button
-          type="button"
-          onClick={() =>
-            document.getElementById("universe-constellation")?.scrollIntoView({
-              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-              block: "start",
-            })
-          }
-          className="group mt-5 inline-flex items-center gap-1.5 rounded-full border border-veil/15 px-3.5 py-1.5 text-[12px] text-foam/75 transition-colors hover:border-foam/30 hover:text-foam"
-        >
-          探索全宇宙意象星图
-          <ArrowDown className="size-3.5 transition-transform group-hover:translate-y-0.5" />
-        </button>
+        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          {/* 哈希路由下不能用 href="#…"：改为按钮平滑滚动到星图 */}
+          <button
+            type="button"
+            onClick={() =>
+              document.getElementById("universe-constellation")?.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                block: "start",
+              })
+            }
+            className="group inline-flex items-center gap-1.5 rounded-full border border-veil/15 px-3.5 py-1.5 text-[12px] text-foam/75 transition-colors hover:border-foam/30 hover:text-foam"
+          >
+            探索全宇宙意象星图
+            <ArrowDown className="size-3.5 transition-transform group-hover:translate-y-0.5" />
+          </button>
+          <TicketPill />
+        </div>
+        <NightWhisper />
       </motion.div>
     </section>
+  );
+}
+
+/** 观展票根入口：随时查看已集的展厅印章 */
+function TicketPill() {
+  const stamped = usePassportStore((s) => s.visitedArcs.length);
+  const openTicket = usePassportStore((s) => s.openTicket);
+  return (
+    <button
+      type="button"
+      onClick={openTicket}
+      aria-haspopup="dialog"
+      aria-label={`观展票根：已集印章 ${stamped} / ${ARCS.length}`}
+      className="group inline-flex items-center gap-1.5 rounded-full border border-dashed border-veil/20 px-3.5 py-1.5 text-[12px] text-foam/70 transition-colors hover:border-foam/30 hover:text-foam"
+    >
+      <Ticket className="size-3.5 -rotate-12 transition-transform group-hover:rotate-0 motion-reduce:transition-none" />
+      观展票根 · <span className="font-mono tabular-nums">{stamped}/{ARCS.length}</span>
+    </button>
+  );
+}
+
+/**
+ * 彩蛋：8 月 31 日（夏天的最后一天）与深夜 0–5 点入馆时，Hero 里多出一行很轻的低语；
+ * 平日白天什么也不渲染。
+ */
+function NightWhisper() {
+  const [line] = useState(() => {
+    const now = new Date();
+    if (now.getMonth() === 7 && now.getDate() === 31)
+      return "8/31 · 八月、某、月明かり — 夏の終わり、木箱を閉じる日";
+    const h = now.getHours();
+    if (h >= 0 && h < 5) return "深夜開館 · 夜はもうすぐ明けるから";
+    return null;
+  });
+  if (!line) return null;
+  return (
+    <p
+      lang="ja"
+      className="mt-5 flex items-center gap-2.5 font-serif text-[12.5px] italic tracking-wide text-mist/90"
+    >
+      <span className="h-px w-5 bg-mist/40" aria-hidden />
+      {line}
+    </p>
   );
 }
 

@@ -2,6 +2,7 @@
 import { useEffect } from 'react'
 import { useArchiveStore } from '../store/useArchiveStore'
 import { togglePlaySong, usePlayerStore } from '../store/usePlayerStore'
+import { usePassportStore } from '../store/usePassportStore'
 import { useSearchStore } from '../store/useSearchStore'
 
 /** 焦点在可输入 / 可交互的元素上时，Space 应交还给它（输入空格、按下按钮、拖动滑块……） */
@@ -25,7 +26,7 @@ export function useGlobalShortcuts() {
 
       if (e.code !== 'Space' && e.key !== ' ') return
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented || e.isComposing) return
-      if (useSearchStore.getState().open) return
+      if (useSearchStore.getState().open || usePassportStore.getState().open) return
       if (spaceBelongsToFocus(document.activeElement)) return
 
       // 与 useNowPlaying 一致：播放中以正在播放的曲目为准，否则取当前叙事焦点的曲目

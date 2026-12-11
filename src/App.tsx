@@ -10,6 +10,8 @@ import { MINI_PLAYER_H, MobileMiniPlayer } from './components/player/MobileMiniP
 import { PlayerPopover } from './components/player/PlayerPopover'
 import { usePlayerFollow } from './components/player/usePlayerFollow'
 import { GlobalSearchModal } from './components/search/GlobalSearchModal'
+import { ExhibitionTicketModal } from './components/passport/ExhibitionTicketModal'
+import { usePassportStore } from './store/usePassportStore'
 import { TourView } from './components/tour/TourView'
 import { useGlobalShortcuts } from './hooks/useGlobalShortcuts'
 import { WelcomeOverlay } from './components/tour/WelcomeOverlay'
@@ -90,8 +92,10 @@ function useArcLifecycle() {
   useEffect(() => {
     window.scrollTo({ top: 0 })
     const root = document.documentElement
-    if (arcId) root.dataset.arc = arcId
-    else delete root.dataset.arc
+    if (arcId) {
+      root.dataset.arc = arcId
+      usePassportStore.getState().recordArcVisit(arcId)
+    } else delete root.dataset.arc
     if (arcId === DEFAULT_ARC_ID) useTourStore.getState().autoWelcome()
     else useTourStore.getState().leave()
 
@@ -131,6 +135,7 @@ export default function App() {
       <PlayerPopover />
       <PhotoLightbox />
       <GlobalSearchModal />
+      <ExhibitionTicketModal />
       <AnimatePresence mode="wait">
         {arcId === DEFAULT_ARC_ID ? (
           <motion.div

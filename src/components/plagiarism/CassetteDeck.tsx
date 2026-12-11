@@ -9,6 +9,7 @@ import { usePlayerStore } from '../../store/usePlayerStore'
 import type { PlagiarismSong, TapeSide } from '../../types'
 import { SIDE_COLOR } from '../map/geo'
 import { SIDE_META } from './meta'
+import { TypeBNote } from './TypeBNote'
 
 export function CassetteDeck({ compact = false }: { compact?: boolean }) {
   const side = usePlagiarismStore((s) => s.side)
@@ -58,6 +59,7 @@ export function CassetteDeck({ compact = false }: { compact?: boolean }) {
           <FlipButton side={side} onFlip={() => flipSide()} />
         </div>
       )}
+      {!compact && <TypeBNote />}
     </div>
   )
 }
