@@ -1,5 +1,5 @@
 // 手机端（< md）吸底迷你播放条：悬浮在底部导航上方。点击整条展开播放器抽屉，右侧按钮播放 / 暂停。
-import { Pause, Play } from 'lucide-react'
+import { LoaderCircle, Pause, Play } from 'lucide-react'
 import { songColor } from '../map/geo'
 import { TAB_BAR_H } from '../layout/MobileTabBar'
 import { useNowPlaying } from './PlayerCapsule'
@@ -9,7 +9,7 @@ export const MINI_PLAYER_H = 52
 
 /** withTabBar=false（Home 大厅无底部导航）时贴底悬浮 */
 export function MobileMiniPlayer({ withTabBar = true }: { withTabBar?: boolean }) {
-  const { song, hasLocal, progress, playing, isPlaying, playerOpen, setPlayerOpen, onPlay } = useNowPlaying()
+  const { song, progress, playing, isPlaying, isLoading, error, playerOpen, setPlayerOpen, onPlay } = useNowPlaying()
   return (
     <div
       className="glass-panel fixed inset-x-2 z-40 flex items-center gap-1 overflow-hidden !rounded-xl px-1.5 md:hidden"
@@ -35,16 +35,16 @@ export function MobileMiniPlayer({ withTabBar = true }: { withTabBar?: boolean }
             <span lang="ja" className="truncate font-serif text-sm text-foam">{song?.titleJa ?? '—'}</span>
           </span>
           <span className="block truncate text-[11px] text-mist">
-            {song ? `${song.titleZh} · ${hasLocal ? '本地音频' : '点按展开播放器'}` : '尚未选择曲目'}
+            {song ? `${song.titleZh} · ${error ?? (isLoading ? '正在调取音源…' : '点按展开播放器')}` : '尚未选择曲目'}
           </span>
         </span>
       </button>
       <button
         onClick={onPlay}
         className="grid size-10 shrink-0 place-items-center rounded-full text-foam transition active:bg-veil/10"
-        aria-label={hasLocal ? (isPlaying ? '暂停' : '播放本地音频') : '打开播放器'}
+        aria-label={isPlaying ? '暂停' : '播放'}
       >
-        {isPlaying ? <Pause className="size-5 fill-current" /> : <Play className="size-5 fill-current" />}
+        {isLoading ? <LoaderCircle className="size-5 animate-spin" /> : isPlaying ? <Pause className="size-5 fill-current" /> : <Play className="size-5 fill-current" />}
       </button>
     </div>
   )

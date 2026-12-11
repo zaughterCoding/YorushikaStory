@@ -71,14 +71,7 @@ for (const s of songs) {
     if (p && p.pairedSongId !== s.id) warn(`[songs.json] 配对不对称：${s.id} → ${s.pairedSongId}，但对方指向 ${p.pairedSongId}`)
   }
 }
-for (const s of songs) {
-  if (s.bilibiliPage != null && !(Number.isInteger(s.bilibiliPage) && s.bilibiliPage >= 1))
-    err(`[songs.json] ${s.id}.bilibiliPage 应为 ≥1 的整数，实际为 ${JSON.stringify(s.bilibiliPage)}`)
-  if (s.bilibiliPage != null && !s.bilibiliBvid) warn(`[songs.json] ${s.id} 填了 bilibiliPage 但没有 bilibiliBvid`)
-}
-const noBvid = songs.filter((s) => !s.bilibiliBvid)
 infos = [
-  `bilibiliBvid 覆盖：${songs.length - noBvid.length}/${songs.length}，其余 ${noBvid.length} 首将回退为「B 站搜索」按钮`,
   `实景图覆盖：${locations.filter((l) => l.photo).length}/${locations.length}，其余显示「复古空白明信片」`,
   `Part 2 歌词切片待校对：${inters.flatMap((i) => i.references).filter((r) => r.lyricVerified === false).length} 处（见 src/data/arcs/amy-elma/LYRICS_CHECKLIST.md）`,
 ]

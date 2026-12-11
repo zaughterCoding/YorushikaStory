@@ -112,7 +112,7 @@ export const sharedMotifIds: ReadonlySet<string> = new Set(
 // ———————— Part 4 · 幻燈画廊 ————————
 
 /** 按画集曲序排列：第 1 章 1–15，第 2 章 16–25 */
-export const gentouSongs = [...(gentouSongsJson as GentouSong[])].sort((a, b) => a.trackNumber - b.trackNumber)
+export const gentouSongs = [...(gentouSongsJson as unknown as GentouSong[])].sort((a, b) => a.trackNumber - b.trackNumber)
 export const gentouLiteraryWorks = gentouLiteraryJson as LiteraryWork[]
 export const gentouIntertexts = gentouIntertextJson as Intertextuality[]
 export const gentouMotifGraph = gentouMotifsJson as MotifGraph
@@ -203,7 +203,7 @@ export const nininSharedMotifParts: ReadonlyMap<string, string[]> = new Map(
 // ———————— Part 1 · 夏草与败犬 ————————
 
 /** 按胶片帧序排列：Roll 01 01A–07A，Roll 02 08A–16A */
-export const natsuSongs = [...(natsuSongsJson as NatsuSong[])].sort((a, b) => a.frameCode.localeCompare(b.frameCode))
+export const natsuSongs = [...(natsuSongsJson as unknown as NatsuSong[])].sort((a, b) => a.frameCode.localeCompare(b.frameCode))
 /** 已按 order 排序：胶片场景队列直接使用 */
 export const natsuScenes = [...(natsuScenesJson as NatsuScene[])].sort((a, b) => a.order - b.order)
 export const natsuIntertexts = natsuIntertextJson as Intertextuality[]
@@ -249,7 +249,7 @@ export const natsuSharedMotifParts: ReadonlyMap<string, string[]> = new Map(
 // ———————— Part 6 · 拾遗馆 ————————
 
 /** 按发行日期排列（trackNumber 与之同序）：单曲架从左到右直接使用 */
-export const extraSongs = [...(extraSongsJson as ExtraSong[])].sort(
+export const extraSongs = [...(extraSongsJson as unknown as ExtraSong[])].sort(
   (a, b) => a.releaseDate.localeCompare(b.releaseDate) || a.trackNumber - b.trackNumber,
 )
 export const extraIntertexts = extraIntertextJson as Intertextuality[]

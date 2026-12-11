@@ -1,7 +1,7 @@
 // 手机端（< md）视图共用的小部件与尺寸常量。
 import type { ReactNode } from 'react'
 import { useArchiveStore } from '../../store/useArchiveStore'
-import { usePlayerStore } from '../../store/usePlayerStore'
+import { togglePlaySong } from '../../store/usePlayerStore'
 
 /**
  * 地图类视图撑满「剩余高度」：视口 − 顶栏(52) − main 上内边距(16) − 底部留白(迷你播放条+底栏 126) − 余量。
@@ -43,16 +43,9 @@ export function Pill({
   )
 }
 
-/** 播放某首曲目：已挂载本地音频则直接播放 / 暂停，否则选中并打开播放器（B 站） */
+/** 播放某首曲目：选中并从 R2 播放；已是当前曲目则播放 / 暂停 */
 export function playSongOnMobile(songId: string) {
-  const player = usePlayerStore.getState()
   const archive = useArchiveStore.getState()
   if (archive.activeSongId !== songId) archive.selectSong(songId)
-  if (player.tracks[songId]) {
-    if (player.loadedSongId === songId) void player.toggle()
-    else void player.playSong(songId)
-    return
-  }
-  archive.setPlayerMode('bilibili')
-  archive.setPlayerOpen(true)
+  togglePlaySong(songId)
 }

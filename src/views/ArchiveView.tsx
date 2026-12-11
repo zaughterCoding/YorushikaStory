@@ -136,7 +136,7 @@ function SongCard({ song, dim }: { song: Song; dim: boolean }) {
   const selectSong = useArchiveStore((s) => s.selectSong)
   const focusSong = useArchiveStore((s) => s.focusSong)
   const setView = useArchiveStore((s) => s.setView)
-  const setPlayerOpen = useArchiveStore((s) => s.setPlayerOpen)
+  const isPlaying = usePlayerStore((s) => s.playing && s.loadedSongId === song.id)
   const c = PERSPECTIVE_COLOR[song.perspective]
   const open = song.id === activeSongId
   const inter = intertextsBySong(song.id)
@@ -190,11 +190,11 @@ function SongCard({ song, dim }: { song: Song; dim: boolean }) {
               </button>
             )}
             <button
-              onClick={() => setPlayerOpen(true)}
+              onClick={() => playSongOnMobile(song.id)}
               className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition hover:brightness-110"
               style={{ background: `${alpha(c, 0.13)}`, color: c }}
             >
-              <Headphones className="size-3.5" /> 收听
+              {isPlaying ? <Pause className="size-3.5 fill-current" /> : <Headphones className="size-3.5" />} {isPlaying ? '暂停' : '收听'}
             </button>
           </div>
         </div>
@@ -272,7 +272,6 @@ function MobileSongRow({ song }: { song: Song }) {
   const focusSong = useArchiveStore((s) => s.focusSong)
   const setView = useArchiveStore((s) => s.setView)
   const isPlaying = usePlayerStore((s) => s.playing && s.loadedSongId === song.id)
-  const hasLocal = usePlayerStore((s) => !!s.tracks[song.id])
   const c = PERSPECTIVE_COLOR[song.perspective]
   const open = song.id === activeSongId
   const mentions = letters.filter((l) => l.relatedSongIds.includes(song.id))
@@ -296,7 +295,7 @@ function MobileSongRow({ song }: { song: Song }) {
         </button>
         <button
           onClick={() => playSongOnMobile(song.id)}
-          aria-label={hasLocal ? (isPlaying ? `暂停 ${song.titleJa}` : `播放 ${song.titleJa}`) : `收听 ${song.titleJa}`}
+          aria-label={isPlaying ? `暂停 ${song.titleJa}` : `播放 ${song.titleJa}`}
           className="grid size-10 shrink-0 place-items-center rounded-full transition active:scale-95"
           style={{ background: alpha(c, 0.12), color: c }}
         >

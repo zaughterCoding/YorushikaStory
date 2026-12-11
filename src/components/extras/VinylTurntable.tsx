@@ -2,7 +2,7 @@
 // 联动全局播放状态：当前单曲正在播放 → 唱臂落针、唱片匀速旋转，唱臂随播放进度缓缓内移；
 // 暂停 / 未播放 → 唱臂退回停靠架、盘面停在当前角度。点击唱盘或下方按钮一键播放 / 暂停。
 import { AnimatePresence, motion } from 'framer-motion'
-import { FolderOpen, Pause, Play } from 'lucide-react'
+import { LoaderCircle, Pause, Play } from 'lucide-react'
 import { extraSongById } from '../../data'
 import { toggleExtraSong, useExtraPlaying, useExtrasActiveSongId } from '../../store/useExtrasStore'
 import { usePlayerStore } from '../../store/usePlayerStore'
@@ -20,11 +20,12 @@ export function VinylTurntable() {
   const id = useExtrasActiveSongId()
   const song = extraSongById.get(id)!
   const playing = useExtraPlaying(id)
-  const mounted = usePlayerStore((s) => !!s.tracks[id])
+  const loading = usePlayerStore((s) => s.loading && s.loadedSongId === id)
+  const error = usePlayerStore((s) => (s.loadedSongId === id ? s.error : null))
   // 进度只取到 1%，避免 timeupdate 高频重渲染
   const progress = usePlayerStore((s) => (s.loadedSongId === id && s.duration ? Math.round((s.time / s.duration) * 100) / 100 : 0))
   const angle = playing ? ARM_START + (ARM_END - ARM_START) * progress : ARM_REST
-  const action = playing ? '抬针暂停' : mounted ? '落针试听' : '挂载音源'
+  const action = playing ? '抬针暂停' : '落针试听'
 
   return (
     <section aria-label="黑胶唱机" className="glass-panel overflow-hidden p-3 md:p-4 lg:p-5">
@@ -139,14 +140,14 @@ export function VinylTurntable() {
           className="flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--vinyl)] px-5 text-sm font-medium text-[#f4f3ef] shadow-md transition ring-1 ring-white/10 hover:brightness-125"
           style={{ boxShadow: playing ? '0 0 0 1px var(--lamp), 0 8px 22px -10px var(--lamp)' : undefined }}
         >
-          {playing ? <Pause className="size-4" /> : mounted ? <Play className="size-4" /> : <FolderOpen className="size-4" />}
+          {loading ? <LoaderCircle className="size-4 animate-spin" /> : playing ? <Pause className="size-4" /> : <Play className="size-4" />}
           {action}
         </button>
         <div className="min-w-0 text-[11px] leading-tight text-mist">
           <p className="font-mono tracking-wider">
             {catalogNo(song)} · 7″ · 45 RPM
           </p>
-          <p className="truncate">{mounted ? (playing ? '唱针已落下，正在播放本地音源' : '音源已挂载，点击唱盘落针') : '尚未挂载本地音源：打开播放器选择音频文件'}</p>
+          <p className="truncate" role="status">{error ? `${error}，唱针已抬起` : loading ? '正在从归档调取音源…' : playing ? '唱针已落下，正在播放' : '点击唱盘或按钮落针'}</p>
         </div>
       </div>
     </section>

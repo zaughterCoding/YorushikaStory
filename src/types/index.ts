@@ -20,10 +20,7 @@ export interface BaseSong {
   isInstrumental: boolean
   storySummaryZh: string
   motifIds: string[]
-  bilibiliBvid: string | null
-  /** 合集视频中的分 P 序号（从 1 开始），缺省为 1 */
-  bilibiliPage?: number
-  youtubeId: string | null
+  // 音频统一来自 Cloudflare R2：`${VITE_AUDIO_BASE_URL}/${id}.m4a`（JSON 中遗留的 bilibiliBvid / youtubeId 等字段前端不再读取）
 }
 
 /** Part 2 · 时空书信的曲目 */

@@ -4,7 +4,7 @@
 import { create } from 'zustand'
 import { tourStops, type TourStop } from '../data/tourStops'
 import { useArchiveStore } from './useArchiveStore'
-import { usePlayerStore } from './usePlayerStore'
+import { ensurePlaying } from './usePlayerStore'
 
 const WELCOME_KEY = 'yorushika-welcome-seen'
 
@@ -92,15 +92,8 @@ export const useTourStore = create<TourState>()((set, get) => ({
   },
 }))
 
-/** 「播放这一幕的曲目」：已挂载本地音频则直接播放，否则打开播放器浮窗（B 站） */
+/** 「播放这一幕的曲目」：聚焦并从 R2 播放 */
 export function playStopSong(stop: TourStop) {
-  const player = usePlayerStore.getState()
-  const archive = useArchiveStore.getState()
-  if (archive.activeSongId !== stop.songId) useArchiveStore.setState({ activeSongId: stop.songId })
-  if (player.tracks[stop.songId]) {
-    void player.playSong(stop.songId)
-    return
-  }
-  archive.setPlayerMode('bilibili')
-  archive.setPlayerOpen(true)
+  if (useArchiveStore.getState().activeSongId !== stop.songId) useArchiveStore.setState({ activeSongId: stop.songId })
+  ensurePlaying(stop.songId)
 }

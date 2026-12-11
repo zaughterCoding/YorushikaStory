@@ -5,7 +5,7 @@ import { natsuSongById, natsuSongs } from '../data'
 import { natsuTourStops } from '../data/arcs/natsukusa/tourStops'
 import type { NatsuRoll, NatsuViewId } from '../types'
 import { useArchiveStore } from './useArchiveStore'
-import { usePlayerStore } from './usePlayerStore'
+import { ensurePlaying, usePlayerStore } from './usePlayerStore'
 
 export const NATSU_VIEWS: NatsuViewId[] = ['projector', 'origins', 'rolls']
 export const isNatsuView = (v: string | undefined): v is NatsuViewId => !!v && (NATSU_VIEWS as string[]).includes(v)
@@ -115,16 +115,11 @@ export function useNatsuActiveSongId() {
   return activeSongId && natsuSongById.has(activeSongId) ? activeSongId : natsuSongs[0].id
 }
 
-/** 一键播放：设为当前曲目；已挂载本地音频则直接播放，否则打开播放器 */
+/** 一键播放：设为当前曲目并从 R2 播放（已在播放则不打断） */
 export function playNatsuSong(id: string) {
   useNatsuStore.getState().focusSong(id)
-  const { tracks, loadedSongId, playing, playSong, toggle } = usePlayerStore.getState()
-  if (tracks[id]) {
-    if (loadedSongId === id) {
-      if (!playing) void toggle()
-    } else void playSong(id)
-  } else useArchiveStore.getState().setPlayerOpen(true)
+  ensurePlaying(id)
 }
 
-/** 某曲目是否正在播放（本地音频） */
+/** 某曲目是否正在播放 */
 export const useNatsuPlaying = (id: string) => usePlayerStore((s) => s.playing && s.loadedSongId === id)

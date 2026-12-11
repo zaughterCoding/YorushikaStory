@@ -15,10 +15,13 @@
 
 顶部可在「☀ 夏日白昼」（默认亮色，CartoDB Positron 底图）与「☾ 八月月光」（深色，CartoDB Dark Matter 底图）之间切换，选择会记在本地。
 
-右上角胶囊播放器：
+右上角胶囊播放器（手机端为底部迷你播放条）：全站音频统一托管在 **Cloudflare R2**，按 `${VITE_AUDIO_BASE_URL}/${song.id}.m4a` 直链播放，由 Web Audio API 驱动音波动画。播放器是全局单例，在 Home 与各展厅之间切换时不会中断；尚未上传的曲目会提示「音源暂未归档」。
 
-- **B 站模式**：有 `bilibiliBvid` 的曲目内嵌迷你播放器，否则提供 B 站搜索跳转；
-- **本地音频模式**：通过 File API 挂载你自己的音频文件（可多选，按文件名自动匹配曲目），由 Web Audio API 驱动音波动画。文件只在页面内存中解码，**不会上传**。
+### 音源配置
+
+1. 复制 `.env.example` 为 `.env.local`，把 `VITE_AUDIO_BASE_URL` 改成 R2 桶的公开访问地址（自定义域名或 `r2.dev` 子域名）。
+2. R2 桶需配置 CORS：允许站点域名（及本地开发的 `http://localhost:5173`）以 `GET` / `HEAD` 访问，并允许 `Range` 请求头。频谱动画依赖跨域音频，缺少 CORS 时音频会加载失败。
+3. GitHub Pages 构建时从仓库变量读取：在 **Settings → Secrets and variables → Actions → Variables** 新建 `VITE_AUDIO_BASE_URL`。
 
 ## 技术栈
 
@@ -46,13 +49,13 @@ Part 2 的 5 个 JSON 位于 `src/data/arcs/amy-elma/`，是唯一数据源（�
 
 | 文件 | 内容 |
 |---|---|
-| `songs.json` | 双专 28 首曲目，含视角、取景地、意象、B 站/YouTube ID |
+| `songs.json` | 双专 28 首曲目，含视角、取景地、意象（音频按曲目 `id` 对应 R2 上的 `<id>.m4a`） |
 | `locations.json` | 瑞典圣地坐标与考据置信度 |
 | `letters.json` | 艾米书信 / 艾尔玛日记，`echoLetterIds` 指向另一视角的呼应篇 |
 | `intertextuality.json` | 多对多互文条目，`literature` 可为 `null` |
 | `motifs.json` | 意象图谱（节点 + 意象↔意象 / 意象↔曲目连线） |
 
-所有核心实体带 `arc` 字段，为扩展至夜鹿全专辑预留。补充 B 站视频只需填写 `songs.json` 的 `bilibiliBvid`（合集视频再加 `bilibiliPage` 指定分 P）；修改数据后运行 `npm run validate` 检查引用完整性。
+所有核心实体带 `arc` 字段，为扩展至夜鹿全专辑预留。新增曲目时把音频以 `<id>.m4a` 上传到 R2 即可播放；修改数据后运行 `npm run validate` 检查引用完整性。
 
 ### 扩展插槽
 

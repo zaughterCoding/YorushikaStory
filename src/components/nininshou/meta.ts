@@ -6,7 +6,7 @@ import { useNatsuStore } from '../../store/useNatsuStore'
 import { useExtrasStore } from '../../store/useExtrasStore'
 import { useNininStore } from '../../store/useNininStore'
 import { usePlagiarismStore } from '../../store/usePlagiarismStore'
-import { usePlayerStore } from '../../store/usePlayerStore'
+import { ensurePlaying } from '../../store/usePlayerStore'
 import { useRouteStore } from '../../store/useRouteStore'
 import type { IntertextType, NininPerspective } from '../../types'
 
@@ -28,8 +28,7 @@ export const INTERTEXT_TYPE_LABEL: Record<IntertextType, string> = {
 }
 
 /**
- * 跨篇章回响（Part 1 / Part 5 共用）：在目标篇章聚焦该曲目，再进入展厅；该曲已挂载本地音频时直接播放。
- * 当前正在播放的曲目不会被打断，除非目标曲目可以播放（切歌即为用户意图）。
+ * 跨篇章回响（Part 1 / Part 5 共用）：在目标篇章聚焦该曲目，再进入展厅，并从 R2 播放该曲（切歌即为用户意图）。
  */
 export function jumpToArcSong(songId: string) {
   const s = allSongById.get(songId)
@@ -43,6 +42,5 @@ export function jumpToArcSong(songId: string) {
   // 已在目标展厅时只聚焦，不重新进入（避免滚回顶部）
   const route = useRouteStore.getState().route
   if (route.name !== 'arc' || route.arcId !== s.arc) useRouteStore.getState().enterArc(s.arc)
-  const { tracks, loadedSongId, playSong } = usePlayerStore.getState()
-  if (tracks[songId] && loadedSongId !== songId) void playSong(songId)
+  ensurePlaying(songId)
 }

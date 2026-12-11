@@ -5,7 +5,7 @@ import { plagChapterById, plagChapters, plagSongById, plagSongsBySide } from '..
 import { plagTourStops } from '../data/arcs/plagiarism/tourStops'
 import type { PlagiarismViewId, TapeSide } from '../types'
 import { useArchiveStore } from './useArchiveStore'
-import { usePlayerStore } from './usePlayerStore'
+import { ensurePlaying, usePlayerStore } from './usePlayerStore'
 
 export const PLAG_VIEWS: PlagiarismViewId[] = ['tape', 'sources', 'tracks']
 export const isPlagView = (v: string | undefined): v is PlagiarismViewId => !!v && (PLAG_VIEWS as string[]).includes(v)
@@ -142,15 +142,10 @@ export function usePlagActiveSongId() {
   return plagChapterById.get(chapterId)?.relatedSongIds[0] ?? null
 }
 
-/** 一键播放：设为当前曲目；已挂载本地音频则直接播放，否则打开播放器（B 站 / 本地导入） */
+/** 一键播放：设为当前曲目并从 R2 播放（已在播放则不打断） */
 export function playPlagSong(id: string) {
   usePlagiarismStore.getState().focusSong(id)
-  const { tracks, loadedSongId, playing, playSong, toggle } = usePlayerStore.getState()
-  if (tracks[id]) {
-    if (loadedSongId === id) {
-      if (!playing) void toggle()
-    } else void playSong(id)
-  } else useArchiveStore.getState().setPlayerOpen(true)
+  ensurePlaying(id)
 }
 
 /** 正在播放的是否为 Part 3 曲目（卡带卷轴据此旋转） */

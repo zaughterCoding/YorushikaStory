@@ -1,35 +1,39 @@
-// 右上角极简胶囊：显示当前曲目（本地播放中则显示播放曲目）、迷你音柱与进度；点击展开浮窗。
-import { Pause, Play } from 'lucide-react'
+// 右上角极简胶囊：显示当前曲目（播放中则显示播放曲目）、迷你音柱与进度；点击展开浮窗。
+import { LoaderCircle, Pause, Play } from 'lucide-react'
 import { allSongById } from '../../data'
 import { useArchiveStore } from '../../store/useArchiveStore'
-import { usePlayerStore } from '../../store/usePlayerStore'
+import { togglePlaySong, usePlayerStore } from '../../store/usePlayerStore'
 import { MiniBars } from './Visualizer'
 
-/** 胶囊与手机迷你播放条共用：当前显示的曲目、进度与「播放」按钮行为 */
+/** 胶囊、手机迷你播放条与浮窗共用：当前显示的曲目、进度与「播放」按钮行为 */
 export function useNowPlaying() {
   const activeSongId = useArchiveStore((s) => s.activeSongId)
   const playerOpen = useArchiveStore((s) => s.playerOpen)
   const setPlayerOpen = useArchiveStore((s) => s.setPlayerOpen)
-  const { playing, loadedSongId, time, duration, tracks, toggle, playSong } = usePlayerStore()
+  const playing = usePlayerStore((s) => s.playing)
+  const loadedSongId = usePlayerStore((s) => s.loadedSongId)
+  const loading = usePlayerStore((s) => s.loading)
+  const playerError = usePlayerStore((s) => s.error)
+  // 进度只取到 0.1%，避免 timeupdate 高频重渲染
+  const ratio = usePlayerStore((s) => (s.duration ? Math.round((s.time / s.duration) * 1000) / 1000 : 0))
 
   const shownId = playing && loadedSongId ? loadedSongId : activeSongId
   const song = shownId ? allSongById.get(shownId) : null
-  const hasLocal = !!(shownId && tracks[shownId])
-  const progress = hasLocal && loadedSongId === shownId && duration ? time / duration : 0
-  const isPlaying = playing && loadedSongId === shownId
+  const isLoaded = !!shownId && loadedSongId === shownId
+  const progress = isLoaded ? ratio : 0
+  const isPlaying = playing && isLoaded
+  const isLoading = loading && isLoaded
+  const error = isLoaded ? playerError : null
 
-  // 已挂载本地音频：直接播放 / 暂停；否则打开播放器（B 站 / 本地导入）
   const onPlay = () => {
-    if (!shownId || !hasLocal) return setPlayerOpen(true)
-    if (loadedSongId === shownId) void toggle()
-    else void playSong(shownId)
+    if (!shownId) return setPlayerOpen(true)
+    togglePlaySong(shownId)
   }
-  return { song, shownId, hasLocal, progress, playing, isPlaying, playerOpen, setPlayerOpen, onPlay }
+  return { song, shownId, isLoaded, progress, playing, isPlaying, isLoading, error, playerOpen, setPlayerOpen, onPlay }
 }
 
 export function PlayerCapsule() {
-  const { song, shownId, hasLocal, progress, playing, playerOpen, setPlayerOpen, onPlay } = useNowPlaying()
-  const { loadedSongId } = usePlayerStore()
+  const { song, progress, playing, isPlaying, isLoading, error, playerOpen, setPlayerOpen, onPlay } = useNowPlaying()
 
   return (
     <div className="flex w-60 items-center gap-2 rounded-xl border border-veil/10 bg-veil/[0.04] py-1.5 pl-1.5 pr-2 transition hover:border-veil/20 lg:ml-0 lg:w-48 xl:w-60 2xl:w-72">
@@ -37,6 +41,7 @@ export function PlayerCapsule() {
         onClick={() => setPlayerOpen(!playerOpen)}
         aria-expanded={playerOpen}
         aria-label="展开播放器"
+        title={error ?? undefined}
         className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1.5 py-0.5 text-left"
       >
         <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-veil/[0.06]">
@@ -52,10 +57,9 @@ export function PlayerCapsule() {
       <button
         onClick={onPlay}
         className="grid size-8 shrink-0 place-items-center rounded-lg text-foam/80 transition hover:bg-veil/10 hover:text-foam"
-        aria-label={hasLocal ? (playing && loadedSongId === shownId ? '暂停' : '播放本地音频') : '打开播放器'}
-        title={hasLocal ? undefined : '打开播放器（B 站 / 本地音频）'}
+        aria-label={isPlaying ? '暂停' : '播放'}
       >
-        {playing && loadedSongId === shownId ? <Pause className="size-4 fill-current" /> : <Play className="size-4 fill-current" />}
+        {isLoading ? <LoaderCircle className="size-4 animate-spin" /> : isPlaying ? <Pause className="size-4 fill-current" /> : <Play className="size-4 fill-current" />}
       </button>
     </div>
   )

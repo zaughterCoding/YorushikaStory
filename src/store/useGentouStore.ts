@@ -6,7 +6,7 @@ import { gentouSongById, gentouSongs } from '../data'
 import { gentouTourStops } from '../data/arcs/gentou/tourStops'
 import type { GentouChapter, GentouViewId } from '../types'
 import { useArchiveStore } from './useArchiveStore'
-import { usePlayerStore } from './usePlayerStore'
+import { ensurePlaying, usePlayerStore } from './usePlayerStore'
 
 export const GENTOU_VIEWS: GentouViewId[] = ['gallery', 'library', 'catalogue']
 export const isGentouView = (v: string | undefined): v is GentouViewId => !!v && (GENTOU_VIEWS as string[]).includes(v)
@@ -105,16 +105,11 @@ export function useGentouActiveSongId() {
   return activeSongId && gentouSongById.has(activeSongId) ? activeSongId : gentouSongs[0].id
 }
 
-/** 一键播放：设为当前展品；已挂载本地音频则直接播放，否则打开播放器 */
+/** 一键播放：设为当前展品并从 R2 播放（已在播放则不打断） */
 export function playGentouSong(id: string) {
   useGentouStore.getState().focusSong(id)
-  const { tracks, loadedSongId, playing, playSong, toggle } = usePlayerStore.getState()
-  if (tracks[id]) {
-    if (loadedSongId === id) {
-      if (!playing) void toggle()
-    } else void playSong(id)
-  } else useArchiveStore.getState().setPlayerOpen(true)
+  ensurePlaying(id)
 }
 
-/** 某曲目是否正在投映（本地音频播放中） */
+/** 某曲目是否正在投映（播放中） */
 export const useGentouPlaying = (id: string) => usePlayerStore((s) => s.playing && s.loadedSongId === id)

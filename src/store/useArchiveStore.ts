@@ -5,7 +5,6 @@ import type { Perspective, ViewId } from '../types'
 
 /** 视角过滤：单线或双线并置 */
 export type PerspectiveFilter = Perspective | 'both'
-export type PlayerMode = 'bilibili' | 'local'
 
 interface ArchiveState {
   // —— 导航 ——
@@ -26,7 +25,6 @@ interface ArchiveState {
 
   // —— 播放器 ——
   playerOpen: boolean
-  playerMode: PlayerMode
 
   // —— actions ——
   setView: (view: ViewId) => void
@@ -43,7 +41,6 @@ interface ArchiveState {
   selectMotif: (id: string | null) => void
   hoverMotif: (id: string | null) => void
   setPlayerOpen: (open: boolean) => void
-  setPlayerMode: (mode: PlayerMode) => void
 }
 
 const firstLetter = letters[0]
@@ -70,7 +67,6 @@ export const useArchiveStore = create<ArchiveState>()((set, get) => ({
   selectedMotifId: null,
   hoveredMotifId: null,
   playerOpen: false,
-  playerMode: 'bilibili',
 
   setView: (view) => set({ view }),
   setPerspective: (perspective) => {
@@ -154,7 +150,6 @@ export const useArchiveStore = create<ArchiveState>()((set, get) => ({
   hoverMotif: (hoveredMotifId) => set({ hoveredMotifId }),
 
   setPlayerOpen: (playerOpen) => set({ playerOpen }),
-  setPlayerMode: (playerMode) => set({ playerMode }),
 }))
 
 // ———————— 派生选择器 ————————

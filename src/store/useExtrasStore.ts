@@ -5,7 +5,7 @@ import { extraSongById, extraSongs } from '../data'
 import { extrasTourStops } from '../data/arcs/extras/tourStops'
 import type { ExtraCategory, ExtrasViewId } from '../types'
 import { useArchiveStore } from './useArchiveStore'
-import { usePlayerStore } from './usePlayerStore'
+import { togglePlaySong, usePlayerStore } from './usePlayerStore'
 
 export const EXTRAS_VIEWS: ExtrasViewId[] = ['listening', 'origins', 'chronology']
 export const isExtrasView = (v: string | undefined): v is ExtrasViewId => !!v && (EXTRAS_VIEWS as string[]).includes(v)
@@ -103,15 +103,11 @@ export function useExtrasActiveSongId() {
   return activeSongId && extraSongById.has(activeSongId) ? activeSongId : EXTRAS_DEFAULT_SONG_ID
 }
 
-/** 一键播放 / 暂停：放上唱机；已挂载本地音频则切换播放，否则打开播放器挂载音源 */
+/** 一键播放 / 暂停：放上唱机并从 R2 播放；已是这张唱片则抬针 / 落针 */
 export function toggleExtraSong(id: string) {
   useExtrasStore.getState().focusSong(id)
-  const { tracks, loadedSongId, playSong, toggle } = usePlayerStore.getState()
-  if (tracks[id]) {
-    if (loadedSongId === id) void toggle()
-    else void playSong(id)
-  } else useArchiveStore.getState().setPlayerOpen(true)
+  togglePlaySong(id)
 }
 
-/** 某曲目是否正在播放（本地音频） */
+/** 某曲目是否正在播放 */
 export const useExtraPlaying = (id: string) => usePlayerStore((s) => s.playing && s.loadedSongId === id)

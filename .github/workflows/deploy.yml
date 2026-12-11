@@ -30,6 +30,9 @@ jobs:
 
       # build = 数据体检 + 类型检查 + vite build（base: './'，子路径零配置）
       - run: npm run build
+        env:
+          # R2 音频根地址：仓库 Settings → Secrets and variables → Actions → Variables
+          VITE_AUDIO_BASE_URL: ${{ vars.VITE_AUDIO_BASE_URL }}
 
       - uses: actions/configure-pages@v6
 

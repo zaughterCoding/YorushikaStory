@@ -5,7 +5,7 @@ import { nininLetterById, nininLetterBySong, nininLetters, nininSongById, nininS
 import { nininTourStops } from '../data/arcs/nininshou/tourStops'
 import type { NininAct, NininViewId } from '../types'
 import { useArchiveStore } from './useArchiveStore'
-import { usePlayerStore } from './usePlayerStore'
+import { ensurePlaying, usePlayerStore } from './usePlayerStore'
 
 export const NININ_VIEWS: NininViewId[] = ['letters', 'quotes', 'tracks']
 export const isNininView = (v: string | undefined): v is NininViewId => !!v && (NININ_VIEWS as string[]).includes(v)
@@ -128,16 +128,11 @@ export function useNininActiveSongId() {
   return activeSongId && nininSongById.has(activeSongId) ? activeSongId : nininSongs[0].id
 }
 
-/** 一键播放：设为当前曲目；已挂载本地音频则直接播放，否则打开播放器 */
+/** 一键播放：设为当前曲目并从 R2 播放（已在播放则不打断） */
 export function playNininSong(id: string) {
   useNininStore.getState().focusSong(id)
-  const { tracks, loadedSongId, playing, playSong, toggle } = usePlayerStore.getState()
-  if (tracks[id]) {
-    if (loadedSongId === id) {
-      if (!playing) void toggle()
-    } else void playSong(id)
-  } else useArchiveStore.getState().setPlayerOpen(true)
+  ensurePlaying(id)
 }
 
-/** 某曲目是否正在播放（本地音频） */
+/** 某曲目是否正在播放 */
 export const useNininPlaying = (id: string) => usePlayerStore((s) => s.playing && s.loadedSongId === id)

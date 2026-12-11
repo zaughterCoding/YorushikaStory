@@ -1,31 +1,21 @@
-// 播放器浮窗：B 站 iframe 迷你播放 / 本地音频（File API，纯本地不上传）+ Web Audio 音波。
+// 播放器浮窗（桌面）/ 底部抽屉（手机）：R2 直链音频 + Web Audio 音波，完整播放控制。
 import { AnimatePresence, motion } from 'framer-motion'
-import { ExternalLink, FileAudio, Pause, Play, Search, ShieldCheck, SkipBack, SkipForward, Trash2, Upload, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-import { albumLabelJa, allSongById, allSongs, songsInArc, type AnySong } from '../../data'
+import { Archive, LoaderCircle, Pause, Play, SkipBack, SkipForward, Volume1, Volume2, VolumeX, X } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { albumLabelJa } from '../../data'
 import { useIsMobile } from '../../hooks/useMediaQuery'
 import { useArchiveStore } from '../../store/useArchiveStore'
 import { formatTime, usePlayerStore } from '../../store/usePlayerStore'
 import { songColor } from '../map/geo'
+import { useNowPlaying } from './PlayerCapsule'
 import { Visualizer } from './Visualizer'
-import { alpha } from '../../theme'
 
 export function PlayerPopover() {
   const open = useArchiveStore((s) => s.playerOpen)
   const setOpen = useArchiveStore((s) => s.setPlayerOpen)
-  const mode = useArchiveStore((s) => s.playerMode)
-  const setMode = useArchiveStore((s) => s.setPlayerMode)
-  const activeSongId = useArchiveStore((s) => s.activeSongId)
-  const song = activeSongId ? allSongById.get(activeSongId) : null
+  const { song } = useNowPlaying()
   const ref = useRef<HTMLDivElement>(null)
   const isMobile = useIsMobile()
-  const selectSong = useArchiveStore((s) => s.selectSong)
-  // 手机抽屉里的上一首 / 下一首：在当前曲目所属篇章内按曲序循环
-  const step = (d: number) => {
-    const list = songsInArc(song?.arc ?? 'amy-elma')
-    const i = list.findIndex((s) => s.id === activeSongId)
-    selectSong(list[(i + d + list.length) % list.length].id)
-  }
 
   // Esc 关闭；点击浮窗与胶囊以外区域关闭
   useEffect(() => {
@@ -77,115 +67,26 @@ export function PlayerPopover() {
                 {song ? `${song.titleZh} · ${albumLabelJa(song)} #${song.trackNumber}` : ''}
               </p>
             </div>
-            <div className="flex items-center gap-1 md:hidden">
-              <button onClick={() => step(-1)} className="grid size-10 place-items-center rounded-lg text-foam/80 active:bg-veil/10" aria-label="上一首">
-                <SkipBack className="size-4 fill-current" />
-              </button>
-              <button onClick={() => step(1)} className="grid size-10 place-items-center rounded-lg text-foam/80 active:bg-veil/10" aria-label="下一首">
-                <SkipForward className="size-4 fill-current" />
-              </button>
-            </div>
             <button onClick={() => setOpen(false)} className="text-mist hover:text-foam max-md:grid max-md:size-10 max-md:place-items-center" aria-label="关闭播放器">
               <X className="size-4" />
             </button>
           </header>
 
-          <div className="flex gap-1 px-4 pt-3 text-xs" role="tablist">
-            {(
-              [
-                ['bilibili', 'B 站播放'],
-                ['local', '本地音频'],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                role="tab"
-                aria-selected={mode === id}
-                onClick={() => setMode(id)}
-                className={`rounded-md px-3 py-1 transition max-md:px-4 max-md:py-2.5 max-md:text-sm ${mode === id ? 'bg-veil/10 text-foam' : 'text-mist hover:text-foam'}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="p-4">{song ? mode === 'bilibili' ? <BilibiliPane song={song} /> : <LocalPane song={song} /> : null}</div>
+          <div className="p-4">{song ? <PlayerPane /> : <p className="text-sm text-mist">在任意展厅选择一首曲目即可收听。</p>}</div>
         </motion.div>
       )}
     </AnimatePresence>
   )
 }
 
-function BilibiliPane({ song }: { song: AnySong }) {
-  const keyword = encodeURIComponent(`ヨルシカ ${song.titleJa}`)
-  const page = song.bilibiliPage ?? 1
-  return (
-    <div className="space-y-3">
-      {song.bilibiliBvid ? (
-        <div className="aspect-video overflow-hidden rounded-lg border border-veil/10 bg-black">
-          <iframe
-            key={`${song.bilibiliBvid}-${page}`}
-            title={`B 站：${song.titleJa}`}
-            src={`https://player.bilibili.com/player.html?isOutside=true&bvid=${song.bilibiliBvid}&p=${page}&autoplay=0&danmaku=0&high_quality=1`}
-            className="size-full"
-            allow="autoplay; fullscreen; encrypted-media"
-            allowFullScreen
-            sandbox="allow-scripts allow-same-origin allow-popups allow-presentation"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
-      ) : (
-        <div className="rounded-lg border border-dashed border-veil/15 p-4 text-center">
-          <p className="text-sm text-foam/80">本曲暂未收录 B 站视频号</p>
-          <a
-            href={`https://search.bilibili.com/all?keyword=${keyword}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#fb7299]/15 px-3 py-1.5 text-sm text-[#fb7299] transition hover:bg-[#fb7299]/25"
-          >
-            <Search className="size-4" /> 去 B 站搜索「{song.titleJa}」
-          </a>
-        </div>
-      )}
-      <div className="flex flex-wrap gap-3 text-xs text-mist">
-        {song.bilibiliBvid && (
-          <a className="inline-flex items-center gap-1 hover:text-foam" href={`https://www.bilibili.com/video/${song.bilibiliBvid}${page > 1 ? `?p=${page}` : ''}`} target="_blank" rel="noopener noreferrer">
-            <ExternalLink className="size-3" /> 在 B 站打开
-          </a>
-        )}
-        {song.youtubeId && (
-          <a className="inline-flex items-center gap-1 hover:text-foam" href={`https://www.youtube.com/watch?v=${song.youtubeId}`} target="_blank" rel="noopener noreferrer">
-            <ExternalLink className="size-3" /> YouTube 官方
-          </a>
-        )}
-        <span className="ml-auto">切到「本地音频」可驱动音波动画</span>
-      </div>
-    </div>
-  )
-}
-
-function LocalPane({ song }: { song: AnySong }) {
-  const { tracks, loadedSongId, playing, time, duration, error, mountFiles, unmount, playSong, toggle, seek } = usePlayerStore()
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [msg, setMsg] = useState<string | null>(null)
-  const [dragOver, setDragOver] = useState(false)
-  const track = tracks[song.id]
-  const isLoaded = loadedSongId === song.id
-  const mountedIds = allSongs.filter((s) => tracks[s.id]).map((s) => s.id)
-
-  const handleFiles = (list: FileList | null) => {
-    const files = [...(list ?? [])].filter((f) => f.type.startsWith('audio/') || /\.(mp3|flac|m4a|aac|wav|ogg|opus)$/i.test(f.name))
-    if (!files.length) return setMsg('未发现音频文件')
-    const r = mountFiles(files, song.id)
-    const parts = []
-    if (r.matched.length) parts.push(`按文件名匹配 ${r.matched.length} 首`)
-    if (r.fallback) parts.push(`已挂载到当前曲目`)
-    if (r.skipped.length) parts.push(`${r.skipped.length} 个文件未识别：${r.skipped.slice(0, 2).join('、')}${r.skipped.length > 2 ? '…' : ''}`)
-    setMsg(parts.join('；'))
-    // 挂上了当前曲目就直接播放
-    const mountedCurrent = r.matched.includes(song.id) || r.fallback === song.id
-    if (mountedCurrent) void playSong(song.id)
-  }
+function PlayerPane() {
+  const { shownId, isLoaded, isPlaying, isLoading, error, onPlay } = useNowPlaying()
+  const time = usePlayerStore((s) => s.time)
+  const duration = usePlayerStore((s) => s.duration)
+  const seek = usePlayerStore((s) => s.seek)
+  const step = usePlayerStore((s) => s.step)
+  const pos = isLoaded ? time : 0
+  const total = isLoaded ? duration : 0
 
   return (
     <div className="space-y-3">
@@ -193,101 +94,84 @@ function LocalPane({ song }: { song: AnySong }) {
         <Visualizer className="h-16" />
       </div>
 
-      {track ? (
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => (isLoaded ? toggle() : playSong(song.id))}
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-elma/90 text-on-accent transition hover:bg-elma"
-            aria-label={isLoaded && playing ? '暂停' : '播放'}
-          >
-            {isLoaded && playing ? <Pause className="size-4 fill-current" /> : <Play className="size-4 translate-x-px fill-current" />}
-          </button>
-          <div className="min-w-0 flex-1">
-            <input
-              type="range"
-              min={0}
-              max={isLoaded && duration ? duration : 1}
-              step={0.1}
-              value={isLoaded ? time : 0}
-              disabled={!isLoaded}
-              onChange={(e) => seek(Number(e.target.value))}
-              className="w-full accent-elma"
-              aria-label="播放进度"
-            />
-            <div className="flex justify-between text-[11px] text-mist">
-              <span className="truncate pr-2" title={track.fileName}>
-                <FileAudio className="mr-1 inline size-3" />
-                {track.fileName}
-              </span>
-              <span className="shrink-0 font-mono">
-                {formatTime(isLoaded ? time : 0)} / {formatTime(isLoaded ? duration : 0)}
-              </span>
-            </div>
-          </div>
-          <button onClick={() => unmount(song.id)} className="text-mist hover:text-red-300" aria-label="移除本地文件" title="移除本地文件">
-            <Trash2 className="size-4" />
-          </button>
+      <div>
+        <input
+          type="range"
+          min={0}
+          max={total || 1}
+          step={0.1}
+          value={Math.min(pos, total || 1)}
+          disabled={!isLoaded || !total}
+          onChange={(e) => seek(Number(e.target.value))}
+          className="w-full accent-elma disabled:opacity-40 max-md:h-6"
+          aria-label="播放进度"
+        />
+        <div className="flex justify-between font-mono text-[11px] text-mist">
+          <span>{formatTime(pos)}</span>
+          <span>{formatTime(total)}</span>
         </div>
-      ) : (
-        <button
-          onClick={() => inputRef.current?.click()}
-          onDragOver={(e) => {
-            e.preventDefault()
-            setDragOver(true)
-          }}
-          onDragLeave={() => setDragOver(false)}
-          onDrop={(e) => {
-            e.preventDefault()
-            setDragOver(false)
-            handleFiles(e.dataTransfer.files)
-          }}
-          className={`flex w-full flex-col items-center gap-1.5 rounded-lg border border-dashed px-4 py-4 text-sm transition ${
-            dragOver ? 'border-elma bg-elma/10 text-elma' : 'border-veil/15 text-foam/80 hover:border-veil/30'
-          }`}
-        >
-          <Upload className="size-5" />
-          选择或拖入你自己的音频文件
-          <span className="text-[11px] text-mist">可多选：按文件名自动匹配曲目；单个未识别文件挂到「{song.titleJa}」</span>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <button onClick={() => step(-1, shownId)} className="grid size-9 place-items-center rounded-lg text-foam/80 transition hover:bg-veil/10 hover:text-foam max-md:size-11" aria-label="上一首">
+          <SkipBack className="size-4 fill-current" />
         </button>
-      )}
+        <button
+          onClick={onPlay}
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-elma/90 text-on-accent transition hover:bg-elma"
+          aria-label={isPlaying ? '暂停' : '播放'}
+        >
+          {isLoading ? (
+            <LoaderCircle className="size-4 animate-spin" />
+          ) : isPlaying ? (
+            <Pause className="size-4 fill-current" />
+          ) : (
+            <Play className="size-4 translate-x-px fill-current" />
+          )}
+        </button>
+        <button onClick={() => step(1, shownId)} className="grid size-9 place-items-center rounded-lg text-foam/80 transition hover:bg-veil/10 hover:text-foam max-md:size-11" aria-label="下一首">
+          <SkipForward className="size-4 fill-current" />
+        </button>
+        <VolumeControl />
+      </div>
 
-      <input ref={inputRef} type="file" accept="audio/*,.flac,.m4a" multiple hidden onChange={(e) => (handleFiles(e.target.files), (e.target.value = ''))} />
-
-      {(msg || error) && <p className={`text-xs ${error ? 'text-red-300' : 'text-elma'}`}>{error ?? msg}</p>}
-
-      {mountedIds.length > 0 && (
-        <div>
-          <div className="mb-1.5 flex items-center justify-between text-[11px] text-mist">
-            <span>已挂载 {mountedIds.length} 首（播完自动续播）</span>
-            <button onClick={() => inputRef.current?.click()} className="hover:text-foam">
-              + 添加
-            </button>
-          </div>
-          <div lang="ja" className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto">
-            {mountedIds.map((id) => {
-              const s = allSongById.get(id)!
-              const c = songColor(s)
-              const now = id === loadedSongId && playing
-              return (
-                <button
-                  key={id}
-                  onClick={() => playSong(id)}
-                  className="rounded border px-1.5 py-px font-serif text-[11px] transition hover:bg-veil/5"
-                  style={{ borderColor: `${alpha(c, now ? 0.8 : 0.27)}`, color: c, background: now ? `${alpha(c, 0.1)}` : undefined }}
-                >
-                  {now && '♪ '}
-                  {s.titleJa}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      )}
-
-      <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-mist/80">
-        <ShieldCheck className="mt-px size-3.5 shrink-0 text-emerald-300/80" />
-        文件仅在本页内存中解码播放，不会上传到任何服务器；刷新页面后需重新挂载。请使用你合法拥有的音源。
+      <p className="flex min-h-4 items-center gap-1.5 text-xs" role="status" aria-live="polite">
+        {error ? (
+          <span className="flex items-center gap-1.5 font-medium text-accent">
+            <Archive className="size-3.5 shrink-0" />
+            {error}
+          </span>
+        ) : isLoading ? (
+          <span className="text-mist">正在从归档调取音源…</span>
+        ) : null}
       </p>
+    </div>
+  )
+}
+
+function VolumeControl() {
+  const volume = usePlayerStore((s) => s.volume)
+  const muted = usePlayerStore((s) => s.muted)
+  const setVolume = usePlayerStore((s) => s.setVolume)
+  const toggleMute = usePlayerStore((s) => s.toggleMute)
+  const shown = muted ? 0 : volume
+  const Icon = shown === 0 ? VolumeX : shown < 0.5 ? Volume1 : Volume2
+  return (
+    <div className="ml-auto flex items-center gap-1.5">
+      <button onClick={toggleMute} className="grid size-9 place-items-center rounded-lg text-foam/80 transition hover:bg-veil/10 hover:text-foam max-md:size-11" aria-label={muted ? '取消静音' : '静音'}>
+        <Icon className="size-4" />
+      </button>
+      {/* 移动端系统音量键即可调节（iOS 也不允许网页改音量），只保留静音 */}
+      <input
+        type="range"
+        min={0}
+        max={1}
+        step={0.01}
+        value={shown}
+        onChange={(e) => setVolume(Number(e.target.value))}
+        className="w-20 accent-elma max-md:hidden"
+        aria-label="音量"
+      />
     </div>
   )
 }

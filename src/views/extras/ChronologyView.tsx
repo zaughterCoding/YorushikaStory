@@ -5,7 +5,6 @@ import { EXTRA_CATEGORY_LABEL, extraSongsByYear, extraYears } from '../../data'
 import { SleeveCover } from '../../components/extras/SleeveCover'
 import { catalogNo, labelColor } from '../../components/extras/meta'
 import { toggleExtraSong, useExtraPlaying, useExtrasActiveSongId, useExtrasStore } from '../../store/useExtrasStore'
-import { usePlayerStore } from '../../store/usePlayerStore'
 import type { ExtraSong } from '../../types'
 
 const YEARS_DESC = [...extraYears].reverse()
@@ -50,7 +49,6 @@ export function ChronologyView() {
 function Entry({ song }: { song: ExtraSong }) {
   const activeId = useExtrasActiveSongId()
   const playing = useExtraPlaying(song.id)
-  const mounted = usePlayerStore((s) => !!s.tracks[song.id])
   const showOnTurntable = useExtrasStore((s) => s.showOnTurntable)
   const active = activeId === song.id
   const dot = labelColor(song)
@@ -101,8 +99,7 @@ function Entry({ song }: { song: ExtraSong }) {
         )}
         <button
           onClick={() => toggleExtraSong(song.id)}
-          aria-label={playing ? `暂停《${song.titleJa}》` : mounted ? `播放《${song.titleJa}》` : `为《${song.titleJa}》挂载音源`}
-          title={mounted ? undefined : '尚未挂载本地音源：打开播放器选择音频文件'}
+          aria-label={playing ? `暂停《${song.titleJa}》` : `播放《${song.titleJa}》`}
           className={`grid size-10 shrink-0 place-items-center rounded-full transition ${playing ? 'bg-[var(--vinyl)] text-[var(--lamp)]' : 'border border-veil/15 text-foam hover:bg-veil/[0.06]'}`}
         >
           {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
