@@ -4,7 +4,7 @@
 //     左页能定位到的原句被手绘圈注 / 波浪线标出，红曲线跨过中缝指向批语；整体批注则由左页正文旁的竖向大括号引出。
 //   稿纸右后方（xl 以上）：斜插的茶封筒、手写信笺边角、黄铜回形针（均不接收鼠标）。
 //   稿纸下方：复古米白曲目胶囊、前后呼应、跨篇章回响传送门。
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Mail, Pause, Play } from 'lucide-react'
 import { Fragment, useLayoutEffect, useState, type ReactNode } from 'react'
 import { nininLetterById, nininSongById } from '../../data'
@@ -14,7 +14,9 @@ import type { Correspondence, RedPenNote } from '../../types'
 import { CrossArcPortal } from './CrossArcPortal'
 import { kanjiNo, POSTMARK_ISSUER } from './EnvelopeList'
 
-const DRAW = { duration: 0.7, ease: [0.65, 0, 0.35, 1] as const }
+/** 朱笔「描红」：约 0.6s 的落笔曲线，每条批注错开一点；减少动态时直接显示终态 */
+const DRAW = { duration: 0.6, ease: [0.65, 0, 0.35, 1] as const }
+const STAGGER = 0.14
 
 // ———————— 朱筆开关 ————————
 
@@ -36,7 +38,14 @@ export function RedPenToggle({ compact = false }: { compact?: boolean }) {
     >
       <span aria-hidden>✒️</span>
       <span className="whitespace-nowrap font-serif tracking-wide">{compact ? '朱筆' : '先生の朱筆添削'}</span>
-      {!compact && <kbd className="rounded border border-current/30 px-1 font-sans text-[10px] opacity-60 max-md:hidden">R</kbd>}
+      {!compact && (
+        <kbd
+          aria-hidden
+          className="hidden h-[18px] min-w-[18px] items-center justify-center rounded-[4px] border border-current/30 border-b-2 px-1 font-sans text-[10px] leading-none opacity-60 shadow-[inset_0_-1px_0_rgb(0_0_0/0.06)] transition-opacity group-hover:opacity-90 sm:inline-flex"
+        >
+          R
+        </kbd>
+      )}
       {/* ON / OFF 拨杆 */}
       <span className={`relative h-5 w-[46px] rounded-full transition-colors ${on ? 'bg-[var(--redpen)]' : 'bg-veil/15'}`}>
         <span className={`absolute inset-y-0 grid place-items-center text-[9px] font-semibold tracking-wider ${on ? 'left-1.5 text-white' : 'right-1.5 text-mist'}`}>
@@ -56,6 +65,7 @@ export function RedPenToggle({ compact = false }: { compact?: boolean }) {
 
 /** 在原句上「画」出朱笔痕迹：偶数号圈出（丸印），奇数号划波浪线 */
 function InkMark({ idx, children }: { idx: number; children: ReactNode }) {
+  const reduce = useReducedMotion()
   const circle = idx % 2 === 0
   return (
     <span data-mark={idx} className="relative inline-block whitespace-nowrap">
@@ -74,9 +84,9 @@ function InkMark({ idx, children }: { idx: number; children: ReactNode }) {
           strokeWidth={circle ? 1.5 : 1.7}
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
-          initial={{ pathLength: 0, opacity: 0 }}
+          initial={reduce ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 0.88 }}
-          transition={{ ...DRAW, delay: 0.1 + idx * 0.18 }}
+          transition={{ ...DRAW, delay: 0.1 + idx * STAGGER, opacity: { duration: 0.12, delay: 0.1 + idx * STAGGER } }}
         />
       </svg>
     </span>
@@ -123,15 +133,17 @@ function toParagraphs(text: string): string[] {
 
 // ———————— 朱砂印章 ————————
 
+/** 盖印：从略高处落下、压实时微微回弹，墨色随之饱满 */
 function Seal({ text, delay, className = '' }: { text: string; delay: number; className?: string }) {
+  const reduce = useReducedMotion()
   return (
     <motion.span
       aria-hidden
       className={`seal ${className}`}
-      initial={{ scale: 1.8, opacity: 0 }}
-      animate={{ scale: 1, opacity: 0.88 }}
+      initial={reduce ? false : { scale: 1.35, opacity: 0, filter: 'blur(1.5px)' }}
+      animate={{ scale: [1.35, 0.94, 1], opacity: [0, 1, 0.88], filter: ['blur(1.5px)', 'blur(0px)', 'blur(0px)'] }}
       exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 18, delay }}
+      transition={{ duration: 0.38, times: [0, 0.62, 1], ease: 'easeOut', delay }}
     >
       {text}
     </motion.span>
@@ -160,6 +172,7 @@ const NOTE_LAYOUT = [
 
 export function ManuscriptPaper({ letter, footer }: { letter: Correspondence; footer?: ReactNode }) {
   const redPen = useNininStore((s) => s.redPen)
+  const reduce = useReducedMotion()
   const { boySubmission: boy, senseiCorrection: sensei } = letter
   const notes = sensei.redPenNotes
   const used = new Set<number>()
@@ -235,7 +248,7 @@ export function ManuscriptPaper({ letter, footer }: { letter: Correspondence; fo
                             aria-label={`批注：${n.targetPhrase}`}
                             className="redpen-hand w-fit max-w-[92%] text-[19px] leading-[1.75] max-md:!ml-0 max-md:text-[17.5px]"
                             style={{ marginLeft: pos.ml }}
-                            initial={{ opacity: 0, x: 8, rotate: pos.rot }}
+                            initial={reduce ? false : { opacity: 0, x: 8, rotate: pos.rot }}
                             animate={{ opacity: 1, x: 0, rotate: pos.rot }}
                             transition={{ delay: 0.3 + i * 0.15, duration: 0.35 }}
                           >
@@ -300,6 +313,7 @@ function handArrow(x1: number, y1: number, x2: number, y2: number, seed: number)
  *   找不到原句的整体批注 → 在左页正文右侧画一道竖向大括号「}」，再从括号尖引线到右页批语。
  */
 function CrossFoldArrows({ paper, deps }: { paper: HTMLElement | null; deps: unknown[] }) {
+  const reduce = useReducedMotion()
   const [strokes, setStrokes] = useState<Stroke[]>([])
   useLayoutEffect(() => {
     if (!paper) return
@@ -351,14 +365,33 @@ function CrossFoldArrows({ paper, deps }: { paper: HTMLElement | null; deps: unk
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paper, ...deps])
   if (!strokes.length) return null
+  // 描红：曲线先落笔划过中缝，箭头紧随其后两笔勾出；减少动态时直接呈现
+  const hidden = reduce ? false : ({ pathLength: 0, opacity: 0 } as const)
   return (
     <svg aria-hidden className="pointer-events-none absolute inset-0 z-[2] size-full overflow-visible max-xl:hidden">
-      {strokes.map((s, k) => (
-        <g key={s.key} fill="none" stroke="var(--redpen)" strokeLinecap="round" strokeLinejoin="round" opacity="0.85">
-          <motion.path d={s.d} strokeWidth="1.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ ...DRAW, duration: 0.9, delay: 0.35 + k * 0.2 }} />
-          {s.head && <motion.path d={s.head} strokeWidth="1.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15 + k * 0.2 }} />}
-        </g>
-      ))}
+      {strokes.map((s, k) => {
+        const delay = 0.35 + k * STAGGER
+        return (
+          <g key={s.key} fill="none" stroke="var(--redpen)" strokeLinecap="round" strokeLinejoin="round" opacity="0.85">
+            <motion.path
+              d={s.d}
+              strokeWidth="1.5"
+              initial={hidden}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ ...DRAW, delay, opacity: { duration: 0.08, delay } }}
+            />
+            {s.head && (
+              <motion.path
+                d={s.head}
+                strokeWidth="1.5"
+                initial={hidden}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.18, ease: 'easeOut', delay: delay + DRAW.duration, opacity: { duration: 0.05, delay: delay + DRAW.duration } }}
+              />
+            )}
+          </g>
+        )
+      })}
     </svg>
   )
 }

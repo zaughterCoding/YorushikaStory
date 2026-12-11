@@ -1,9 +1,10 @@
 // Part 4 · 画廊漫游：顶部筛选条 → 横向展墙轨道 → 聚焦展品解析区（画作与播放 / 文学原著 × 歌词转译）。
 // 意象星图默认收在右侧抽屉里，保证展墙留白；手机端改为横向意象胶囊条。
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, ChevronLeft, ChevronRight, Orbit, Pause, Play, X } from 'lucide-react'
+import { BookOpen, ChevronLeft, ChevronRight, MoonStar, Orbit, Pause, Play, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { ArtworkCard } from '../../components/gentou/ArtworkCard'
+import { LightsOutModal } from '../../components/gentou/LightsOutModal'
 import { GentouMotifChips, GentouMotifGraph, GentouMotifInfo, SharedMotifBadge } from '../../components/gentou/GentouMotifPanel'
 import { LanternPlate } from '../../components/gentou/LanternPlate'
 import { InstrumentalMark, pad2, PlateLabel, ReleaseBadge } from '../../components/gentou/PlateLabel'
@@ -231,25 +232,30 @@ function StepButton({ dir, disabled, onClick }: { dir: 1 | -1; disabled: boolean
 function FocusExhibit() {
   const activeId = useGentouActiveSongId()
   const song = gentouSongById.get(activeId)!
+  // 状态放在展品 key 之外：暗室里切换画幅时左栏会重挂载，弹层不能随之关闭
+  const [lightsOut, setLightsOut] = useState(false)
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.section
-        key={song.id}
-        aria-label="聚焦展品"
-        className="mt-6 grid gap-8 border-t border-veil/10 pt-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        <ExhibitLeft song={song} />
-        <ExhibitRight song={song} />
-      </motion.section>
-    </AnimatePresence>
+    <>
+      <LightsOutModal open={lightsOut} onClose={() => setLightsOut(false)} />
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.section
+          key={song.id}
+          aria-label="聚焦展品"
+          className="mt-6 grid gap-8 border-t border-veil/10 pt-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <ExhibitLeft song={song} onLightsOut={() => setLightsOut(true)} />
+          <ExhibitRight song={song} />
+        </motion.section>
+      </AnimatePresence>
+    </>
   )
 }
 
-function ExhibitLeft({ song }: { song: GentouSong }) {
+function ExhibitLeft({ song, onLightsOut }: { song: GentouSong; onLightsOut: () => void }) {
   const playing = useGentouPlaying(song.id)
   const toggle = usePlayerStore((s) => s.toggle)
   const selectedMotifId = useGentouStore((s) => s.selectedMotifId)
@@ -269,6 +275,15 @@ function ExhibitLeft({ song }: { song: GentouSong }) {
         >
           {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
           {playing ? '暂停投映' : '播放这幅画'}
+        </button>
+        <button
+          type="button"
+          onClick={onLightsOut}
+          title="熄灯，只留这一幅画"
+          className="inline-flex items-center gap-1.5 rounded-full border border-veil/15 px-3 py-2 text-xs text-foam/75 transition hover:border-foam/40 hover:text-foam"
+        >
+          <MoonStar className="size-3.5" />
+          熄灯赏画
         </button>
         <span className="text-xs text-mist">
           第 {GENTOU_CHAPTER_LABEL[song.chapter].no} 章 · <span lang="ja">{GENTOU_CHAPTER_LABEL[song.chapter].ja}</span>
