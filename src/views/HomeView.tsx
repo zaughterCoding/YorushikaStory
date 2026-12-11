@@ -3,8 +3,9 @@
 // 悬停 / 聚焦时橱窗展品做各自的微动效，氛围背景换成该展厅的色调；
 // 可探索的篇章直接进入，其余打开「展厅预告浮层」。手机端为单栏卡片流，Part 2 置顶并标注「推荐先看」。
 import { motion } from "framer-motion";
-import { ArrowRight, MailPlus } from "lucide-react";
+import { ArrowDown, ArrowRight, MailPlus } from "lucide-react";
 import { ExhibitShowcase } from "../components/home/ExhibitShowcase";
+import { UniverseConstellation } from "../components/home/UniverseConstellation";
 import { useArcAccent } from "../components/layout/ArcSwitcher";
 import { Footer } from "../components/layout/Footer";
 import { LogoMark, ThemeToggle } from "../components/layout/TopNav";
@@ -33,6 +34,7 @@ export function HomeView() {
       <main className="mx-auto w-full max-w-[1240px] flex-1 px-5 sm:px-8 lg:px-12">
         <Hero />
         <ExhibitGrid />
+        <UniverseConstellation />
         <Colophon />
       </main>
       <Footer />
@@ -104,6 +106,20 @@ function Hero() {
             </>
           )}
         </p>
+        {/* 哈希路由下不能用 href="#…"：改为按钮平滑滚动到星图 */}
+        <button
+          type="button"
+          onClick={() =>
+            document.getElementById("universe-constellation")?.scrollIntoView({
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+              block: "start",
+            })
+          }
+          className="group mt-5 inline-flex items-center gap-1.5 rounded-full border border-veil/15 px-3.5 py-1.5 text-[12px] text-foam/75 transition-colors hover:border-foam/30 hover:text-foam"
+        >
+          探索全宇宙意象星图
+          <ArrowDown className="size-3.5 transition-transform group-hover:translate-y-0.5" />
+        </button>
       </motion.div>
     </section>
   );
