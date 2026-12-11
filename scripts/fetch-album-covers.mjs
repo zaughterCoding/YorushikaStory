@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Home 总大厅「陈列橱窗」用的 7 张官方专辑 / EP 封面：iTunes Search API（日区，entity=album）
+// Home 总大厅「陈列橱窗」用的 8 张官方专辑 / EP 封面：iTunes Search API（日区，entity=album）
 // → 600×600 WebP（质量 82）→ public/images/covers/<file>.webp
 // 网站只读本地文件，不外链 Apple CDN；缺图时橱窗自动回退到篇章配色的印刷风占位封套。
 //
@@ -35,6 +35,7 @@ const ALBUMS = [
   { file: 'tousaku', title: '盗作', alias: 'Plagiarism' },
   { file: 'sousaku', title: '創作', alias: 'Creation' },
   { file: 'gentou', title: '幻燈', alias: 'Magic Lantern' },
+  { file: 'nininshou', title: '二人称', alias: 'second person' },
 ]
 
 const args = process.argv.slice(2)

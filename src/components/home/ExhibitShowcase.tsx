@@ -30,6 +30,7 @@ const C = {
   tousaku: { file: "tousaku", titleJa: "盗作", year: 2020 },
   sousaku: { file: "sousaku", titleJa: "創作", year: 2021 },
   gentou: { file: "gentou", titleJa: "幻燈", year: 2023 },
+  nininshou: { file: "nininshou", titleJa: "二人称", year: 2026 },
 } satisfies Record<string, CoverSpec>;
 
 /** 展品通用的过渡：位移 / 旋转 / 缩放 / 投影同时缓动 */
@@ -38,6 +39,9 @@ const MOVE =
 /** 纸质封套的柔和投影（静止 / 舒展时加深） */
 const PAPER =
   "shadow-[0_1px_1px_rgb(0_0_0/0.08),0_10px_16px_-8px_rgb(0_0_0/0.35),0_22px_28px_-18px_rgb(0_0_0/0.3)]";
+/** 纯白纸封套（《創作》）：实体边 + 多层环境阴影，避免边缘融进浅色展台 */
+const WHITE_PAPER =
+  "border border-[rgb(42_39_36/0.14)] shadow-[0_1px_1px_rgb(42_39_36/0.12),0_3px_6px_-2px_rgb(42_39_36/0.14),0_12px_18px_-8px_rgb(0_0_0/0.3),0_24px_30px_-18px_rgb(0_0_0/0.26)]";
 const PAPER_LIT =
   "lit:shadow-[0_1px_1px_rgb(0_0_0/0.1),0_16px_22px_-10px_rgb(0_0_0/0.42),0_30px_36px_-20px_rgb(0_0_0/0.38)]";
 
@@ -53,6 +57,7 @@ export function ExhibitShowcase({ arcId }: { arcId: string }) {
   return (
     <div
       className="exhibit-showcase relative h-[180px] overflow-hidden sm:h-[190px]"
+      data-stage={arcId}
       aria-hidden
     >
       <div className="absolute inset-0 top-6">{STAGES[arcId]?.() ?? null}</div>
@@ -91,25 +96,27 @@ const STAGES: Record<string, () => ReactNode> = {
       />
     </>
   ),
-  // Part 3：暗黑《盗作》与纯白《創作》上下错落的镜像 → 轻微错开上浮
+  // Part 3：暗黑《盗作》前置放大作视觉重心，纯白《創作》微倾承接在侧后方（展台压深一档，见 index.css）
+  // → 两张轻微错开上浮
   plagiarism: () => (
     <>
       <AlbumSleeve
-        cover={C.tousaku}
-        className={`absolute rotate-[-3deg] ${PAPER} ${PAPER_LIT} lit:-translate-x-2.5 lit:-translate-y-3`}
-        style={at(106, -30, -8)}
+        cover={C.sousaku}
+        white
+        className={`absolute rotate-[6deg] ${WHITE_PAPER} ${PAPER_LIT} lit:translate-x-3 lit:-translate-y-1.5 lit:rotate-[8deg]`}
+        style={at(104, 44, 5)}
       />
       <AlbumSleeve
-        cover={C.sousaku}
-        className={`absolute rotate-[3deg] ${PAPER} ${PAPER_LIT} lit:translate-x-2.5 lit:-translate-y-1`}
-        style={at(106, 32, 8)}
+        cover={C.tousaku}
+        className={`absolute rotate-[-3deg] ${PAPER} ${PAPER_LIT} lit:-translate-x-2.5 lit:-translate-y-3`}
+        style={at(112, -32, -3)}
       />
     </>
   ),
   // Part 4：装裱成精装美术画集 → 微微放大，浮现暖色射灯光晕
   gentou: () => <ArtBook />,
-  // Part 5：系麻绳的牛皮纸茶封筒 + 半截日式原稿纸 → 原稿纸再滑出一点
-  nininshou: () => <EnvelopeAndManuscript />,
+  // Part 5：《二人称》官方封面里的牛皮纸蓝扣档案袋 + 身后半截旧原稿纸 → 原稿纸再滑出一点
+  nininshou: () => <ArchiveEnvelope />,
   // Part 6：前三张单曲封面小扇形排开 + 右侧露出 7 寸黑胶 → 黑胶再滑出 12px
   extras: () => <SinglesFan />,
 };
@@ -117,10 +124,13 @@ const STAGES: Record<string, () => ReactNode> = {
 // ---------------------------------------------------------------- 专辑封套
 function AlbumSleeve({
   cover,
+  white = false,
   className = "",
   style,
 }: {
   cover: CoverSpec;
+  /** 纯白封面：压暖一点、拉出原图的盲压字，叠棉纸纹与内阴影（不改动原图内容） */
+  white?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -137,14 +147,19 @@ function AlbumSleeve({
           alt=""
           draggable={false}
           decoding="async"
-          className="cover-fade size-full object-cover"
+          className={`cover-fade size-full object-cover ${white ? "[filter:brightness(0.96)_contrast(1.22)_sepia(0.08)]" : ""}`}
           onError={() => markImageBroken(src)}
         />
       ) : (
         <PrintedSleeve cover={cover} />
       )}
-      {/* 纸面：左上微光 + 细边线 */}
-      <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgb(255_255_255/0.16),transparent_45%,rgb(0_0_0/0.08))] ring-1 ring-inset ring-black/10" />
+      {white ? (
+        /* 美术馆棉纸白：暖灰纸纹 + 四周极淡内阴影（纸板厚度）+ 左上折光 */
+        <span className="paper-grain pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.55),inset_0_0_10px_rgb(42_39_36/0.1),inset_0_-8px_12px_-8px_rgb(42_39_36/0.14)]" />
+      ) : (
+        /* 纸面：左上微光 + 细边线 */
+        <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgb(255_255_255/0.16),transparent_45%,rgb(0_0_0/0.08))] ring-1 ring-inset ring-black/10" />
+      )}
     </div>
   );
 }
@@ -198,180 +213,179 @@ function ArtBook() {
   );
 }
 
-// ---------------------------------------------------------------- Part 5 茶封筒与原稿纸
-function EnvelopeAndManuscript() {
+// ---------------------------------------------------------------- Part 5 档案袋与原稿纸
+/**
+ * 官方封面是一张「浅灰底上的牛皮纸蓝扣档案袋」实物照片：不改原图，只用 CSS 裁出档案袋本身
+ * （原图 600×600 中 x 170–426、y 182–432 的区域），让它在展台上成为一件真实物件。
+ */
+const ENVELOPE_CROP: CSSProperties = {
+  position: "absolute",
+  maxWidth: "none",
+  width: `${(600 / 256) * 100}%`,
+  height: `${(600 / 250) * 100}%`,
+  left: `${(-170 / 256) * 100}%`,
+  top: `${(-182 / 250) * 100}%`,
+};
+
+function ArchiveEnvelope() {
+  const src = asset(`images/covers/${C.nininshou.file}.webp`);
+  const ok = useLoadedImage(src);
   return (
     <>
+      {/* 身后的旧原稿纸：从档案袋右侧露出半截，悬停时再滑出 14px */}
       <div
-        className={`absolute rotate-[3deg] lit:translate-x-3.5 ${MOVE}`}
+        className={`absolute rotate-[4deg] lit:translate-x-3.5 ${MOVE}`}
         style={{
-          width: 132,
-          height: 96,
-          left: "calc(50% - 30px)",
-          top: "calc(50% - 50px)",
+          width: 92,
+          height: 114,
+          left: "calc(50% - 4px)",
+          top: "calc(50% - 60px)",
         }}
       >
-        <ManuscriptPaper />
+        <ManuscriptSheet />
       </div>
       <div
-        className="absolute rotate-[-3deg] drop-shadow-[0_12px_14px_rgb(0_0_0/0.3)]"
+        className={`absolute overflow-hidden rounded-[1.5px] rotate-[-3deg] ${PAPER} ${PAPER_LIT} lit:-translate-y-1 ${MOVE}`}
         style={{
-          width: 160,
-          height: 104,
-          left: "calc(50% - 104px)",
-          top: "calc(50% - 50px)",
+          width: 124,
+          height: 121,
+          left: "calc(50% - 86px)",
+          top: "calc(50% - 60px)",
         }}
       >
-        <KraftEnvelope />
+        {ok ? (
+          <img
+            src={ok}
+            alt=""
+            draggable={false}
+            decoding="async"
+            className="cover-fade"
+            style={ENVELOPE_CROP}
+            onError={() => markImageBroken(src)}
+          />
+        ) : (
+          <PrintedSleeve cover={C.nininshou} />
+        )}
+        {/* 牛皮纸的边缘暗角与左上折光 */}
+        <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgb(255_255_255/0.12),transparent_45%,rgb(60_35_10/0.1))] shadow-[inset_0_0_8px_rgb(60_35_10/0.16)] ring-1 ring-inset ring-black/10" />
       </div>
     </>
   );
 }
 
-function ManuscriptPaper() {
-  const cols = Array.from({ length: 11 }, (_, i) => 8 + i * 10.4);
-  const rows = Array.from({ length: 7 }, (_, i) => 10 + i * 11);
+/** 写实旧原稿纸：微黄纸纤维 + 边缘做旧 + 极细浅绿格线与中缝 + 几行铅色字迹 + 两笔红笔批注 */
+function ManuscriptSheet() {
+  const x0 = 9;
+  const y0 = 12;
+  const cell = 7.6;
+  const cols = 10;
+  const rows = 12;
+  const gx = Array.from({ length: cols + 1 }, (_, i) => x0 + i * cell);
+  const gy = Array.from({ length: rows + 1 }, (_, i) => y0 + i * cell);
+  // 竖排草书字迹：从右往左几列，每列一笔连续的行草曲线（远看是手写稿，不做成假字）
+  const columns = [
+    { c: 9, n: 10 },
+    { c: 8, n: 7 },
+    { c: 6, n: 4 },
+  ].map(({ c, n }, ci) => {
+    const cx = x0 + c * cell + cell / 2;
+    let d = `M${cx} ${y0 + 1.6}`;
+    for (let r = 0; r < n; r++) {
+      const top = y0 + r * cell;
+      const w = 1.4 + ((r * 5 + ci * 3) % 4) * 0.35;
+      const lean = r % 2 === 0 ? 1 : -1;
+      d += ` C${cx + w * lean} ${top + 2.2}, ${cx - w * lean} ${top + 4.2}, ${cx + 0.4 * lean} ${top + 5.2}`;
+      d += ` q${-w * lean} 0.8 ${0.2 * lean} ${cell - 5.2 + 1.6}`;
+    }
+    return d;
+  });
   return (
     <svg
-      viewBox="0 0 132 96"
-      className="size-full drop-shadow-[0_6px_8px_rgb(0_0_0/0.22)]"
+      viewBox="0 0 92 114"
+      className="size-full drop-shadow-[0_8px_10px_rgb(0_0_0/0.26)]"
     >
-      <rect width="132" height="96" rx="1.5" fill="#fbf7ee" />
-      {/* 原稿用纸的方格暗纹 */}
-      <g fill="none" stroke="#c26a5a" strokeOpacity="0.32" strokeWidth="0.45">
-        <rect x="8" y="10" width="114.4" height="77" />
-        {cols.map((x) => (
-          <line key={x} x1={x} y1="10" x2={x} y2="87" />
-        ))}
-        {rows.map((y) => (
-          <line key={y} x1="8" y1={y} x2="122.4" y2={y} />
-        ))}
-      </g>
-      {/* 竖排写了一行字的痕迹 */}
-      <g fill="#3b3a36" opacity="0.5">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <rect
-            key={i}
-            x="112.6"
-            y={12.5 + i * 11}
-            width="5"
-            height="5.5"
-            rx="1"
-          />
-        ))}
-        {[0, 1, 2].map((i) => (
-          <rect
-            key={i}
-            x="102.2"
-            y={12.5 + i * 11}
-            width="5"
-            height="5.5"
-            rx="1"
-          />
-        ))}
-      </g>
-      {/* 一枚小朱砂印 */}
-      <g transform="translate(108 70) rotate(-6)">
-        <rect
-          x="-6.5"
-          y="-6.5"
-          width="13"
-          height="13"
-          rx="1.8"
-          fill="#c0392b"
-          opacity="0.88"
-        />
-        <text
-          y="3.6"
-          fontSize="9"
-          textAnchor="middle"
-          fill="#fbf7ee"
-          fontFamily="'Noto Serif JP', serif"
-          fontWeight="700"
-        >
-          夜
-        </text>
-      </g>
-    </svg>
-  );
-}
-
-function KraftEnvelope() {
-  return (
-    <svg viewBox="0 0 160 104" className="size-full">
       <defs>
-        <linearGradient id="kraft-fill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#d8b789" />
-          <stop offset="1" stopColor="#b98c59" />
+        <linearGradient id="ms-paper" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f6eed9" />
+          <stop offset="1" stopColor="#ecdfc1" />
         </linearGradient>
-        <filter id="kraft-fiber" x="0" y="0" width="100%" height="100%">
+        <radialGradient id="ms-age" cx="0.5" cy="0.5" r="0.75">
+          <stop offset="0.6" stopColor="#a07a3c" stopOpacity="0" />
+          <stop offset="1" stopColor="#a07a3c" stopOpacity="0.22" />
+        </radialGradient>
+        <filter id="ms-fiber" x="0" y="0" width="100%" height="100%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="1.1"
+            numOctaves="3"
+            seed="11"
+          />
+          <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.1  0 0 0 0.16 0" />
+          <feComposite in2="SourceGraphic" operator="in" />
+        </filter>
+        <filter id="ms-ink" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence
             type="fractalNoise"
             baseFrequency="0.9"
-            numOctaves="3"
-            seed="4"
+            numOctaves="2"
+            seed="3"
+            result="n"
           />
-          <feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.05  0 0 0 0.22 0" />
-          <feComposite in2="SourceGraphic" operator="in" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="0.8" />
+          <feGaussianBlur stdDeviation="0.15" />
         </filter>
       </defs>
-      <rect width="160" height="104" rx="2" fill="url(#kraft-fill)" />
-      <rect width="160" height="104" rx="2" filter="url(#kraft-fiber)" />
-      {/* 背面封口的折线 */}
-      <path
-        d="M0 0 L80 50 L160 0 M0 104 L64 46 M160 104 L96 46"
-        fill="none"
-        stroke="#7a5532"
-        strokeOpacity="0.25"
-        strokeWidth="0.7"
-      />
-      {/* 细麻绳：一横一竖十字捆扎，中间一个小结 */}
-      <g stroke="#efe2c4" strokeWidth="1.6" strokeLinecap="round">
-        <line x1="0" y1="62" x2="160" y2="58" />
-        <line x1="52" y1="0" x2="56" y2="104" />
+      <rect width="92" height="114" rx="1" fill="url(#ms-paper)" />
+      <rect width="92" height="114" rx="1" filter="url(#ms-fiber)" />
+      <rect width="92" height="114" rx="1" fill="url(#ms-age)" />
+      {/* 极细浅绿格线 + 外框 */}
+      <g fill="none" stroke="#7f9e82" strokeOpacity="0.5" strokeWidth="0.25">
+        {gx.map((x) => (
+          <line key={`x${x}`} x1={x} y1={y0} x2={x} y2={y0 + rows * cell} />
+        ))}
+        {gy.map((y) => (
+          <line key={`y${y}`} x1={x0} y1={y} x2={x0 + cols * cell} y2={y} />
+        ))}
+        <rect
+          x={x0 - 1.2}
+          y={y0 - 1.2}
+          width={cols * cell + 2.4}
+          height={rows * cell + 2.4}
+          strokeWidth="0.45"
+        />
       </g>
-      <g stroke="#8a6a44" strokeOpacity="0.35" strokeWidth="0.4">
-        <line x1="0" y1="62.9" x2="160" y2="58.9" />
-        <line x1="52.9" y1="0" x2="56.9" y2="104" />
-      </g>
-      <g fill="none" stroke="#efe2c4" strokeWidth="1.5" strokeLinecap="round">
-        <path d="M54.5 60.5 C46 52 44 64 54.5 60.5 C63 52 65 64 54.5 60.5" />
-        <path d="M54.5 60.5 L49 72 M54.5 60.5 L60 71" />
-      </g>
-      {/* 邮戳：双圈 + 日期 + 波浪消印 */}
+      {/* 铅色钢笔字迹：行草连笔，带轻微墨水晕染 */}
       <g
-        transform="translate(126 28) rotate(-10)"
+        stroke="#3a3631"
+        strokeOpacity="0.42"
+        strokeWidth="0.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         fill="none"
-        stroke="#6b3f2e"
-        strokeOpacity="0.62"
+        filter="url(#ms-ink)"
       >
-        <circle r="15" strokeWidth="1" />
-        <circle r="11.5" strokeWidth="0.5" />
-        <text
-          y="-3"
-          fontSize="5"
-          textAnchor="middle"
-          fill="#6b3f2e"
-          fillOpacity="0.7"
-          stroke="none"
-          fontFamily="'Noto Serif JP', serif"
-        >
-          二人称
-        </text>
-        <text
-          y="5.5"
-          fontSize="4.6"
-          textAnchor="middle"
-          fill="#6b3f2e"
-          fillOpacity="0.7"
-          stroke="none"
-          fontFamily="ui-monospace, monospace"
-        >
-          26.3.4
-        </text>
+        {columns.map((d, i) => (
+          <path key={i} d={d} />
+        ))}
+      </g>
+      {/* 红笔批注：圈出一个词 + 旁边一笔勾 */}
+      <g
+        stroke="#b5463b"
+        strokeOpacity="0.78"
+        strokeWidth="0.6"
+        strokeLinecap="round"
+        fill="none"
+        filter="url(#ms-ink)"
+      >
+        <ellipse
+          cx={x0 + 8 * cell + cell / 2}
+          cy={y0 + 3.5 * cell}
+          rx="4.6"
+          ry="9"
+          transform={`rotate(-4 ${x0 + 8.5 * cell} ${y0 + 3.5 * cell})`}
+        />
         <path
-          d="M-50 -6 q5 -3 10 0 t10 0 t10 0 M-50 0 q5 -3 10 0 t10 0 t10 0 M-50 6 q5 -3 10 0 t10 0 t10 0"
-          strokeWidth="0.7"
+          d={`M${x0 + 4.2 * cell} ${y0 + 5.4 * cell} q3 1.4 5.4 -2.4 M${x0 + 4.4 * cell} ${y0 + 6.6 * cell} q4 -0.6 7 0.2`}
         />
       </g>
     </svg>
@@ -420,7 +434,15 @@ function MiniVinyl({ label }: { label: string }) {
     >
       <circle cx="50" cy="50" r="49.5" fill="#1a1b1e" />
       {/* 唱片外缘的细高光：深色展台上也能看清轮廓 */}
-      <circle cx="50" cy="50" r="49.2" fill="none" stroke="#fff" strokeOpacity="0.14" strokeWidth="0.6" />
+      <circle
+        cx="50"
+        cy="50"
+        r="49.2"
+        fill="none"
+        stroke="#fff"
+        strokeOpacity="0.14"
+        strokeWidth="0.6"
+      />
       {Array.from({ length: 14 }, (_, i) => 47 - i * 2).map((r, i) => (
         <circle
           key={r}
