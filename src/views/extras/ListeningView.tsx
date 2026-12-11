@@ -12,6 +12,7 @@ import { LinerNotes, TieInCard } from '../../components/extras/LinerNotes'
 import { CRATE_FILTERS } from '../../components/extras/meta'
 import { VinylCrate } from '../../components/extras/VinylCrate'
 import { VinylTurntable } from '../../components/extras/VinylTurntable'
+import { useFooterClearance } from '../../hooks/useFooterClearance'
 import { useExtrasActiveSongId, useExtrasStore } from '../../store/useExtrasStore'
 
 /** 独立滚动区：滚到头不把滚动链传给外层，细滚动条 */
@@ -53,18 +54,14 @@ function FilterBar() {
       <div role="radiogroup" aria-label="单曲分类筛选" className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
         {CRATE_FILTERS.map((f) => {
           const on = f.id === filter
-          const empty = f.count === 0
           return (
             <button
               key={f.id}
               role="radio"
               aria-checked={on}
-              disabled={empty}
-              title={empty ? '暂无这一类单曲，新单发行后会出现在这里' : undefined}
-              aria-label={empty ? `${f.label}（暂无单曲）` : undefined}
               onClick={() => setFilter(f.id)}
-              className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] transition disabled:cursor-not-allowed disabled:opacity-40 ${
-                on ? 'border-accent/60 bg-accent/10 text-accent' : 'border-veil/10 text-foam/75 enabled:hover:bg-veil/5'
+              className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] transition ${
+                on ? 'border-accent/60 bg-accent/10 text-accent' : 'border-veil/10 text-foam/75 hover:bg-veil/5'
               }`}
             >
               {f.label}
@@ -125,13 +122,14 @@ function MotifDrawer() {
   const open = useExtrasStore((s) => s.motifDrawerOpen)
   const setOpen = useExtrasStore((s) => s.setMotifDrawerOpen)
   const top = useHeaderBottom(open)
+  const bottom = useFooterClearance(open)
   return (
     <AnimatePresence>
       {open && (
         <motion.aside
           aria-label="意象星图"
-          style={{ top }}
-          className="fixed bottom-0 right-0 z-20 flex w-[400px] flex-col border-l border-veil/10 bg-deep/90 backdrop-blur-xl max-md:hidden xl:w-[440px]"
+          style={{ top, bottom }}
+          className="fixed right-0 z-20 flex w-[400px] flex-col border-l border-veil/10 bg-deep/90 backdrop-blur-xl max-md:hidden xl:w-[440px]"
           initial={{ x: '100%' }}
           animate={{ x: 0 }}
           exit={{ x: '100%' }}

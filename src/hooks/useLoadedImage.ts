@@ -40,6 +40,11 @@ export function markImageBroken(src: string) {
 
 /** 返回可用的图片地址；尚未加载完成或加载失败时返回 null */
 export function useLoadedImage(src: string): string | null {
+  return useImageStatus(src) === 'ok' ? src : null
+}
+
+/** 区分「加载中」与「加载失败」：加载中渲染骨架底色，失败才回退为占位封套 */
+export function useImageStatus(src: string): Status | 'loading' {
   const [, rerender] = useReducer((x: number) => x + 1, 0)
   useEffect(() => {
     listeners.add(rerender)
@@ -50,5 +55,5 @@ export function useLoadedImage(src: string): string | null {
       listeners.delete(rerender)
     }
   }, [src])
-  return status.get(src) === 'ok' ? src : null
+  return status.get(src) ?? 'loading'
 }

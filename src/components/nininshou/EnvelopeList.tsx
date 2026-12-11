@@ -99,11 +99,14 @@ const OPEN_H = 178
 function KraftEnvelope({ letter: l, opened, onClick }: { letter: Correspondence; opened: boolean; onClick: () => void }) {
   const first = nininSongById.get(l.relatedSongIds[0])
   const season = l.postmarkLabel.split(' / ')[0]
+  const title = first?.titleJa ?? l.titleJa
+  const subtitle = l.envelopeLabel.replace(/^封筒 \d+ · /, '')
   return (
     <motion.button
       onClick={onClick}
       aria-current={opened ? 'true' : undefined}
       aria-label={`封筒${kanjiNo(l.order)}：${l.titleZh}`}
+      title={`封筒${kanjiNo(l.order)}｜${title}\n${subtitle}`}
       initial={false}
       animate={opened ? { height: OPEN_H, rotate: -1.2, scale: 1.025 } : { height: CLOSED_H, rotate: 0, scale: 1 }}
       whileHover={opened ? undefined : { y: -2 }}
@@ -141,14 +144,19 @@ function KraftEnvelope({ letter: l, opened, onClick }: { letter: Correspondence;
 
       {/* 标题行：手写序号 + 首曲 */}
       {/* 按钮默认把内容垂直居中；标题行固定贴在信封上缘 */}
-      <span className="absolute inset-x-0 top-0 z-[2] flex items-start gap-3 px-3.5 pt-3">
+      {/* 序号固定不缩，曲名独占剩余宽度并允许折成两行，长日文曲名不再被截成「早朝、…」 */}
+      <span className="absolute inset-x-0 top-0 z-[2] flex items-start gap-2 pl-3.5 pr-3 pt-2.5">
         <span className="min-w-0 flex-1">
-          <span className="ink-hand block truncate text-[16px] leading-tight tracking-[0.03em]">
-            封筒{kanjiNo(l.order)}
-            <span className="mx-1.5 opacity-45">|</span>
-            <span lang="ja">{first?.titleJa ?? l.titleJa}</span>
+          <span className="ink-hand flex items-baseline text-[15px] leading-[1.2] tracking-[0.02em]">
+            <span className="shrink-0 whitespace-nowrap">
+              封筒{kanjiNo(l.order)}
+              <span className="mx-1 opacity-45">|</span>
+            </span>
+            <span lang="ja" className="line-clamp-2 min-w-0 break-words">
+              {title}
+            </span>
           </span>
-          <span className="mt-1 block truncate text-[11px] opacity-70">{l.envelopeLabel.replace(/^封筒 \d+ · /, '')}</span>
+          <span className="mt-0.5 block truncate text-[11px] opacity-70">{subtitle}</span>
         </span>
         <StampWithPostmark track={first?.trackNumber ?? l.order} season={season} />
       </span>

@@ -260,7 +260,7 @@ export function ManuscriptPaper({ letter, footer }: { letter: Correspondence; fo
                 ) : (
                   <motion.div key="off" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-1 flex-col items-center justify-center text-center max-xl:py-2">
                     <p className="redpen-hand text-[18px] opacity-35">先生の頁</p>
-                    <p className="ink-hand mx-auto mt-2 max-w-[20em] text-[13.5px] leading-8 text-mist">右页尚留白。打开右上角「✒️ 先生の朱筆添削」，先生会在这一页写下批语与回信。</p>
+                    <p className="ink-hand mx-auto mt-2 max-w-[20em] text-[13.5px] leading-8 text-mist">先生的批注尚留白。打开右上角「✒️ 先生の朱筆添削」，先生会在稿纸与下方批注中写下评语与回信。</p>
                   </motion.div>
                 )}
               </AnimatePresence>

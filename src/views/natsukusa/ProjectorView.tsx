@@ -12,6 +12,7 @@ import { ProjectionWindow } from '../../components/natsukusa/ProjectionWindow'
 import { SceneCard } from '../../components/natsukusa/SceneCard'
 import { SummerFilmstrip } from '../../components/natsukusa/SummerFilmstrip'
 import { ROLL_COLOR } from '../../components/natsukusa/meta'
+import { useFooterClearance } from '../../hooks/useFooterClearance'
 import { useNatsuActiveSongId, useNatsuStore, type NatsuRollFilter } from '../../store/useNatsuStore'
 
 export function ProjectorView() {
@@ -124,13 +125,14 @@ function MotifDrawer() {
   const open = useNatsuStore((s) => s.motifDrawerOpen)
   const setOpen = useNatsuStore((s) => s.setMotifDrawerOpen)
   const top = useHeaderBottom(open)
+  const bottom = useFooterClearance(open)
   return (
     <AnimatePresence>
       {open && (
         <motion.aside
           aria-label="意象星图"
-          style={{ top }}
-          className="fixed bottom-0 right-0 z-20 flex w-[400px] flex-col border-l border-veil/10 bg-deep/90 backdrop-blur-xl max-md:hidden xl:w-[440px]"
+          style={{ top, bottom }}
+          className="fixed right-0 z-20 flex w-[400px] flex-col border-l border-veil/10 bg-deep/90 backdrop-blur-xl max-md:hidden xl:w-[440px]"
           initial={{ x: '100%' }}
           animate={{ x: 0 }}
           exit={{ x: '100%' }}

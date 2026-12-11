@@ -17,10 +17,13 @@ import {
   STATUS_LABEL_ZH,
   type ArcMeta,
 } from "../config/arcs";
+import { allSongs } from "../data";
 import { useRouteStore } from "../store/useRouteStore";
 
 const count = (s: ArcMeta["status"]) =>
   ARCS.filter((a) => a.status === s).length;
+/** 六间展厅全部开放：Hero 计数与 Colophon 改为常设展的归档摘要 */
+const ALL_OPEN = ARCS.every((a) => a.status === "available");
 
 export function HomeView() {
   return (
@@ -87,8 +90,17 @@ function Hero() {
           的作品陈列为六间展厅。每一间都换一种「载体」重述它的故事——胶片、木箱、卡带、画廊、邮筒与唱片架。
         </p>
         <p className="mt-6 font-mono text-[11px] tracking-wider text-mist">
-          {count("available")} 间开放 · {count("in_progress")} 间筹备中 ·{" "}
-          {count("coming_soon")} 间敬请期待
+          {ALL_OPEN ? (
+            <>
+              {count("available")} 间常设展厅 · {allSongs.length} 曲归档 ·
+              2017–2026
+            </>
+          ) : (
+            <>
+              {count("available")} 间开放 · {count("in_progress")} 间筹备中 ·{" "}
+              {count("coming_soon")} 间敬请期待
+            </>
+          )}
         </p>
       </motion.div>
     </section>
@@ -268,7 +280,10 @@ function Colophon() {
       <div className="max-w-2xl space-y-2">
         <p>
           每间展厅的数据都是公开的 JSON
-          文件：曲目、书信、互文与圣地坐标都可以逐条核对。展厅按策展进度陆续开放，未开放的展厅可以点开查看预告。
+          文件：曲目、书信、互文与圣地坐标都可以逐条核对。
+          {ALL_OPEN
+            ? "六间常设展厅已全部开放，展品仍会随考据持续补订。"
+            : "展厅按策展进度陆续开放，未开放的展厅可以点开查看预告。"}
         </p>
         <a
           href={REPO_URL}

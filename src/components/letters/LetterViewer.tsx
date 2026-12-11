@@ -44,18 +44,21 @@ function Parchment({ letter }: { letter: Letter }) {
 
   return (
     <article className="parchment relative overflow-hidden px-6 pb-5 pt-5 sm:px-7">
-      {/* 邮戳 */}
-      <Postmark place={place} date={letter.dateLabel.split('/')[0].trim()} color={isAmy ? 'var(--postmark-amy)' : 'var(--postmark-elma)'} />
-
-      <p className="text-[11px] uppercase tracking-[0.2em] text-parchment-ink/55">
-        {isAmy ? 'Letter' : 'Diary'} {String(seq).padStart(2, '0')} · {letter.dateLabel}
-      </p>
-      <h3 className="mt-1 pr-20 font-display text-2xl font-semibold leading-tight">
-        {isAmy ? `Letter ${seq}` : `Diary ${seq}`}: {loc?.region ?? 'Sekimachi'}
-      </h3>
-      <p lang="ja" className="pr-16 font-serif text-sm font-semibold text-parchment-ink/80">
-        （{isAmy ? `手紙${kanji(seq)}` : `日記${kanji(seq)}`}、{letter.titleJa.replace(/^.*?（|）$/g, '')}）
-      </p>
+      {/* 信头与邮戳同排：邮戳占独立的一列，长日期（如「8月31日 / 封箱告别」）只会在左列内换行，不会压到邮戳上 */}
+      <header className="flex items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-parchment-ink/55">
+            {isAmy ? 'Letter' : 'Diary'} {String(seq).padStart(2, '0')} · {letter.dateLabel}
+          </p>
+          <h3 className="mt-1 font-display text-2xl font-semibold leading-tight">
+            {isAmy ? `Letter ${seq}` : `Diary ${seq}`}: {loc?.region ?? 'Sekimachi'}
+          </h3>
+          <p lang="ja" className="font-serif text-sm font-semibold text-parchment-ink/80">
+            （{isAmy ? `手紙${kanji(seq)}` : `日記${kanji(seq)}`}、{letter.titleJa.replace(/^.*?（|）$/g, '')}）
+          </p>
+        </div>
+        <Postmark place={place} date={letter.dateLabel.split('/')[0].trim()} color={isAmy ? 'var(--postmark-amy)' : 'var(--postmark-elma)'} />
+      </header>
 
       <p className="mt-4 font-hand text-lg leading-relaxed text-parchment-ink/85">{isAmy ? 'Dear Elma,' : 'Dear Amy,'}</p>
       {letter.excerptJa && <blockquote lang="ja" className="mt-1 font-serif text-[17px] leading-relaxed">「{letter.excerptJa}」</blockquote>}
@@ -75,7 +78,7 @@ function Parchment({ letter }: { letter: Letter }) {
 
 function Postmark({ place, date, color }: { place: string; date: string; color: string }) {
   return (
-    <svg viewBox="0 0 100 100" className="absolute right-4 top-4 size-[72px] -rotate-12 opacity-60" aria-hidden>
+    <svg viewBox="0 0 100 100" className="-mr-2 -mt-1 size-[72px] shrink-0 -rotate-12 opacity-60" aria-hidden>
       <defs>
         <path id="pm-arc" d="M 50 50 m -34 0 a 34 34 0 1 1 68 0" />
       </defs>

@@ -48,7 +48,7 @@ export function ExtrasMotifInfo() {
   const motif = focused ? extraMotifById.get(focused) : null
   const parts = motif ? extraSharedMotifParts.get(motif.id) : undefined
   return (
-    <div className="border-t border-veil/10 p-4">
+    <div className="border-t border-veil/10 px-4 pb-5 pt-4">
       <AnimatePresence mode="wait" initial={false}>
         {motif ? (
           <motion.div key={motif.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>

@@ -37,10 +37,10 @@ export function Timeline() {
   }, [playing, index, stepTimeline])
 
   return (
-    <div className="rounded-xl border border-veil/10 bg-abyss/75 px-4 pb-3 pt-2.5 shadow-lg backdrop-blur-md sm:px-5">
-      {/* 标题行 */}
+    <div className="@container rounded-xl border border-veil/10 bg-abyss/75 px-4 pb-3 pt-2.5 shadow-lg backdrop-blur-md sm:px-5">
+      {/* 标题行：两端的视角标签按面板自身宽度（容器查询）让位，中间的日期 / 地点永远优先占满剩余空间 */}
       <div className="flex items-center gap-3 text-sm">
-        <span className="hidden shrink-0 text-amy sm:inline">春—夏 · Amy's Letters</span>
+        <span className="hidden min-w-0 max-w-[11rem] shrink-[4] truncate whitespace-nowrap text-amy @3xl:block">春—夏 · Amy's Letters</span>
         <div className="flex min-w-0 flex-1 items-center justify-center gap-1">
           <IconBtn label="上一篇" onClick={() => stepTimeline(-1)} disabled={index === 0}>
             <ChevronLeft className="size-4" />
@@ -55,13 +55,17 @@ export function Timeline() {
             key={letter.id}
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="ml-2 min-w-0 truncate"
+            className="ml-2 flex min-w-[7.5rem] items-baseline overflow-hidden whitespace-nowrap"
+            title={`${letter.dateLabel} · ${place}`}
           >
-            <span style={{ color }}>{letter.dateLabel}</span>
-            <span className="text-mist"> · {place}</span>
+            {/* 日期不参与收缩（只在极窄时整体截断），地点先让位 */}
+            <span className="max-w-full shrink-0 truncate" style={{ color }}>
+              {letter.dateLabel}
+            </span>
+            <span className="min-w-0 truncate text-mist">&nbsp;· {place}</span>
           </motion.p>
         </div>
-        <span className="hidden shrink-0 text-elma sm:inline">翌年夏 · Elma's Diary</span>
+        <span className="hidden min-w-0 max-w-[11rem] shrink-[4] truncate whitespace-nowrap text-right text-elma @3xl:block">翌年夏 · Elma's Diary</span>
       </div>
 
       {/* 轨道 */}

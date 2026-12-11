@@ -1098,6 +1098,32 @@
   }
 }
 
+/* 封面冷加载骨架：暖米色纸面 + 一道极淡的斜向光泽缓慢掠过（深色主题换成暖炭灰） */
+.cover-skeleton {
+  background:
+    linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%) 0 0 / 250% 100%,
+    linear-gradient(160deg, #efe8db, #e4dccc);
+  animation: cover-skeleton 1.8s ease-in-out infinite;
+}
+[data-theme='dark'] .cover-skeleton {
+  background:
+    linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.05) 50%, transparent 70%) 0 0 / 250% 100%,
+    linear-gradient(160deg, #34302b, #2a2723);
+}
+@keyframes cover-skeleton {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+  to {
+    background-position: -50% 0, 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-skeleton {
+    animation: none;
+  }
+}
+
 .vinyl-spin {
   animation: vinyl-spin 1.333s linear infinite;
   animation-play-state: paused;

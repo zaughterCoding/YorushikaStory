@@ -65,9 +65,11 @@ export const useNatsuStore = create<NatsuState>()((set, get) => ({
   setView: (view) => set({ view }),
   setRollFilter: (rollFilter) => {
     set({ rollFilter })
-    // 当前帧被筛掉时，落到该胶卷的第一帧
-    const cur = natsuSongById.get(useArchiveStore.getState().activeSongId ?? '')
-    if (rollFilter !== 'all' && cur?.roll !== rollFilter) get().focusSong(framesFor(rollFilter)[0].id)
+    // 当前帧被筛掉时，落到该胶卷的第一帧。
+    // 全局当前曲目不属于 Part 1 时，放映窗显示的是第一帧（见 useNatsuActiveSongId），这里按同样的回退判断，
+    // 避免「筛选 Roll 02，放映窗却仍是 ROLL 01 · ▶01A」的错位。
+    const cur = natsuSongById.get(useArchiveStore.getState().activeSongId ?? '') ?? natsuSongs[0]
+    if (rollFilter !== 'all' && cur.roll !== rollFilter) get().focusSong(framesFor(rollFilter)[0].id)
   },
   focusSong: (id) => {
     const song = natsuSongById.get(id)
@@ -91,7 +93,12 @@ export const useNatsuStore = create<NatsuState>()((set, get) => ({
     set({ view: 'projector' })
     get().focusSong(id)
   },
-  openLightbox: (lightboxSongId) => set({ lightboxSongId }),
+  // 灯箱永远放大「当前帧」：打开时先把该帧设为当前曲目（必要时放开胶卷筛选），灯箱内换帧也走 stepFrame
+  openLightbox: (songId) => {
+    if (!natsuSongById.has(songId)) return
+    get().focusSong(songId)
+    set({ lightboxSongId: songId })
+  },
   closeLightbox: () => set({ lightboxSongId: null }),
   startTour: () => get().goTourStop(0),
   goTourStop: (index) => {
@@ -101,6 +108,19 @@ export const useNatsuStore = create<NatsuState>()((set, get) => ({
   },
   endTour: () => set({ tourIndex: null }),
 }))
+
+// 当前曲目从外部改变（全局播放器续播 / 上一首下一首、其他篇章跳转）时，保持胶卷筛选与灯箱和它严格一致：
+// 被筛掉的帧自动放开筛选；灯箱开着时跟随到新的当前帧。
+useArchiveStore.subscribe((s, prev) => {
+  if (s.activeSongId === prev.activeSongId) return
+  const song = natsuSongById.get(s.activeSongId ?? '')
+  if (!song) return
+  const { rollFilter, lightboxSongId } = useNatsuStore.getState()
+  const patch: Partial<Pick<NatsuState, 'rollFilter' | 'lightboxSongId'>> = {}
+  if (rollFilter !== 'all' && rollFilter !== song.roll) patch.rollFilter = 'all'
+  if (lightboxSongId && lightboxSongId !== song.id) patch.lightboxSongId = song.id
+  if (Object.keys(patch).length) useNatsuStore.setState(patch)
+})
 
 /** 意象聚焦：悬停优先于选中 */
 export function useNatsuMotifFocus() {

@@ -7,7 +7,7 @@ import { extraSongs } from "../../data";
 import {
   asset,
   markImageBroken,
-  useLoadedImage,
+  useImageStatus,
 } from "../../hooks/useLoadedImage";
 import { SleeveCover } from "../extras/SleeveCover";
 import { labelColor } from "../extras/meta";
@@ -136,15 +136,17 @@ function AlbumSleeve({
   style?: CSSProperties;
 }) {
   const src = asset(`images/covers/${cover.file}.webp`);
-  const ok = useLoadedImage(src);
+  const state = useImageStatus(src);
   return (
     <div
       className={`overflow-hidden rounded-[2px] ${MOVE} ${className}`}
       style={style}
     >
-      {ok ? (
+      {state === "loading" ? (
+        <CoverSkeleton />
+      ) : state === "ok" ? (
         <img
-          src={ok}
+          src={src}
           alt=""
           draggable={false}
           decoding="async"
@@ -181,6 +183,11 @@ function EmbossInkFilter() {
       </filter>
     </svg>
   );
+}
+
+/** 冷加载骨架：暖色纸面底 + 极缓的呼吸，封面解码后由 .cover-fade 淡入替换，不闪白块 */
+function CoverSkeleton() {
+  return <span className="cover-skeleton block size-full" />;
 }
 
 /** 缺图兜底：篇章配色的印刷风占位封套（--arc 由展厅卡片提供） */
@@ -248,7 +255,7 @@ const ENVELOPE_CROP: CSSProperties = {
 
 function ArchiveEnvelope() {
   const src = asset(`images/covers/${C.nininshou.file}.webp`);
-  const ok = useLoadedImage(src);
+  const state = useImageStatus(src);
   return (
     <>
       {/* 身后的旧原稿纸：从档案袋右侧露出半截，悬停时再滑出 14px */}
@@ -272,9 +279,11 @@ function ArchiveEnvelope() {
           top: "calc(50% - 60px)",
         }}
       >
-        {ok ? (
+        {state === "loading" ? (
+          <CoverSkeleton />
+        ) : state === "ok" ? (
           <img
-            src={ok}
+            src={src}
             alt=""
             draggable={false}
             decoding="async"

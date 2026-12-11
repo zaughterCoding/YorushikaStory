@@ -85,8 +85,8 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
   return (
     <button
       onClick={onClick}
-      title={light ? '切换到「八月月光」深色主题' : '切换到「夏日白昼」亮色主题'}
-      aria-label={light ? '切换到深色主题' : '切换到亮色主题'}
+      title={light ? '切换到「八月月光」深色主题' : '切换到「夏日白昼」浅色主题'}
+      aria-label={light ? '切换到深色主题' : '切换到浅色主题'}
       className={`flex h-10 items-center gap-1.5 rounded-xl max-md:w-10 max-md:justify-center max-md:px-0 md:h-[52px] border border-veil/10 bg-veil/[0.04] px-3 text-sm text-foam/85 transition hover:border-veil/20 hover:text-foam ${className}`}
     >
       {light ? <Sun className="size-4 text-accent" /> : <Moon className="size-4 text-accent" />}

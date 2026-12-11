@@ -3,7 +3,7 @@ import type { BaseSong } from './index'
 
 /**
  * 单曲类别：致敬翻唱企划 / 动画联动单曲 / 剧场版（影视・CM）主题曲 / 独立新单（无联动的原创单曲）。
- * standalone 目前尚无数据，单曲架上的「独立新单」筛选显示为 0 张、不可点。
+ * standalone 目前尚无数据，单曲架的筛选栏暂不显示「独立新单」，补入数据后自动出现。
  */
 export type ExtraCategory = 'tribute_cover' | 'anime_tiein' | 'drama_movie' | 'standalone'
 

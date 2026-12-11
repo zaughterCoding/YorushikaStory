@@ -18,6 +18,7 @@ import {
   gentouSongById,
   gentouSongs,
 } from '../../data'
+import { useFooterClearance } from '../../hooks/useFooterClearance'
 import { useArchiveStore } from '../../store/useArchiveStore'
 import {
   playGentouSong,
@@ -409,7 +410,6 @@ function jumpToSong(id: string) {
 
 function IntertextNote({ inter, currentId }: { inter: Intertextuality; currentId: string }) {
   const focusSong = useGentouStore((s) => s.focusSong)
-  const pendingLyrics = inter.references.some((r) => !r.lyricJa && !r.lyricZh)
   return (
     <article className="border-t border-veil/10 pt-4">
       <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-wider text-mist">
@@ -460,7 +460,6 @@ function IntertextNote({ inter, currentId }: { inter: Intertextuality; currentId
       </ul>
       {inter.literature && <p className="mt-2.5 text-xs leading-relaxed text-foam/70">{inter.literature.connectionZh}</p>}
       <p className="mt-2 text-[13px] leading-relaxed text-foam/85">{inter.analysisZh}</p>
-      {pendingLyrics && <p className="mt-2 text-[10px] text-mist/80">歌词切片待对照官方歌词本校对后补录</p>}
     </article>
   )
 }
@@ -471,13 +470,14 @@ function MotifDrawer() {
   const open = useGentouStore((s) => s.motifDrawerOpen)
   const setOpen = useGentouStore((s) => s.setMotifDrawerOpen)
   const top = useHeaderBottom(open)
+  const bottom = useFooterClearance(open)
   return (
     <AnimatePresence>
       {open && (
         <motion.aside
           aria-label="意象星图"
-          style={{ top }}
-          className="fixed bottom-0 right-0 z-20 flex w-[400px] flex-col border-l border-veil/10 bg-deep/90 backdrop-blur-xl max-md:hidden xl:w-[440px]"
+          style={{ top, bottom }}
+          className="fixed right-0 z-20 flex w-[400px] flex-col border-l border-veil/10 bg-deep/90 backdrop-blur-xl max-md:hidden xl:w-[440px]"
           initial={{ x: '100%' }}
           animate={{ x: 0 }}
           exit={{ x: '100%' }}

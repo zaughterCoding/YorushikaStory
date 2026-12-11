@@ -3,10 +3,15 @@ import { EXTRA_CATEGORIES, EXTRA_CATEGORY_LABEL, extraSongs } from '../../data'
 import type { ExtrasCrateFilter } from '../../store/useExtrasStore'
 import type { ExtraSong } from '../../types'
 
-/** 单曲架筛选胶囊：全部 + 四个分类（无数据的分类显示 0 张、不可点） */
+/**
+ * 单曲架筛选胶囊：全部 + 有单曲的分类。
+ * 0 张的分类（如目前的「独立新单」standalone）不出现在筛选栏里，等数据补入后自动显示。
+ */
 export const CRATE_FILTERS: { id: ExtrasCrateFilter; label: string; count: number }[] = [
   { id: 'all', label: '全部', count: extraSongs.length },
-  ...EXTRA_CATEGORIES.map((c) => ({ id: c, label: EXTRA_CATEGORY_LABEL[c].short, count: extraSongs.filter((s) => s.category === c).length })),
+  ...EXTRA_CATEGORIES.map((c) => ({ id: c, label: EXTRA_CATEGORY_LABEL[c].short, count: extraSongs.filter((s) => s.category === c).length })).filter(
+    (f) => f.count > 0,
+  ),
 ]
 
 /** 相对亮度（WCAG），用于在封套底色上挑选可读的墨色 */

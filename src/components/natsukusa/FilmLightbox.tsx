@@ -1,28 +1,42 @@
 // Part 1 胶片大图灯箱：无遮挡欣赏 35mm 实景全图（与 Part 2 实景灯箱同款交互：点遮罩 / Esc 关闭，← → 换帧）。
 // 在 <NatsuArc /> 内挂载一次，由 useNatsuStore.openLightbox(songId) 唤起。
+// 灯箱只是「当前帧」的放大视图：显示的帧、ROLL / 帧号边码都取自全局当前曲目，换帧走 stepFrame（遵循胶卷筛选），
+// 因此关闭灯箱后放映窗、胶片轨与筛选胶囊始终和灯箱里最后看到的那一帧一致。
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import { NATSU_ROLL_LABEL, natsuSongById, natsuSongs } from '../../data'
-import { useNatsuStore } from '../../store/useNatsuStore'
+import { NATSU_ROLL_LABEL, natsuSongById } from '../../data'
+import { framesFor, useNatsuActiveSongId, useNatsuStore } from '../../store/useNatsuStore'
 import { DATE_STAMP, FilmImage } from './FilmImage'
 
 export function FilmLightbox() {
-  const id = useNatsuStore((s) => s.lightboxSongId)
-  const open = useNatsuStore((s) => s.openLightbox)
+  const isOpen = useNatsuStore((s) => s.lightboxSongId !== null)
+  const rollFilter = useNatsuStore((s) => s.rollFilter)
+  const stepFrame = useNatsuStore((s) => s.stepFrame)
   const close = useNatsuStore((s) => s.closeLightbox)
-  const song = id ? natsuSongById.get(id) : undefined
+  const activeId = useNatsuActiveSongId()
+  const song = isOpen ? natsuSongById.get(activeId) : undefined
   const closeRef = useRef<HTMLButtonElement>(null)
-  const i = song ? natsuSongs.indexOf(song) : -1
+  const frames = framesFor(rollFilter)
+  const i = song ? frames.findIndex((s) => s.id === song.id) : -1
+  const hasPrev = i > 0
+  const hasNext = i >= 0 && i < frames.length - 1
+
+  // 键盘处理读最新的步进可用性，监听只在开 / 关时绑定
+  const navRef = useRef({ hasPrev, hasNext })
+  navRef.current = { hasPrev, hasNext }
 
   useEffect(() => {
-    if (!song) return
+    if (!isOpen) return
     const onKey = (e: KeyboardEvent) => {
       // 捕获阶段拦截方向键，避免背后的胶片轨同时步进
+      const { hasPrev: p, hasNext: n } = navRef.current
       if (e.key === 'Escape') close()
-      else if (e.key === 'ArrowLeft' && i > 0) open(natsuSongs[i - 1].id)
-      else if (e.key === 'ArrowRight' && i < natsuSongs.length - 1) open(natsuSongs[i + 1].id)
-      else return
+      else if (e.key === 'ArrowLeft') {
+        if (p) stepFrame(-1)
+      } else if (e.key === 'ArrowRight') {
+        if (n) stepFrame(1)
+      } else return
       e.stopImmediatePropagation()
       e.preventDefault()
     }
@@ -36,9 +50,7 @@ export function FilmLightbox() {
       document.body.style.overflow = prevOverflow
       prevFocus?.focus?.()
     }
-    // 只在开 / 关时绑定；换帧沿用同一监听
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [!!song, i])
+  }, [isOpen, close, stepFrame])
 
   return (
     <AnimatePresence>
@@ -65,7 +77,7 @@ export function FilmLightbox() {
             <X className="size-5" />
           </button>
           <div className="flex min-h-0 flex-1 items-center justify-center gap-2 p-3 pt-16 sm:p-8 sm:pt-16">
-            <NavButton dir={-1} disabled={i <= 0} onClick={() => open(natsuSongs[i - 1].id)} />
+            <NavButton dir={-1} disabled={!hasPrev} onClick={() => stepFrame(-1)} />
             <motion.figure
               key={song.id}
               initial={{ opacity: 0, scale: 0.985 }}
@@ -79,7 +91,7 @@ export function FilmLightbox() {
                 {DATE_STAMP[song.roll]}
               </span>
             </motion.figure>
-            <NavButton dir={1} disabled={i >= natsuSongs.length - 1} onClick={() => open(natsuSongs[i + 1].id)} />
+            <NavButton dir={1} disabled={!hasNext} onClick={() => stepFrame(1)} />
           </div>
           <div
             className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] text-center text-white/85"
@@ -87,6 +99,11 @@ export function FilmLightbox() {
           >
             <span className="font-mono text-[11px] tracking-[0.25em] text-white/50">
               ROLL 0{NATSU_ROLL_LABEL[song.roll].no} · ▶{song.frameCode}
+              {i >= 0 && (
+                <span className="ml-2 text-white/35">
+                  {i + 1}/{frames.length}
+                </span>
+              )}
             </span>
             <span lang="ja" className="font-serif text-base">
               {song.titleJa}
