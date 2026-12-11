@@ -27,6 +27,7 @@ import { formatTime, PLAY_MODE_LABEL, usePlayerStore, type PlayMode } from '../.
 import { jumpToSong } from '../../utils/navigateToItem'
 import { songColor } from '../map/geo'
 import { useNowPlaying } from './PlayerCapsule'
+import { RerecordingStrip } from './RerecordingCompare'
 import { MiniBars, Visualizer } from './Visualizer'
 
 export function PlayerPopover() {
@@ -219,6 +220,8 @@ function PlayerPane({ song }: { song: AnySong }) {
           <span className="text-mist/80">{modeLabel}</span>
         )}
       </p>
+
+      <RerecordingStrip songId={song.id} />
 
       <AnimatePresence initial={false}>
         {queueOpen && (

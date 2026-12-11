@@ -11,6 +11,7 @@ import { Footer } from "../components/layout/Footer";
 import { LogoMark, ThemeToggle } from "../components/layout/TopNav";
 import { REPO_URL } from "../components/photo/photo";
 import { PlayerCapsule } from "../components/player/PlayerCapsule";
+import { RerecordingShelf } from "../components/player/RerecordingCompare";
 import { SearchButton } from "../components/search/SearchButton";
 import {
   ARCS,
@@ -35,6 +36,7 @@ export function HomeView() {
         <Hero />
         <ExhibitGrid />
         <UniverseConstellation />
+        <RerecordingShelf />
         <Colophon />
       </main>
       <Footer />
