@@ -100,6 +100,7 @@ const STAGES: Record<string, () => ReactNode> = {
   // → 两张轻微错开上浮
   plagiarism: () => (
     <>
+      <EmbossInkFilter />
       <AlbumSleeve
         cover={C.sousaku}
         white
@@ -147,7 +148,7 @@ function AlbumSleeve({
           alt=""
           draggable={false}
           decoding="async"
-          className={`cover-fade size-full object-cover ${white ? "[filter:brightness(0.96)_contrast(1.22)_sepia(0.08)]" : ""}`}
+          className={`cover-fade size-full object-cover ${white ? "[filter:url(#emboss-ink)_sepia(0.08)]" : ""}`}
           onError={() => markImageBroken(src)}
         />
       ) : (
@@ -161,6 +162,24 @@ function AlbumSleeve({
         <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgb(255_255_255/0.16),transparent_45%,rgb(0_0_0/0.08))] ring-1 ring-inset ring-black/10" />
       )}
     </div>
+  );
+}
+
+/**
+ * 《創作》盲压字加墨：原图纸面约 96% 亮、压字阴影只在 60–92% 之间，缩成展品后几乎看不见。
+ * 以纸面亮度为支点做陡峭线性映射（斜率 3.2）：纸面保持白，压字与圆弧小字整体压深，图像内容不变。
+ */
+function EmbossInkFilter() {
+  return (
+    <svg className="absolute size-0" aria-hidden focusable="false">
+      <filter id="emboss-ink" colorInterpolationFilters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="linear" slope="3.2" intercept="-2.102" />
+          <feFuncG type="linear" slope="3.2" intercept="-2.102" />
+          <feFuncB type="linear" slope="3.2" intercept="-2.102" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
   );
 }
 
